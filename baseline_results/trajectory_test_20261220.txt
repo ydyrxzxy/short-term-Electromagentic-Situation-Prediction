@@ -1,0 +1,232 @@
+电磁态势预测——本次训练与测试汇总
+创建时间：2026-12-20T16:41:49
+运行完成不代表白皮书验收通过。先看实际训练目标，再看逐项白皮书对照。
+接收电平误差不是电场强度误差；频格观测比例差不是逐源5分钟占用误差。
+区域要求：1km×1km×200m、平面10m×10m、网格场强热力分布及未来变化；当前时序缓存测试不能验收全域空间输出。
+数据范围要求：第2页多节点同一时段10分钟IQ、测向/地理/源参数/历史态势；第8—9页1.5MHz—18GHz及原始记录。当前适配未覆盖全部格式。
+
+【白皮书目标：轨迹预测】
+训练状态：外部或历史训练权重；最佳轮次：—
+权重：C:\Users\张兴愿\Desktop\电磁态势数据智能处理竞赛\鐢电鎬佸娍鏁版嵁鏅鸿兘澶勭悊绔炶禌\weights\trajectory_20261119_100859_465397_v2.pt
+测试第1次（test）：completed（实验指标）：样本数=418，平均位置误差=256.9506，终点误差=331.4835，MAE=158.6317，有效覆盖率=1.0000
+  白皮书指标：第4、7页：仅在规定未来区间匹配和评分；明确源编号则对应，否则按同时刻平均距离一对一匹配；预测插值至每个真值时间戳，逐点距离≤100m得1、100—300m线性、>300m或缺失得0；每轨迹点分和除以真值点数，保留2位后乘0.5，总分上限5。
+  原文边界：第三题未明确预测区间长度及距离采用二维或三维；须使用本次指定区间及坐标依据，不默认300秒或二维为官方要求。
+  对应结果：未评估；是否达标/差距：无法判断。原因：原始RTK未连接，无法进行原始时刻评估
+
+下方完整记录保留每轮loss、每次历史测试、基线、配置与错误详情；旧记录中的暂定评分不是有效白皮书结论。
+===== 完整运行记录 JSON =====
+{
+  "format_version": 2,
+  "created_at": "2026-12-20T16:41:49",
+  "kind": "test",
+  "arguments": {
+    "checkpoint": "weights\\trajectory_20261119_100859_465397_v2.pt",
+    "run_report": null,
+    "data": "data_trajectory.npz",
+    "whitepaper_input": null,
+    "split": "test",
+    "device": "cpu"
+  },
+  "pytorch": "2.15.0+cpu",
+  "python": "3.14.10",
+  "tasks": {
+    "trajectory": {
+      "status": "外部或历史训练权重",
+      "checkpoint": "C:\\Users\\张兴愿\\Desktop\\电磁态势数据智能处理竞赛\\鐢电鎬佸娍鏁版嵁鏅鸿兘澶勭悊绔炶禌\\weights\\trajectory_20261119_100859_465397_v2.pt",
+      "tests": [
+        {
+          "timestamp": "2026-12-20T16:41:49",
+          "checkpoint": "C:\\Users\\张兴愿\\Desktop\\电磁态势数据智能处理竞赛\\鐢电鎬佸娍鏁版嵁鏅鸿兘澶勭悊绔炶禌\\weights\\trajectory_20261119_100859_465397_v2.pt",
+          "split": "test",
+          "status": "completed",
+          "metrics": {
+            "samples": 418,
+            "valid_target_values": 50160,
+            "target_coverage": 1.0,
+            "mae": 158.63165283203125,
+            "rmse": 334.238037109375,
+            "label_kinds": [
+              "rtk_xy"
+            ],
+            "ade_m": 256.9505920410156,
+            "fde_m": 331.4834899902344,
+            "within_100m": 0.5586523125996811,
+            "within_300m": 0.7302631578947368,
+            "official_total_score": null,
+            "score_note": "二维时间桶诊断，不是白皮书逐真值时间戳的距离误差。",
+            "by_horizon": {
+              "60": {
+                "mae": 128.22775268554688,
+                "coverage": 1.0,
+                "distance_m": 208.14866638183594
+              },
+              "120": {
+                "mae": 169.879638671875,
+                "coverage": 1.0,
+                "distance_m": 276.1344909667969
+              },
+              "180": {
+                "mae": 179.4555206298828,
+                "coverage": 1.0,
+                "distance_m": 290.873046875
+              },
+              "240": {
+                "mae": 195.4770050048828,
+                "coverage": 1.0,
+                "distance_m": 315.7872314453125
+              },
+              "300": {
+                "mae": 204.33193969726562,
+                "coverage": 1.0,
+                "distance_m": 331.4834899902344
+              }
+            },
+            "evaluation_seconds": 0.8271054999786429,
+            "persistence_baseline": {
+              "samples": 418,
+              "valid_target_values": 50160,
+              "target_coverage": 1.0,
+              "mae": 158.8663330078125,
+              "rmse": 335.00592041015625,
+              "label_kinds": [
+                "rtk_xy"
+              ],
+              "ade_m": 257.36431884765625,
+              "fde_m": 332.83184814453125,
+              "within_100m": 0.5576555023923445,
+              "within_300m": 0.730103668261563,
+              "official_total_score": null,
+              "score_note": "二维时间桶诊断，不是白皮书逐真值时间戳的距离误差。",
+              "by_horizon": {
+                "60": {
+                  "mae": 128.21786499023438,
+                  "coverage": 1.0,
+                  "distance_m": 208.12249755859375
+                },
+                "120": {
+                  "mae": 169.9972381591797,
+                  "coverage": 1.0,
+                  "distance_m": 276.3252258300781
+                },
+                "180": {
+                  "mae": 179.58436584472656,
+                  "coverage": 1.0,
+                  "distance_m": 291.17767333984375
+                },
+                "240": {
+                  "mae": 196.05751037597656,
+                  "coverage": 1.0,
+                  "distance_m": 316.8208312988281
+                },
+                "300": {
+                  "mae": 205.17039489746094,
+                  "coverage": 1.0,
+                  "distance_m": 332.83184814453125
+                }
+              }
+            },
+            "constant_velocity_baseline": {
+              "samples": 418,
+              "valid_target_values": 50160,
+              "target_coverage": 1.0,
+              "mae": 745.193419416824,
+              "rmse": 2481.3653063919114,
+              "label_kinds": [
+                "rtk_xy"
+              ],
+              "ade_m": 1255.5945360641072,
+              "fde_m": 2403.8463783804395,
+              "within_100m": 0.4858054226475279,
+              "within_300m": 0.5759569377990431,
+              "official_total_score": null,
+              "score_note": "二维时间桶诊断，不是白皮书逐真值时间戳的距离误差。",
+              "by_horizon": {
+                "60": {
+                  "mae": 316.14427886326666,
+                  "coverage": 1.0,
+                  "distance_m": 529.6714709812076
+                },
+                "120": {
+                  "mae": 608.192325702445,
+                  "coverage": 1.0,
+                  "distance_m": 1021.5463884552543
+                },
+                "180": {
+                  "mae": 877.863653451182,
+                  "coverage": 1.0,
+                  "distance_m": 1480.4912719427948
+                },
+                "240": {
+                  "mae": 1155.8257863556335,
+                  "coverage": 1.0,
+                  "distance_m": 1949.4388413968475
+                },
+                "300": {
+                  "mae": 1424.451763868537,
+                  "coverage": 1.0,
+                  "distance_m": 2403.8463783804395
+                }
+              }
+            },
+            "parameter_count": 846096,
+            "oracle_min_candidate_ade_m": 217.9157088012406,
+            "oracle_note": "使用未来真值挑选候选，仅诊断候选覆盖，不能作为提交成绩",
+            "sessions": [
+              "0828_pm1",
+              "0829_am1",
+              "0829_am2",
+              "0829_am3"
+            ]
+          },
+          "model_config": {
+            "task": "trajectory",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_trajectory.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 32,
+            "hidden": 128,
+            "architecture": "v2",
+            "train_grid_count": null,
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto",
+            "experimental": false
+          },
+          "data": "data_trajectory.npz",
+          "evaluation_scope": "cached_window_diagnostics",
+          "target_audit": {
+            "target": "规定未来区间内辐射源的带时间戳位置轨迹",
+            "actual_labels": [
+              "rtk_xy"
+            ],
+            "actual_label_descriptions": [
+              "RTK二维5秒时间桶中位数"
+            ],
+            "target_contract_valid": false,
+            "training_target_valid": true,
+            "issues": [
+              "当前标签['rtk_xy']不是目标标签source_trajectory；禁止改标签名称来替代实际转换"
+            ],
+            "requirement": "第4、7页：仅在规定未来区间匹配和评分；明确源编号则对应，否则按同时刻平均距离一对一匹配；预测插值至每个真值时间戳，逐点距离≤100m得1、100—300m线性、>300m或缺失得0；每轨迹点分和除以真值点数，保留2位后乘0.5，总分上限5。",
+            "rule_issue": "第三题未明确预测区间长度及距离采用二维或三维；须使用本次指定区间及坐标依据，不默认300秒或二维为官方要求。",
+            "system_acceptance": "not_established"
+          },
+          "whitepaper_metrics": {
+            "status": "not_evaluated",
+            "requirement": "第4、7页：仅在规定未来区间匹配和评分；明确源编号则对应，否则按同时刻平均距离一对一匹配；预测插值至每个真值时间戳，逐点距离≤100m得1、100—300m线性、>300m或缺失得0；每轨迹点分和除以真值点数，保留2位后乘0.5，总分上限5。",
+            "reason": "原始RTK未连接，无法进行原始时刻评估",
+            "rule_issue": "第三题未明确预测区间长度及距离采用二维或三维；须使用本次指定区间及坐标依据，不默认300秒或二维为官方要求。",
+            "official_acceptance": "not_established",
+            "definition_version": 2
+          }
+        }
+      ]
+    }
+  }
+}
