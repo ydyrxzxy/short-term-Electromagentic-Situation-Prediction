@@ -94,9 +94,14 @@ def run_predict(
 
     if not (ds.field or ds.occupancy or ds.tracks):
         raise EngineError("history directory has no usable rows", 3)
-    if require_calibrated and ds.field and ds.field_unit != "dBV/m":
+    if require_calibrated and ds.field and (
+        ds.field_unit != "dBV/m" or ds.field_unit_status != "calibrated"
+    ):
         raise EngineError(
-            f"field unit is {ds.field_unit}; official submission requires calibrated dBV/m", 4)
+            f"field unit is {ds.field_unit} ({ds.field_unit_status}); "
+            "official submission requires calibrated dBV/m",
+            4,
+        )
 
     origin_dt = resolve_origin(ds, origin)
     if not ds.target_cells:
@@ -107,6 +112,7 @@ def run_predict(
     models: dict[str, Any] = {}
     model_metadata: dict[str, Any] = {}
     disabled_models: list[str] = []
+    model_notes: list[str] = []
     for task in ("field", "occupancy", "track"):
         model_path = cfg.get(f"{task}.model_path") or ""
         if model_path:
@@ -122,7 +128,29 @@ def run_predict(
             gate = saved.get("metadata", {}).get("training", {}).get("model_gate")
             if isinstance(gate, dict) and gate.get("enabled") is False:
                 disabled_models.append(task)
+                model_notes.append(f"{task} model checkpoint was disabled by its validation gate")
                 models.pop(task, None)
+                continue
+            if task == "track":
+                track_step_s = float(cfg.get("track.step_s", 5))
+                model_horizon_s = float(getattr(model, "horizon_steps", 0)) * track_step_s
+                requested_s = float(minutes) * 60.0
+                if model_horizon_s <= 0 or requested_s > model_horizon_s:
+                    disabled_models.append(task)
+                    model_notes.append(
+                        f"{task} model checkpoint covers {model_horizon_s:.0f}s but "
+                        f"{requested_s:.0f}s were requested; using deterministic fallback"
+                    )
+                    models.pop(task, None)
+            else:
+                model_horizon = int(getattr(model, "horizon_steps", 0))
+                if model_horizon and int(minutes) > model_horizon:
+                    disabled_models.append(task)
+                    model_notes.append(
+                        f"{task} model checkpoint covers {model_horizon} steps but "
+                        f"{int(minutes)} were requested; using deterministic fallback"
+                    )
+                    models.pop(task, None)
     track_scale = float(
         model_metadata.get("track", {}).get("metadata", {}).get("scale_m", cfg.get("track.scale_m", 100.0))
     )
@@ -147,8 +175,7 @@ def run_predict(
 
     parse_stats = ds.diagnostics.get("parse", {})
     warnings: list[str] = []
-    for task in disabled_models:
-        warnings.append(f"{task} model checkpoint was disabled by its validation gate")
+    warnings.extend(model_notes)
     for w in parse_stats.get("warnings", []) if isinstance(parse_stats, dict) else []:
         warnings.append(str(w))
     for result in (field_result, occ_result, track_result):
@@ -228,6 +255,7 @@ def run_predict(
         "warnings": predictions["warnings"],
         "fallback_used": _actual_fallback_used(field_result, occ_result, track_result),
         "disabled_models": sorted(disabled_models),
+        "model_notes": model_notes,
         "created_at": to_iso(datetime.now(timezone.utc)),
     }
     diagnostics = {

@@ -8,7 +8,7 @@ from typing import Any
 
 
 DEFAULT_CONFIG: dict[str, Any] = {
-    "engine_version": "ctp3-0.2.0",
+    "engine_version": "ctp3-0.3.0",
     "field": {
         "step_s": 60,
         "history_steps": 10,
@@ -55,6 +55,12 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "target_cells": [],
         "output_timezone": "UTC",
         "default_target_count": 5,
+    },
+    "submission": {
+        "profile": "generic",
+        "timezone": "UTC",
+        "expected_field_cells": 5,
+        "expected_horizon_minutes": 5,
     },
     "grid": {
         "origin_east_m": 0.0,
@@ -139,6 +145,18 @@ class Config:
             raise ValueError("track limits must be positive")
         if t["step_s"] <= 0 or t["horizon_s"] <= 0:
             raise ValueError("track step/horizon must be positive")
+        sub = self.section("submission")
+        if sub["profile"] != "generic":
+            raise ValueError("submission.profile must be 'generic'")
+        try:
+            from zoneinfo import ZoneInfo
+            ZoneInfo(str(sub["timezone"]))
+        except Exception as exc:
+            raise ValueError(f"invalid submission.timezone: {sub['timezone']}") from exc
+        if int(sub["expected_field_cells"]) < 1:
+            raise ValueError("submission.expected_field_cells must be positive")
+        if int(sub["expected_horizon_minutes"]) < 1:
+            raise ValueError("submission.expected_horizon_minutes must be positive")
         return self
 
 

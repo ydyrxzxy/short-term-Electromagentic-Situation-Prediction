@@ -47,6 +47,15 @@ class FieldEngine:
         warnings: list[str] = []
         unit = self.ds.field_unit
         status = self.ds.field_unit_status
+        model = self.model
+        if model is not None:
+            model_horizon = int(getattr(model, "horizon_steps", 0))
+            if model_horizon and int(horizon_steps) > model_horizon:
+                warnings.append(
+                    f"field model covers {model_horizon} steps but {int(horizon_steps)} were requested; "
+                    "using deterministic fallback"
+                )
+                model = None
         if not records:
             return {
                 "blocks": [],
@@ -100,12 +109,12 @@ class FieldEngine:
 
         for target in targets:
             s = cells.get(target.cell_id)
-            if self.model is not None:
-                neural = _neural_input(s, int(getattr(self.model, "history_steps", history)))
+            if model is not None:
+                neural = _neural_input(s, int(getattr(model, "history_steps", history)))
                 if neural is not None:
                     x, anchor = neural
                     with torch.inference_mode():
-                        mean, log_scale = self.model(
+                        mean, log_scale = model(
                             torch.from_numpy(x.T[None].astype(np.float32))
                         )
                     cell_neural[target.cell_id] = (

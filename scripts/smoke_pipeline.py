@@ -21,6 +21,7 @@ from make_synthetic import make  # noqa: E402
 
 from ctp3.scoring import score  # noqa: E402
 from ctp3.service import run_predict  # noqa: E402
+from ctp3.submission import export_submission  # noqa: E402
 from ctp3.training import train_task  # noqa: E402
 
 
@@ -35,7 +36,7 @@ def main() -> int:
 
     root = Path(args.root).resolve()
     if args.fresh:
-        for name in ("history", "models", "predictions"):
+        for name in ("history", "models", "predictions", "submission"):
             path = root / name
             if path.exists():
                 shutil.rmtree(path)
@@ -49,7 +50,7 @@ def main() -> int:
     make(history, seed=42, history_minutes=args.history_minutes, track_points=args.track_points)
 
     config = {
-        "engine_version": "ctp3-0.2.0",
+        "engine_version": "ctp3-0.3.0",
         "training": {
             "epochs": args.epochs,
             "batch_size": 32,
@@ -80,6 +81,12 @@ def main() -> int:
     config_path.write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
 
     result = run_predict(history, output, config_path=config_path)
+    submission_dir = root / "submission"
+    export_submission(
+        result,
+        submission_dir,
+        evaluation_id="synthetic-smoke",
+    )
     truth = json.loads((history / "truth.json").read_text(encoding="utf-8"))
     scores = {
         task: score(task, result["predictions"], truth)
@@ -90,6 +97,7 @@ def main() -> int:
         "history": str(history),
         "config": str(config_path),
         "predictions": str(output),
+        "submission": str(submission_dir),
         "method": result["predictions"]["method"],
         "warnings": result["predictions"]["warnings"],
         "model_gates": {

@@ -30,6 +30,15 @@ class OccupancyEngine:
         history = int(cfg["history_steps"])
         records = [r for r in self.ds.occupancy if r.t_utc <= origin]
         warnings: list[str] = []
+        model = self.model
+        if model is not None:
+            model_horizon = int(getattr(model, "horizon_steps", 0))
+            if model_horizon and int(horizon_steps) > model_horizon:
+                warnings.append(
+                    f"occupancy model covers {model_horizon} steps but {int(horizon_steps)} were requested; "
+                    "using deterministic fallback"
+                )
+                model = None
         if not records:
             return {
                 "blocks": [],
@@ -53,11 +62,11 @@ class OccupancyEngine:
         for source, points in series.items():
             tvals = np.asarray([p[0] for p in points], dtype=np.float64)
             vals = np.asarray([p[1] for p in points], dtype=np.float64)
-            if self.model is not None:
-                x = _neural_input(points, int(getattr(self.model, "history_steps", history)))
+            if model is not None:
+                x = _neural_input(points, int(getattr(model, "history_steps", history)))
                 if x is not None:
                     with torch.inference_mode():
-                        mean, log_scale = self.model(
+                        mean, log_scale = model(
                             torch.from_numpy(x.T[None].astype(np.float32))
                         )
                     neural[source] = (

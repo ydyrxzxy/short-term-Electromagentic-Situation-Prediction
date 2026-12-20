@@ -7,14 +7,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import torch
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from make_synthetic import make  # noqa: E402
 
-from ctp3.models import load_model, save_checkpoint  # noqa: E402
+from ctp3.models import TemporalResidualNet, load_model, save_checkpoint  # noqa: E402
 from ctp3.service import run_predict  # noqa: E402
-from ctp3.training import train_task  # noqa: E402
+from ctp3.training import _seed_torch, train_task  # noqa: E402
 
 
 class TrainingAndGateTests(unittest.TestCase):
@@ -124,6 +126,21 @@ class TrainingAndGateTests(unittest.TestCase):
         self.assertEqual(result["predictions"]["method"]["field"], "fallback_anchor_trend")
         self.assertIn("field model checkpoint was disabled by its validation gate",
                       result["predictions"]["warnings"])
+
+    def test_seeded_model_initialisation_is_reproducible(self):
+        config = {
+            "history_steps": 10,
+            "horizon_steps": 5,
+            "hidden": 8,
+            "layers": 1,
+            "in_channels": 2,
+        }
+        _seed_torch(7)
+        first = TemporalResidualNet(**config)
+        _seed_torch(7)
+        second = TemporalResidualNet(**config)
+        for left, right in zip(first.state_dict().values(), second.state_dict().values()):
+            self.assertTrue(torch.equal(left, right))
 
 
 if __name__ == "__main__":

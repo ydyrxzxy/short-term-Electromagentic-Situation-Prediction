@@ -25,12 +25,28 @@ def _bin(t: float, step_s: float) -> int:
     return int(round(t / step_s))
 
 
+def _seed_torch(seed: int) -> None:
+    """Make model initialisation reproducible across training runs.
+
+    NumPy generators were already seeded per epoch, but the torch parameter
+    initialisation was not.  Without this, otherwise identical smoke runs
+    could flip a model gate and therefore change the shipped prediction.
+    """
+    torch.manual_seed(int(seed))
+
+
 def _temporal_windows(
     series_by_bin: dict[int, float],
     history: int,
     horizon: int,
-) -> list[tuple[np.ndarray, np.ndarray, np.ndarray]]:
-    out: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    step_s: float = 60.0,
+) -> list[tuple[np.ndarray, np.ndarray, np.ndarray, float]]:
+    """Build windows; the fourth element is the absolute origin time (seconds).
+
+    Keeping the origin on the window lets the trainer make a chronological
+    hold-out split instead of randomly splitting overlapping windows.
+    """
+    out: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]] = []
     for origin, anchor in sorted(series_by_bin.items()):
         hist_vals = np.full(history, np.nan, dtype=np.float64)
         hist_mask = np.zeros(history, dtype=bool)
@@ -56,7 +72,7 @@ def _temporal_windows(
         x[:, 0] = np.where(hist_mask, hist_vals - anchor, 0.0)
         x[:, 1] = hist_mask.astype(np.float32)
         y = np.where(fut_mask, fut_vals - anchor, 0.0).astype(np.float32)
-        out.append((x, y, fut_mask.astype(np.float32)))
+        out.append((x, y, fut_mask.astype(np.float32), float(origin) * float(step_s)))
     return out
 
 
@@ -67,13 +83,13 @@ def build_field_training_data(ds: CanonicalDataset, cfg: Config) -> tuple[list, 
     grouped: dict[str, list[Any]] = defaultdict(list)
     for r in ds.field:
         grouped[r.cell_id].append(r)
-    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]] = []
     for cell_id, records in sorted(grouped.items()):
         by_bin: dict[int, list[float]] = defaultdict(list)
         for r in records:
             by_bin[_bin(r.t_utc.timestamp(), step)].append(float(r.value))
         series = {b: float(np.mean(vals)) for b, vals in by_bin.items()}
-        windows.extend(_temporal_windows(series, history, horizon))
+        windows.extend(_temporal_windows(series, history, horizon, step))
     return windows, {
         "cells": len(grouped),
         "field_unit": ds.field_unit,
@@ -122,9 +138,9 @@ def build_occupancy_training_data(ds: CanonicalDataset, cfg: Config) -> tuple[li
     horizon = int(cfg.get("occupancy.horizon_steps", 5))
     aggregation = str(cfg.get("occupancy.aggregation", "max"))
     sources = _aggregate_source(ds.occupancy, step, aggregation)
-    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]] = []
     for source, series in sorted(sources.items()):
-        windows.extend(_temporal_windows(series, history, horizon))
+        windows.extend(_temporal_windows(series, history, horizon, step))
     return windows, {
         "sources": len(sources),
         "aggregation": aggregation,
@@ -180,7 +196,7 @@ def build_track_training_data(ds: CanonicalDataset, cfg: Config) -> tuple[list, 
     for r in ds.tracks:
         if r.is_target:
             grouped[r.trajectory_id].append(r)
-    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray]] = []
+    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]] = []
     for tid, records in sorted(grouped.items()):
         records = sorted(records, key=lambda r: r.t_utc)
         if len(records) < lookback + 3:
@@ -193,7 +209,7 @@ def build_track_training_data(ds: CanonicalDataset, cfg: Config) -> tuple[list, 
         while origin <= last_t + 1e-6:
             sample = _track_arrays_for_origin(records, origin, lookback, horizon, step, scale)
             if sample is not None:
-                windows.append(sample)
+                windows.append((*sample, float(origin)))
             origin += step
     return windows, {
         "tracks": len(grouped),
@@ -203,7 +219,36 @@ def build_track_training_data(ds: CanonicalDataset, cfg: Config) -> tuple[list, 
     }
 
 
-def _split(n: int, val_fraction: float, seed: int) -> tuple[np.ndarray, np.ndarray]:
+def _split(
+    n: int,
+    val_fraction: float,
+    seed: int,
+    origins: list[float] | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Split rows for validation.
+
+    When origin timestamps are available, hold out the latest fraction of
+    distinct origins.  This mirrors the real task (forecast future time slices
+    from the past) and prevents adjacent, heavily overlapping windows from
+    landing on both sides of the split.  A deterministic random split is kept
+    as a fallback for datasets without usable time origins.
+    """
+    if origins is not None:
+        unique = sorted({float(o) for o in origins})
+        if len(unique) >= 2:
+            n_val = max(1, int(round(len(unique) * val_fraction)))
+            n_val = min(n_val, len(unique) - 1)
+            val_origins = set(unique[-n_val:])
+            val_idx = np.asarray(
+                [i for i, origin in enumerate(origins) if float(origin) in val_origins],
+                dtype=int,
+            )
+            train_idx = np.asarray(
+                [i for i, origin in enumerate(origins) if float(origin) not in val_origins],
+                dtype=int,
+            )
+            if len(train_idx) and len(val_idx):
+                return train_idx, val_idx
     rng = np.random.default_rng(seed)
     order = rng.permutation(n)
     if n < 10:
@@ -220,7 +265,7 @@ def _masked_huber(pred: torch.Tensor, target: torch.Tensor, mask: torch.Tensor, 
 
 def _train_temporal(
     kind: str,
-    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray]],
+    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]],
     cfg: Config,
     metadata: dict[str, Any],
 ) -> tuple[nn.Module, dict[str, Any]]:
@@ -238,11 +283,17 @@ def _train_temporal(
         "layers": layers,
         "in_channels": 2,
     }
+    _seed_torch(int(cfg.get("training.seed", 42)))
     model = TemporalResidualNet(**model_config)
     xt = torch.from_numpy(x.transpose(0, 2, 1))
     yt = torch.from_numpy(y)
     mt = torch.from_numpy(m)
-    split = _split(len(windows), float(cfg.get("training.val_fraction", 0.2)), int(cfg.get("training.seed", 42)))
+    split = _split(
+        len(windows),
+        float(cfg.get("training.val_fraction", 0.2)),
+        int(cfg.get("training.seed", 42)),
+        origins=[w[3] for w in windows],
+    )
     train_idx, val_idx = split
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -311,7 +362,7 @@ def _train_temporal(
 
 
 def _train_track(
-    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray]],
+    windows: list[tuple[np.ndarray, np.ndarray, np.ndarray, float]],
     cfg: Config,
     metadata: dict[str, Any],
 ) -> tuple[nn.Module, dict[str, Any]]:
@@ -327,11 +378,17 @@ def _train_track(
         "hidden": hidden,
         "in_channels": 3,
     }
+    _seed_torch(int(cfg.get("training.seed", 42)))
     model = TrackSequenceNet(**model_config)
     xt = torch.from_numpy(x)
     yt = torch.from_numpy(y)
     mt = torch.from_numpy(m)[..., None]
-    split = _split(len(windows), float(cfg.get("training.val_fraction", 0.2)), int(cfg.get("training.seed", 42)))
+    split = _split(
+        len(windows),
+        float(cfg.get("training.val_fraction", 0.2)),
+        int(cfg.get("training.seed", 42)),
+        origins=[w[3] for w in windows],
+    )
     train_idx, val_idx = split
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -406,18 +463,33 @@ def _validation_gate(
     with torch.no_grad():
         if temporal:
             pred, _ = model(xt[idx])
+            baseline = torch.zeros_like(yt[idx])
+            baseline_name = "persistence"
         else:
             pred = model(xt[idx])
+            # Track windows are scaled relative to the latest history point.
+            # The last two input positions therefore encode a constant-velocity
+            # extrapolation; it is a much stronger baseline than zero motion.
+            steps = torch.arange(
+                1, yt.shape[1] + 1, dtype=xt.dtype, device=xt.device
+            ).view(1, -1, 1)
+            baseline = -xt[idx, -2, :2].unsqueeze(1) * steps
+            baseline_name = "constant_velocity"
         mask = mt[idx]
         model_loss = float(_masked_huber(pred, yt[idx], mask).item())
-        anchor_loss = float(_masked_huber(torch.zeros_like(yt[idx]), yt[idx], mask).item())
+        anchor_loss = float(_masked_huber(baseline, yt[idx], mask).item())
     enabled = bool(model_loss < anchor_loss)
     return {
         "enabled": enabled,
         "criterion": "held-out Huber point loss",
+        "baseline": baseline_name,
         "model_loss": model_loss,
         "anchor_loss": anchor_loss,
-        "reason": "model beats anchor on validation" if enabled else "anchor beats model on validation",
+        "reason": (
+            f"model beats {baseline_name} on validation"
+            if enabled
+            else f"{baseline_name} beats model on validation"
+        ),
     }
 
 

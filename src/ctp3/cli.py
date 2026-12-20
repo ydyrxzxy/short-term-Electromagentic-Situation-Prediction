@@ -9,6 +9,7 @@ from pathlib import Path
 from .config import load_config
 from .scoring import score
 from .service import EngineError, run_predict
+from .submission import SUPPORTED_PROFILES, export_submission
 from .timeutil import parse_time
 from .training import train_task
 
@@ -24,6 +25,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--origin", default=None)
     p.add_argument("--config", default=None)
     p.add_argument("--require-calibrated", action="store_true")
+    p.add_argument("--submission", default=None, help="also write a competition submission package")
+    p.add_argument("--profile", choices=SUPPORTED_PROFILES, default="generic")
+    p.add_argument("--evaluation-id", default=None)
+    p.add_argument("--submission-timezone", default=None)
+    e = sub.add_parser("export", help="write a submission package from canonical predictions")
+    e.add_argument("--predictions", required=True)
+    e.add_argument("--output", required=True)
+    e.add_argument("--manifest", default=None)
+    e.add_argument("--diagnostics", default=None)
+    e.add_argument("--config", default=None)
+    e.add_argument("--profile", choices=SUPPORTED_PROFILES, default="generic")
+    e.add_argument("--evaluation-id", default=None)
+    e.add_argument("--timezone", default=None)
     s = sub.add_parser("score", help="score predictions against a local truth JSON")
     s.add_argument("--task", required=True, choices=("field", "occupancy", "track"))
     s.add_argument("--predictions", required=True)
@@ -44,15 +58,45 @@ def main(argv: list[str] | None = None) -> int:
         try:
             config = load_config(args.config)
             origin = parse_time(args.origin) if args.origin else None
-            run_predict(
+            result = run_predict(
                 args.history, args.output, minutes=args.minutes,
                 grid_step=args.grid_step, origin=origin, config=config,
                 require_calibrated=args.require_calibrated,
             )
+            if args.submission:
+                export_submission(
+                    result,
+                    args.submission,
+                    config=config,
+                    profile=args.profile,
+                    evaluation_id=args.evaluation_id,
+                    timezone_name=args.submission_timezone,
+                )
         except EngineError as exc:
             print(f"错误: {exc}", file=sys.stderr)
             return exc.exit_code
-        except (ValueError, FileNotFoundError) as exc:
+        except (ValueError, KeyError, FileNotFoundError) as exc:
+            print(f"错误: {exc}", file=sys.stderr)
+            return 2
+        return 0
+    if args.command == "export":
+        try:
+            with open(args.predictions, "r", encoding="utf-8-sig") as f:
+                predictions = json.load(f)
+            manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8-sig")) if args.manifest else None
+            diagnostics = json.loads(Path(args.diagnostics).read_text(encoding="utf-8-sig")) if args.diagnostics else None
+            config = load_config(args.config)
+            export_submission(
+                predictions,
+                args.output,
+                config=config,
+                profile=args.profile,
+                evaluation_id=args.evaluation_id,
+                timezone_name=args.timezone,
+                source_manifest=manifest,
+                source_diagnostics=diagnostics,
+            )
+        except (ValueError, KeyError, FileNotFoundError, json.JSONDecodeError) as exc:
             print(f"错误: {exc}", file=sys.stderr)
             return 2
         return 0

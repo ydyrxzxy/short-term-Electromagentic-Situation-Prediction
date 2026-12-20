@@ -29,6 +29,15 @@ class TrackEngine:
         lookback = float(cfg["lookback_s"])
         max_points = int(cfg["max_history_points"])
         warnings: list[str] = []
+        model = self.model
+        if model is not None:
+            model_horizon_s = int(getattr(model, "horizon_steps", 0)) * step_s
+            if model_horizon_s > 0 and horizon_s > model_horizon_s:
+                warnings.append(
+                    f"track model covers {model_horizon_s}s but {horizon_s}s were requested; "
+                    "using deterministic fallback"
+                )
+                model = None
         records = [r for r in self.ds.tracks if r.t_utc <= origin and r.is_target]
         by_id: dict[str, list] = defaultdict(list)
         for r in records:
@@ -49,14 +58,15 @@ class TrackEngine:
             if len(recent) >= 2:
                 pts = recent
             pts = pts[-max_points:]
-            if self.model is not None:
+            if model is not None:
                 neural = _predict_model(
                     tid,
                     pts,
                     origin,
-                    self.model,
+                    model,
                     step_s,
                     self.scale_m,
+                    horizon_points=max(1, int(math.ceil(horizon_s / step_s))),
                 )
                 if neural is not None:
                     output.append(neural)
@@ -78,7 +88,7 @@ class TrackEngine:
         return {
             "tracks": output,
             "origin_utc": to_iso(origin),
-            "method": "model_gru_trajectory+fallback_imm_five_primitives" if self.model is not None else "fallback_imm_five_primitives",
+            "method": "model_gru_trajectory+fallback_imm_five_primitives" if model is not None else "fallback_imm_five_primitives",
             "warnings": warnings,
             "diagnostics": {
                 "track_rows_used": len(records),
@@ -89,7 +99,15 @@ class TrackEngine:
         }
 
 
-def _predict_model(tid: str, pts, origin: datetime, model, step_s: int, scale_m: float) -> dict[str, Any] | None:
+def _predict_model(
+    tid: str,
+    pts,
+    origin: datetime,
+    model,
+    step_s: int,
+    scale_m: float,
+    horizon_points: int | None = None,
+) -> dict[str, Any] | None:
     if not pts:
         return None
     last = pts[-1]
@@ -102,6 +120,8 @@ def _predict_model(tid: str, pts, origin: datetime, model, step_s: int, scale_m:
     horizon = int(getattr(model, "horizon_steps", 0))
     if lookback < 2 or horizon < 1:
         return None
+    if horizon_points is not None:
+        horizon = min(horizon, max(1, int(horizon_points)))
     ts = np.asarray([p.t_utc.timestamp() for p in pts], dtype=np.float64)
     xs = np.asarray([p.east_m for p in pts], dtype=np.float64)
     ys = np.asarray([p.north_m for p in pts], dtype=np.float64)
@@ -125,6 +145,7 @@ def _predict_model(tid: str, pts, origin: datetime, model, step_s: int, scale_m:
     x[:, 2] = hist_mask.astype(np.float32)
     with torch.inference_mode():
         pred = model(torch.from_numpy(x[None])).cpu().numpy()[0]
+    pred = pred[:horizon]
     pos = np.stack((anchor_x + pred[:, 0] * scale_m, anchor_y + pred[:, 1] * scale_m), axis=-1)
     times = [origin.timestamp() + (i + 1) * step_s for i in range(horizon)]
     quality = min(1.0, len(pts) / 8.0)
@@ -219,15 +240,59 @@ def _predict_one(
         confidence = 0.2
         pos_sigma = float(last.sigma_xy_m or 100.0)
 
+    # A constant-acceleration primitive is enabled only when a quadratic fit
+    # explains the recent positions materially better than a straight line.
+    # This captures slowly accelerating / decelerating tracks without making
+    # every trajectory extrapolate its last curvature for five minutes.
+    accel_x = accel_y = 0.0
+    accel_weight = 0.0
+    if n >= 6:
+        try:
+            t_mean = float(times.mean())
+            tt = times - t_mean
+            coef_x = np.polyfit(tt, xs, 2)
+            coef_y = np.polyfit(tt, ys, 2)
+            ax = float(2.0 * coef_x[0])
+            ay = float(2.0 * coef_y[0])
+            # Velocity at the forecast origin, derived from the quadratic fit.
+            vx_quad = float(coef_x[1] - 2.0 * coef_x[0] * t_mean)
+            vy_quad = float(coef_y[1] - 2.0 * coef_y[0] * t_mean)
+            lin_x = np.polyval(np.polyfit(tt, xs, 1), tt)
+            lin_y = np.polyval(np.polyfit(tt, ys, 1), tt)
+            quad_x = np.polyval(coef_x, tt)
+            quad_y = np.polyval(coef_y, tt)
+            rms_lin = float(np.sqrt(np.mean((xs - lin_x) ** 2 + (ys - lin_y) ** 2)))
+            rms_quad = float(np.sqrt(np.mean((xs - quad_x) ** 2 + (ys - quad_y) ** 2)))
+            accel_mag = math.hypot(ax, ay)
+            normal_accel = abs(ax * vy - ay * vx) / max(speed, 1e-9)
+            if (
+                rms_lin > 1e-3
+                and rms_quad < 0.6 * rms_lin
+                and 1e-4 < accel_mag <= max_accel
+                and (
+                    speed < 1e-3
+                    or normal_accel <= 0.4 * accel_mag
+                    or abs(turn) <= max(1e-4, turn_prior * 0.25)
+                )
+            ):
+                qspeed = math.hypot(vx_quad, vy_quad)
+                if qspeed > max_speed:
+                    vx_quad *= max_speed / qspeed
+                    vy_quad *= max_speed / qspeed
+                vx, vy = vx_quad, vy_quad
+                speed = math.hypot(vx, vy)
+                heading = math.atan2(vy, vx)
+                accel_x, accel_y = ax, ay
+                accel_weight = min(
+                    0.90, 0.25 + 0.65 * (1.0 - rms_quad / max(rms_lin, 1e-9))
+                )
+        except (np.linalg.LinAlgError, ValueError):
+            accel_weight = 0.0
+
     # Project the estimate from the last observation to the forecast origin.
     age = max(0.0, (origin - last.t_utc).total_seconds())
     px = x0 + vx * age
     py = y0 + vy * age
-    if speed > max_accel * max(age, 0.0):
-        # Do not let a long gap manufacture a high-speed state.
-        speed = min(speed, max_accel * max(age, 1.0))
-        vx = speed * math.cos(heading)
-        vy = speed * math.sin(heading)
 
     # Five motion primitives.  The low-speed fallback gives hold/damped
     # priority; turn primitives receive weight only when there is evidence of
@@ -249,6 +314,9 @@ def _predict_one(
             "left": left / total,
             "right": right / total,
         }
+        if accel_weight > 0.0:
+            primitives = {name: weight * (1.0 - accel_weight) for name, weight in primitives.items()}
+            primitives["accel"] = accel_weight
 
     n_steps = max(1, int(math.ceil(horizon_s / step_s)))
     times_out = [origin.timestamp() + (i + 1) * step_s for i in range(n_steps)]
@@ -259,8 +327,8 @@ def _predict_one(
     for name in primitives:
         primitive_positions[name] = _simulate_primitive(
             name, px, py, vx, vy, heading, turn, step_s, n_steps,
-            max_speed=max_speed, max_turn=max_turn, turn_prior=turn_prior,
-            damping_tau=damping_tau,
+            max_speed=max_speed, max_accel=max_accel, max_turn=max_turn, turn_prior=turn_prior,
+            damping_tau=damping_tau, ax=accel_x, ay=accel_y,
         )
     for i in range(n_steps):
         xx = sum(primitives[name] * primitive_positions[name][i][0] for name in primitives)
@@ -286,6 +354,7 @@ def _predict_one(
         "confidence": conf_label,
         "confidence_numeric": round(confidence, 4),
         "velocity_mps": round(float(speed), 4),
+        "acceleration_mps2": [round(float(accel_x), 6), round(float(accel_y), 6)],
         "points": points,
         "quality": "ok" if n >= 4 else "low_history",
     }
@@ -294,7 +363,8 @@ def _predict_one(
 def _simulate_primitive(
     name: str, px: float, py: float, vx: float, vy: float, heading: float, turn: float,
     step_s: int, n_steps: int, *, max_speed: float, max_turn: float,
-    turn_prior: float, damping_tau: float,
+    turn_prior: float, damping_tau: float, ax: float = 0.0, ay: float = 0.0,
+    max_accel: float = 3.0,
 ) -> list[tuple[float, float]]:
     out: list[tuple[float, float]] = []
     speed = math.hypot(vx, vy)
@@ -307,6 +377,22 @@ def _simulate_primitive(
             # Integral of v0*exp(-t/tau) from 0 to T.
             distance = max(0.0, speed * max(damping_tau, 0.0) * (1.0 - math.exp(-t / max(damping_tau, 1e-6))))
             out.append((px + math.cos(heading) * distance, py + math.sin(heading) * distance))
+        return out
+    if name == "accel":
+        accel_mag = math.hypot(ax, ay)
+        if accel_mag > max_accel:
+            ax, ay = ax * max_accel / accel_mag, ay * max_accel / accel_mag
+        t_end = max(1, n_steps) * step_s
+        end_speed = math.hypot(vx + ax * t_end, vy + ay * t_end)
+        if end_speed > max_speed and accel_mag > 1e-12:
+            room = max(0.0, max_speed - math.hypot(vx, vy))
+            limit = room / max(t_end, 1e-9)
+            scale = min(1.0, limit / max(accel_mag, 1e-12))
+            ax, ay = ax * scale, ay * scale
+        out = []
+        for i in range(n_steps):
+            t = (i + 1) * step_s
+            out.append((px + vx * t + 0.5 * ax * t * t, py + vy * t + 0.5 * ay * t * t))
         return out
     omega = 0.0
     if name == "left":
