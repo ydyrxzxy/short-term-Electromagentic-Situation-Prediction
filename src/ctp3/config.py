@@ -1,0 +1,157 @@
+"""Configuration loading (JSON; no YAML dependency)."""
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+from typing import Any
+
+
+DEFAULT_CONFIG: dict[str, Any] = {
+    "engine_version": "ctp3-0.2.0",
+    "field": {
+        "step_s": 60,
+        "history_steps": 10,
+        "horizon_steps": 5,
+        "max_change_db": 6.0,
+        "max_slope_db_per_min": 2.0,
+        "min_sigma_db": 0.5,
+        "spatial_k": 64,
+        "spatial_mode": "gp",
+        "gp_length_m": 120.0,
+        "gp_noise": 0.25,
+        "model_path": "",
+        "calibration_path": "",
+        "bounds": [-200.0, 300.0],
+        "tcn_hidden": 64,
+        "tcn_layers": 3,
+    },
+    "occupancy": {
+        "step_s": 60,
+        "history_steps": 15,
+        "horizon_steps": 5,
+        "ewma_alpha": 0.3,
+        "active_threshold": 5.0,
+        "shrinkage": 2.0,
+        "aggregation": "max",           # max | mean | bandwidth_weighted
+        "model_path": "",
+        "tcn_hidden": 64,
+        "tcn_layers": 3,
+    },
+    "track": {
+        "step_s": 5,
+        "horizon_s": 300,
+        "lookback_s": 120,
+        "max_history_points": 60,
+        "max_speed_mps": 50.0,
+        "max_turn_rate_radps": 0.08,
+        "max_accel_mps2": 3.0,
+        "turn_rate_prior_radps": 0.05,
+        "damping_tau_s": 600.0,
+        "model_path": "",
+    },
+    "service": {
+        "grid_step_m": 10,
+        "target_cells": [],
+        "output_timezone": "UTC",
+        "default_target_count": 5,
+    },
+    "grid": {
+        "origin_east_m": 0.0,
+        "origin_north_m": 0.0,
+        "step_m": 10.0,
+        "width_m": 1000.0,
+        "height_m": 1000.0,
+        "altitude_m": 0.0,
+    },
+    "training": {
+        "epochs": 8,
+        "batch_size": 128,
+        "learning_rate": 0.001,
+        "weight_decay": 0.0001,
+        "val_fraction": 0.2,
+        "seed": 42,
+    },
+    "assume_timezone": "UTC",
+}
+
+
+def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    out = copy.deepcopy(base)
+    for key, value in override.items():
+        if isinstance(value, dict) and isinstance(out.get(key), dict):
+            out[key] = _deep_merge(out[key], value)
+        else:
+            out[key] = copy.deepcopy(value)
+    return out
+
+
+class Config:
+    """Thin wrapper with dotted-path lookup and deterministic defaults."""
+
+    def __init__(self, data: dict[str, Any] | None = None, source: str | None = None):
+        self.data = _deep_merge(DEFAULT_CONFIG, data or {})
+        self.source = source
+
+    def get(self, path: str, default: Any = None) -> Any:
+        cur: Any = self.data
+        for key in path.split("."):
+            if not isinstance(cur, dict) or key not in cur:
+                return default
+            cur = cur[key]
+        return cur
+
+    def section(self, name: str) -> dict[str, Any]:
+        value = self.get(name, {})
+        if not isinstance(value, dict):
+            raise ValueError(f"config section must be an object: {name}")
+        return value
+
+    def set(self, path: str, value: Any) -> None:
+        parts = path.split(".")
+        cur = self.data
+        for key in parts[:-1]:
+            nxt = cur.get(key)
+            if not isinstance(nxt, dict):
+                nxt = {}
+                cur[key] = nxt
+            cur = nxt
+        cur[parts[-1]] = value
+
+    def validate(self) -> "Config":
+        f = self.section("field")
+        if f["history_steps"] < 2:
+            raise ValueError("field.history_steps must be >= 2")
+        if f["horizon_steps"] != 5:
+            # The current user-facing contract is five one-minute horizons.
+            raise ValueError("third-task horizon_steps must be 5")
+        if f["step_s"] <= 0:
+            raise ValueError("field.step_s must be positive")
+        if not (0 < f["gp_noise"] < 1e6):
+            raise ValueError("field.gp_noise must be positive")
+        o = self.section("occupancy")
+        if not (0 < o["ewma_alpha"] <= 1):
+            raise ValueError("occupancy.ewma_alpha must be in (0,1]")
+        if o["aggregation"] not in ("max", "mean", "bandwidth_weighted"):
+            raise ValueError("occupancy.aggregation is invalid")
+        t = self.section("track")
+        if t["max_speed_mps"] <= 0 or t["max_turn_rate_radps"] <= 0:
+            raise ValueError("track limits must be positive")
+        if t["step_s"] <= 0 or t["horizon_s"] <= 0:
+            raise ValueError("track step/horizon must be positive")
+        return self
+
+
+def load_config(path: str | Path | None = None) -> Config:
+    data: dict[str, Any] = {}
+    source = None
+    if path is not None:
+        p = Path(path)
+        if not p.exists():
+            raise FileNotFoundError(p)
+        with p.open("r", encoding="utf-8-sig") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            raise ValueError("config root must be a JSON object")
+        source = str(p)
+    return Config(data, source=source).validate()

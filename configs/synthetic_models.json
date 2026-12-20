@@ -1,0 +1,42 @@
+{
+  "engine_version": "ctp3-0.2.0",
+  "field": {
+    "step_s": 60,
+    "history_steps": 10,
+    "horizon_steps": 5,
+    "model_path": "models/synthetic_field.pt"
+  },
+  "occupancy": {
+    "step_s": 60,
+    "history_steps": 15,
+    "horizon_steps": 5,
+    "model_path": "models/synthetic_occupancy.pt",
+    "aggregation": "max"
+  },
+  "track": {
+    "step_s": 5,
+    "horizon_s": 300,
+    "lookback_s": 60,
+    "max_history_points": 60,
+    "model_path": "models/synthetic_track.pt"
+  },
+  "service": {
+    "grid_step_m": 10,
+    "target_cells": [
+      {"cell_id": "T1", "east_m": 100.0, "north_m": 100.0},
+      {"cell_id": "T2", "east_m": 400.0, "north_m": 250.0},
+      {"cell_id": "T3", "east_m": 700.0, "north_m": 500.0},
+      {"cell_id": "T4", "east_m": 250.0, "north_m": 800.0},
+      {"cell_id": "T5", "east_m": 900.0, "north_m": 100.0}
+    ]
+  },
+  "grid": {
+    "origin_east_m": 0.0,
+    "origin_north_m": 0.0,
+    "step_m": 10.0,
+    "width_m": 1000.0,
+    "height_m": 1000.0,
+    "altitude_m": 0.0
+  },
+  "assume_timezone": "UTC"
+}

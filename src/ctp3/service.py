@@ -1,0 +1,298 @@
+"""End-to-end prediction service and output contract writer."""
+from __future__ import annotations
+
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from .adapters import load_dataset, target_cells_from_config
+from .config import Config, load_config
+from .engines import FieldEngine, OccupancyEngine, TrackEngine
+from .io import input_fingerprint, sha256_file, write_csv, write_json
+from .models import load_model
+from .schema import CanonicalDataset, TargetCell
+from .timeutil import parse_time, to_iso
+
+
+class EngineError(Exception):
+    def __init__(self, message: str, exit_code: int = 1):
+        super().__init__(message)
+        self.exit_code = int(exit_code)
+
+
+def resolve_origin(ds: CanonicalDataset, explicit: datetime | None = None) -> datetime:
+    if explicit is not None:
+        if explicit.tzinfo is None:
+            raise EngineError("explicit origin must be timezone-aware", 2)
+        ds.origin_utc = explicit
+        return explicit
+    if ds.origin_utc is not None:
+        return ds.origin_utc
+    for rows in (ds.field, ds.occupancy, ds.tracks):
+        if rows:
+            latest = max(r.t_utc for r in rows)
+            ds.origin_utc = latest
+            return latest
+    raise EngineError("history contains no usable rows", 3)
+
+
+def _actual_fallback_used(
+    field_result: dict[str, Any],
+    occ_result: dict[str, Any],
+    track_result: dict[str, Any],
+) -> bool:
+    """Report whether any output point came from a deterministic fallback path."""
+    for block in field_result.get("blocks", []) or []:
+        for cell in block.get("cells", []) or []:
+            basis = str(cell.get("basis", ""))
+            if basis.startswith("fallback") or basis.startswith("no_field"):
+                return True
+    for block in occ_result.get("blocks", []) or []:
+        for source in block.get("sources", []) or []:
+            if str(source.get("basis", "")).startswith("fallback"):
+                return True
+    for track in track_result.get("tracks", []) or []:
+        if str(track.get("basis", "")).startswith("fallback"):
+            return True
+    return False
+
+
+def run_predict(
+    history_dir: str | Path,
+    output_dir: str | Path,
+    *,
+    minutes: int = 5,
+    grid_step: int = 10,
+    origin: datetime | None = None,
+    config_path: str | Path | None = None,
+    config: Config | None = None,
+    require_calibrated: bool = False,
+) -> dict[str, Any]:
+    if int(minutes) < 1 or int(minutes) > 60:
+        raise EngineError("minutes must be in [1, 60]", 2)
+    history_dir = Path(history_dir)
+    output_dir = Path(output_dir)
+    if output_dir.exists():
+        raise EngineError(f"output directory already exists: {output_dir}", 2)
+    if not history_dir.exists() or not history_dir.is_dir():
+        raise EngineError(f"history directory not found: {history_dir}", 2)
+    if not (history_dir / "manifest.json").exists():
+        # Legacy history needs at least one recognised table.
+        candidates = [p for p in history_dir.rglob("*") if p.is_file() and p.suffix.lower() in (".csv", ".json", ".jsonl")]
+        if not candidates:
+            raise EngineError("history directory has no supported rows", 3)
+
+    cfg = config or load_config(config_path)
+    try:
+        ds = load_dataset(history_dir, cfg)
+        ds.validate()
+    except FileNotFoundError as exc:
+        raise EngineError(str(exc), 3) from exc
+    except ValueError as exc:
+        raise EngineError(str(exc), 3) from exc
+
+    if not (ds.field or ds.occupancy or ds.tracks):
+        raise EngineError("history directory has no usable rows", 3)
+    if require_calibrated and ds.field and ds.field_unit != "dBV/m":
+        raise EngineError(
+            f"field unit is {ds.field_unit}; official submission requires calibrated dBV/m", 4)
+
+    origin_dt = resolve_origin(ds, origin)
+    if not ds.target_cells:
+        ds.target_cells = target_cells_from_config(cfg)
+    if not ds.grid_spec.target_cells and ds.target_cells:
+        ds.grid_spec.target_cells = list(ds.target_cells)
+
+    models: dict[str, Any] = {}
+    model_metadata: dict[str, Any] = {}
+    disabled_models: list[str] = []
+    for task in ("field", "occupancy", "track"):
+        model_path = cfg.get(f"{task}.model_path") or ""
+        if model_path:
+            path = Path(model_path)
+            if not path.is_file():
+                raise EngineError(f"{task} model checkpoint not found: {path}", 4)
+            try:
+                model, saved = load_model(path)
+            except (ValueError, RuntimeError) as exc:
+                raise EngineError(f"failed to load {task} model checkpoint {path}: {exc}", 4) from exc
+            models[task] = model
+            model_metadata[task] = saved
+            gate = saved.get("metadata", {}).get("training", {}).get("model_gate")
+            if isinstance(gate, dict) and gate.get("enabled") is False:
+                disabled_models.append(task)
+                models.pop(task, None)
+    track_scale = float(
+        model_metadata.get("track", {}).get("metadata", {}).get("scale_m", cfg.get("track.scale_m", 100.0))
+    )
+    field_result = FieldEngine(ds, cfg, models.get("field")).predict(origin_dt, horizon_steps=int(minutes))
+    occ_result = OccupancyEngine(ds, cfg, models.get("occupancy")).predict(origin_dt, horizon_steps=int(minutes))
+    track_result = TrackEngine(ds, cfg, models.get("track"), scale_m=track_scale).predict(
+        origin_dt, horizon_steps=int(minutes)
+    )
+    if not ds.target_cells:
+        inferred = field_result.get("diagnostics", {}).get("targets", [])
+        ds.target_cells = [
+            TargetCell(
+                cell_id=str(t["cell_id"]),
+                east_m=float(t["east_m"]),
+                north_m=float(t["north_m"]),
+            )
+            for t in inferred
+            if isinstance(t, dict) and "cell_id" in t
+        ]
+        if ds.target_cells:
+            ds.grid_spec.target_cells = list(ds.target_cells)
+
+    parse_stats = ds.diagnostics.get("parse", {})
+    warnings: list[str] = []
+    for task in disabled_models:
+        warnings.append(f"{task} model checkpoint was disabled by its validation gate")
+    for w in parse_stats.get("warnings", []) if isinstance(parse_stats, dict) else []:
+        warnings.append(str(w))
+    for result in (field_result, occ_result, track_result):
+        warnings.extend(str(w) for w in result.get("warnings", []))
+    if ds.field and ds.field_unit != "dBV/m":
+        warnings.append(f"field unit is {ds.field_unit}; output is not an official dBV/m submission")
+    if track_result.get("tracks"):
+        # Track JSON can be large; this is a quality warning, not an error.
+        pass
+
+    method = {
+        "field": field_result.get("method", "fallback"),
+        "occupancy": occ_result.get("method", "fallback"),
+        "track": track_result.get("method", "fallback"),
+        "baseline": "legacy-compatible fallback remains available; configured checkpoints add learned residuals",
+    }
+    field_blocks = field_result.get("blocks", [])
+    occ_blocks = occ_result.get("blocks", [])
+    tracks = track_result.get("tracks", [])
+    snapshots = len({r.t_utc for r in ds.field}) if ds.field else 0
+    source_ids = sorted({r.source_id for r in ds.occupancy})
+    track_ids = sorted({r.trajectory_id for r in ds.tracks if r.is_target})
+    predictions: dict[str, Any] = {
+        "schema_version": 1,
+        "engine_version": cfg.get("engine_version", "ctp3"),
+        "origin_utc": to_iso(origin_dt),
+        "horizon_minutes": int(minutes),
+        "step_minutes": 1,
+        "step_s": int(cfg.get("field.step_s", 60)),
+        "grid_step_m": int(grid_step),
+        "field_unit": field_result.get("field_unit", "unknown"),
+        "unit_status": field_result.get("unit_status", "unknown"),
+        "method": method,
+        "sufficiency": {
+            "snapshots": snapshots,
+            "field_cells": len({r.cell_id for r in ds.field}),
+            "field_state": "ok" if field_blocks else "missing",
+            "occupancy_sources": len(source_ids),
+            "track_count": len(tracks),
+            "field_rows": len(ds.field),
+            "occupancy_rows": len(ds.occupancy),
+            "track_rows": len(ds.tracks),
+        },
+        "field": field_blocks,
+        "occupancy": occ_blocks,
+        "track": tracks,
+        "warnings": sorted(set(warnings)),
+    }
+
+    input_files = [Path(p) for p in ds.metadata.get("input_files", []) if p]
+    input_hash = input_fingerprint(input_files) if input_files else {"files": [], "hash": ""}
+    model_versions: dict[str, str] = {}
+    model_hashes: dict[str, str] = {}
+    for task in ("field", "occupancy", "track"):
+        model_path = cfg.get(f"{task}.model_path") or ""
+        model_versions[task] = str(model_path)
+        if model_path and Path(model_path).exists():
+            model_hashes[task] = sha256_file(model_path)
+
+    manifest = {
+        "schema_version": 1,
+        "engine_version": cfg.get("engine_version", "ctp3"),
+        "model_versions": model_versions,
+        "model_hashes": model_hashes,
+        "calibration_id": str(cfg.get("field.calibration_path") or "none"),
+        "field_unit_status": predictions["unit_status"],
+        "origin_utc": predictions["origin_utc"],
+        "target_cells": [
+            {"cell_id": t.cell_id, "east_m": t.east_m, "north_m": t.north_m}
+            for t in ds.grid_spec.target_cells
+        ],
+        "source_ids": source_ids,
+        "track_ids": track_ids,
+        "input_files": [str(p) for p in input_files],
+        "input_hash": input_hash.get("hash", ""),
+        "model_hashes_unavailable": not bool(model_hashes),
+        "warnings": predictions["warnings"],
+        "fallback_used": _actual_fallback_used(field_result, occ_result, track_result),
+        "disabled_models": sorted(disabled_models),
+        "created_at": to_iso(datetime.now(timezone.utc)),
+    }
+    diagnostics = {
+        "parse": parse_stats,
+        "counts": {
+            "field": len(ds.field), "occupancy": len(ds.occupancy), "tracks": len(ds.tracks),
+        },
+        "field": field_result.get("diagnostics", {}),
+        "occupancy": occ_result.get("diagnostics", {}),
+        "track": track_result.get("diagnostics", {}),
+        "field_unit": predictions["field_unit"],
+        "unit_status": predictions["unit_status"],
+        "warnings": predictions["warnings"],
+    }
+
+    _write_outputs(output_dir, predictions, manifest, diagnostics)
+    return {"predictions": predictions, "manifest": manifest, "diagnostics": diagnostics}
+
+
+def _write_outputs(output_dir: Path, predictions: dict[str, Any], manifest: dict[str, Any],
+                   diagnostics: dict[str, Any]) -> None:
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    created = False
+    try:
+        output_dir.mkdir(parents=False, exist_ok=False)
+        created = True
+        write_json(output_dir / "predictions.json", predictions)
+        write_json(output_dir / "manifest.json", manifest)
+        write_json(output_dir / "diagnostics.json", diagnostics)
+        field_rows = []
+        for block in predictions["field"]:
+            for cell in block["cells"]:
+                field_rows.append([
+                    block["snapshot_utc"], cell["east_m"], cell["north_m"],
+                    cell["p10"], cell["p50"], cell["p90"], cell["basis"],
+                ])
+        write_csv(
+            output_dir / "场强预测.csv",
+            ["snapshot_utc", "east_m", "north_m", "p10", "p50", "p90", "basis"],
+            field_rows,
+        )
+        occ_rows = []
+        for block in predictions["occupancy"]:
+            for src in block["sources"]:
+                occ_rows.append([
+                    block["t_utc"], src["source"], src["pct"], src["p10"], src["p90"], src["basis"],
+                ])
+        write_csv(
+            output_dir / "占用度预测.csv",
+            ["t_utc", "source", "pct", "p10", "p90", "basis"],
+            occ_rows,
+        )
+        track_rows = []
+        for track in predictions["track"]:
+            for point in track["points"]:
+                track_rows.append([
+                    track["trajectory_id"], point["t_utc"], point["east_m"],
+                    point["north_m"], point["conf"], track["basis"],
+                ])
+        write_csv(
+            output_dir / "轨迹预测.csv",
+            ["trajectory_id", "t_utc", "east_m", "north_m", "conf", "basis"],
+            track_rows,
+        )
+    except Exception:
+        if created and output_dir.exists():
+            shutil.rmtree(output_dir, ignore_errors=True)
+        raise EngineError(f"failed to write outputs to {output_dir}", 5)
