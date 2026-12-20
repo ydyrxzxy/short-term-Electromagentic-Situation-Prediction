@@ -1,0 +1,187 @@
+电磁态势预测——本次训练与测试汇总
+创建时间：2026-11-17T20:12:57
+运行完成不代表白皮书验收通过。先看实际训练目标，再看逐项白皮书对照。
+接收电平误差不是电场强度误差；频格观测比例差不是逐源5分钟占用误差。
+区域要求：1km×1km×200m、平面10m×10m、网格场强热力分布及未来变化；当前时序缓存测试不能验收全域空间输出。
+数据范围要求：第2页多节点同一时段10分钟IQ、测向/地理/源参数/历史态势；第8—9页1.5MHz—18GHz及原始记录。当前适配未覆盖全部格式。
+
+【白皮书目标：轨迹预测】
+训练状态：failed；最佳轮次：—
+错误：白皮书目标核验未通过：当前标签['rtk_xy']不是目标标签source_trajectory；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。
+实际训练标签：RTK二维5秒时间桶中位数
+目标差距：当前标签['rtk_xy']不是目标标签source_trajectory；禁止改标签名称来替代实际转换
+独立测试：尚未执行。训练指标不能充作白皮书测试结果。
+  白皮书指标：第4、7页：仅在规定未来区间匹配和评分；明确源编号则对应，否则按同时刻平均距离一对一匹配；预测插值至每个真值时间戳，逐点距离≤100m得1、100—300m线性、>300m或缺失得0；每轨迹点分和除以真值点数，保留2位后乘0.5，总分上限5。
+  原文边界：第三题未明确预测区间长度及距离采用二维或三维；须使用本次指定区间及坐标依据，不默认300秒或二维为官方要求。
+  对应结果：未评估；是否达标/差距：无法判断。原因：当前缓存为二维5秒桶中位数，缺本次规定区间内提交轨迹与原始真值时间戳的评测配对；ADE/FDE不能替代逐点误差，不能据其判断白皮书达标。
+
+【白皮书目标：网格电场强度预测】
+训练状态：failed；最佳轮次：—
+错误：白皮书目标核验未通过：当前标签['receiver_power_proxy']不是目标标签calibrated_field；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。
+实际训练标签：SHR接收电平代理值（不是电场强度E）
+目标差距：当前标签['receiver_power_proxy']不是目标标签calibrated_field；禁止改标签名称来替代实际转换
+独立测试：尚未执行。训练指标不能充作白皮书测试结果。
+  白皮书指标：第6页：区域场强按10m×10m网格；指定5网格提交第1、2、3、4、5分钟场强；逐网格逐时刻误差≤3dB、≤6dB分别对应0.2、0.1分，否则0。第8—9页：电场强度E，dBV/m或V/m。
+  原文边界：原文同时写5次（第1至5分钟）与每网格10分钟、总10分；保留25点误差，禁止倍乘2或擅增5次。
+  对应结果：未评估；是否达标/差距：无法判断。原因：当前缓存为receiver_power_proxy，缺指定网格的标定电场强度预测和实测值，不能计算差距。
+
+【白皮书目标：逐辐射源占用度预测】
+训练状态：failed；最佳轮次：—
+错误：白皮书目标核验未通过：当前标签['frequency_bin_observed_proxy']不是目标标签source_occupancy；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。
+实际训练标签：有观测片段的频格占用比例（不是逐源占用度）
+目标差距：当前标签['frequency_bin_observed_proxy']不是目标标签source_occupancy；禁止改标签名称来替代实际转换
+独立测试：尚未执行。训练指标不能充作白皮书测试结果。
+  白皮书指标：第6页：预测5分钟内频谱占用度；每个辐射源与实际基准占用度比较；误差严格小于3%、5%、10%分别对应0.5、0.3、0.1分，否则0。
+  原文边界：原文未写百分比误差的公式；未获得规则依据前，不把它擅定为百分点差或相对误差。
+  对应结果：未评估；是否达标/差距：无法判断。原因：当前缓存为frequency_bin_observed_proxy，缺逐源身份及完整5分钟基准占用度，不能计算单源误差。
+
+下方完整记录保留每轮loss、每次历史测试、基线、配置与错误详情；旧记录中的暂定评分不是有效白皮书结论。
+===== 完整运行记录 JSON =====
+{
+  "format_version": 2,
+  "created_at": "2026-11-17T20:12:57",
+  "kind": "train",
+  "arguments": {
+    "task": "all",
+    "data": null,
+    "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+    "epochs": 40,
+    "batch_size": 32,
+    "hidden": 128,
+    "architecture": "v2",
+    "min_epochs": 15,
+    "history": 60,
+    "horizon": 300,
+    "step": 5,
+    "stride": 30,
+    "lr": 0.0003,
+    "patience": 12,
+    "seed": 42,
+    "device": "auto",
+    "experimental": false
+  },
+  "pytorch": "2.8.0",
+  "python": "3.10.20",
+  "tasks": {
+    "trajectory": {
+      "arguments": {
+        "task": "trajectory",
+        "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_trajectory.npz",
+        "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+        "epochs": 40,
+        "batch_size": 32,
+        "hidden": 128,
+        "architecture": "v2",
+        "min_epochs": 15,
+        "history": 60,
+        "horizon": 300,
+        "step": 5,
+        "stride": 30,
+        "lr": 0.0003,
+        "patience": 12,
+        "seed": 42,
+        "device": "auto",
+        "experimental": false
+      },
+      "status": "failed",
+      "target_audit": {
+        "target": "规定未来区间内辐射源的带时间戳位置轨迹",
+        "actual_labels": [
+          "rtk_xy"
+        ],
+        "actual_label_descriptions": [
+          "RTK二维5秒时间桶中位数"
+        ],
+        "target_contract_valid": false,
+        "issues": [
+          "当前标签['rtk_xy']不是目标标签source_trajectory；禁止改标签名称来替代实际转换"
+        ],
+        "requirement": "第4、7页：仅在规定未来区间匹配和评分；明确源编号则对应，否则按同时刻平均距离一对一匹配；预测插值至每个真值时间戳，逐点距离≤100m得1、100—300m线性、>300m或缺失得0；每轨迹点分和除以真值点数，保留2位后乘0.5，总分上限5。",
+        "rule_issue": "第三题未明确预测区间长度及距离采用二维或三维；须使用本次指定区间及坐标依据，不默认300秒或二维为官方要求。",
+        "system_acceptance": "not_established"
+      },
+      "error": "白皮书目标核验未通过：当前标签['rtk_xy']不是目标标签source_trajectory；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/shireen/Desktop/电磁态势数据智能处理竞赛/train.py\", line 81, in train_task\n    raise ValueError('白皮书目标核验未通过：'+'；'.join(contract['issues'])+\nValueError: 白皮书目标核验未通过：当前标签['rtk_xy']不是目标标签source_trajectory；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。\n"
+    },
+    "field": {
+      "arguments": {
+        "task": "field",
+        "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_spectra.npz",
+        "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+        "epochs": 40,
+        "batch_size": 32,
+        "hidden": 128,
+        "architecture": "v2",
+        "min_epochs": 15,
+        "history": 60,
+        "horizon": 300,
+        "step": 5,
+        "stride": 30,
+        "lr": 0.0003,
+        "patience": 12,
+        "seed": 42,
+        "device": "auto",
+        "experimental": false
+      },
+      "status": "failed",
+      "target_audit": {
+        "target": "区域10m×10m网格的电场强度E，第1至5分钟",
+        "actual_labels": [
+          "receiver_power_proxy"
+        ],
+        "actual_label_descriptions": [
+          "SHR接收电平代理值（不是电场强度E）"
+        ],
+        "target_contract_valid": false,
+        "issues": [
+          "当前标签['receiver_power_proxy']不是目标标签calibrated_field；禁止改标签名称来替代实际转换"
+        ],
+        "requirement": "第6页：区域场强按10m×10m网格；指定5网格提交第1、2、3、4、5分钟场强；逐网格逐时刻误差≤3dB、≤6dB分别对应0.2、0.1分，否则0。第8—9页：电场强度E，dBV/m或V/m。",
+        "rule_issue": "原文同时写5次（第1至5分钟）与每网格10分钟、总10分；保留25点误差，禁止倍乘2或擅增5次。",
+        "system_acceptance": "not_established"
+      },
+      "error": "白皮书目标核验未通过：当前标签['receiver_power_proxy']不是目标标签calibrated_field；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/shireen/Desktop/电磁态势数据智能处理竞赛/train.py\", line 81, in train_task\n    raise ValueError('白皮书目标核验未通过：'+'；'.join(contract['issues'])+\nValueError: 白皮书目标核验未通过：当前标签['receiver_power_proxy']不是目标标签calibrated_field；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。\n"
+    },
+    "occupancy": {
+      "arguments": {
+        "task": "occupancy",
+        "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_spectra.npz",
+        "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+        "epochs": 40,
+        "batch_size": 32,
+        "hidden": 128,
+        "architecture": "v2",
+        "min_epochs": 15,
+        "history": 60,
+        "horizon": 300,
+        "step": 5,
+        "stride": 30,
+        "lr": 0.0003,
+        "patience": 12,
+        "seed": 42,
+        "device": "auto",
+        "experimental": false
+      },
+      "status": "failed",
+      "target_audit": {
+        "target": "每个辐射源未来完整5分钟的频谱占用度",
+        "actual_labels": [
+          "frequency_bin_observed_proxy"
+        ],
+        "actual_label_descriptions": [
+          "有观测片段的频格占用比例（不是逐源占用度）"
+        ],
+        "target_contract_valid": false,
+        "issues": [
+          "当前标签['frequency_bin_observed_proxy']不是目标标签source_occupancy；禁止改标签名称来替代实际转换"
+        ],
+        "requirement": "第6页：预测5分钟内频谱占用度；每个辐射源与实际基准占用度比较；误差严格小于3%、5%、10%分别对应0.5、0.3、0.1分，否则0。",
+        "rule_issue": "原文未写百分比误差的公式；未获得规则依据前，不把它擅定为百分点差或相对误差。",
+        "system_acceptance": "not_established"
+      },
+      "error": "白皮书目标核验未通过：当前标签['frequency_bin_observed_proxy']不是目标标签source_occupancy；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/shireen/Desktop/电磁态势数据智能处理竞赛/train.py\", line 81, in train_task\n    raise ValueError('白皮书目标核验未通过：'+'；'.join(contract['issues'])+\nValueError: 白皮书目标核验未通过：当前标签['frequency_bin_observed_proxy']不是目标标签source_occupancy；禁止改标签名称来替代实际转换。已停止训练，未改用其他目标。旧代理实验仅能显式指定 --experimental 复现。\n"
+    }
+  }
+}

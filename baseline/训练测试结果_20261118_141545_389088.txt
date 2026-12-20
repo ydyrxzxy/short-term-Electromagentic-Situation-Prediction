@@ -1,0 +1,1752 @@
+电磁态势预测——本次训练与测试汇总
+创建时间：2026-11-18T14:15:45
+运行完成不代表白皮书验收通过。先看实际训练目标，再看逐项白皮书对照。
+接收电平误差不是电场强度误差；频格观测比例差不是逐源5分钟占用误差。
+区域要求：1km×1km×200m、平面10m×10m、网格场强热力分布及未来变化；当前时序缓存测试不能验收全域空间输出。
+数据范围要求：第2页多节点同一时段10分钟IQ、测向/地理/源参数/历史态势；第8—9页1.5MHz—18GHz及原始记录。当前适配未覆盖全部格式。
+
+【白皮书目标：网格电场强度预测】
+训练状态：completed；最佳轮次：33
+本次目标：同一接收机、实测位置、频率和报告带宽的接收电平变化量（dB）。
+频段87.5–108 MHz。以5个分钟时距分别对照同一张观测掩码。绝对电场强度未评估。
+数据来自T7源4三个日期包；桶标签为实测电平中位数，时间戳为桶结束时刻。
+轮次划分：0827_pm=train，0827_evening=train，0828_am1=train，0828_am2=train，0828_pm1=train，0828_pm2=val，0828_pm3=val，0829_am1=test，0829_am2=test，0829_am3=test
+权重：/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261118_141546_127379_receiver_delta.pt
+训练集：样本数=5025
+验证集：样本数=1547
+五格接口验证：同一T7历史加常数的五槽测试，V/m与dBV/m结果一致；未增加实测地点
+训练和验证仅用G78_75；独立测试仅用G18_35，测试窗685。
+  第1至5分钟模型/基线 MAE（dB）：0.621/0.768，0.652/0.794，0.665/0.844，0.657/0.807，0.659/0.825
+训练和验证仅用G18_35；独立测试仅用G78_75，测试窗1459。
+  第1至5分钟模型/基线 MAE（dB）：0.841/0.925，0.893/0.995，0.950/1.062，0.980/1.084，0.973/1.113
+测试第4次（test）：completed（实验指标）：样本数=2144
+本地10米实测网格：2/5，G18_35、G78_75
+轮次：0829_am1, 0829_am2, 0829_am3。候选窗16284，可起报2144。
+覆盖率分母为该范围可起报的窗口数，分子为该分钟有实测值的窗口数；未来缺测不填零。
+测试热力图：/Users/shireen/Desktop/电磁态势数据智能处理竞赛/测试热力图/训练测试结果_20261118_141545_389088_test.png（同频同起报时刻，T7接收电平dBμV）
+选格：实测候选2格，种子42，不放回抽样，最多5格。
+若以全部候选窗为分母，1–5分钟可比比例依次为：11.00%，10.91%，10.75%，10.78%，10.69%
+全部测点｜分钟  有效/可起报  覆盖率  模型变化量MAE(dB)  维持最后读数MAE(dB)  基线减模型(dB)
+  1   1792/2144   83.58%   0.7660   0.8788   0.1128
+  2   1776/2144   82.84%   0.8182   0.9351   0.1169
+  3   1751/2144   81.67%   0.8614   0.9972   0.1359
+  4   1756/2144   81.90%   0.8829   1.0041   0.1212
+  5   1741/2144   81.20%   0.8821   1.0304   0.1483
+G18_35｜分钟  有效/可起报  覆盖率  模型变化量MAE(dB)  维持最后读数MAE(dB)  基线减模型(dB)
+  1   526/685   76.79%   0.6183   0.7680   0.1497
+  2   529/685   77.23%   0.6499   0.7942   0.1444
+  3   519/685   75.77%   0.6609   0.8444   0.1835
+  4   508/685   74.16%   0.6515   0.8068   0.1553
+  5   499/685   72.85%   0.6558   0.8246   0.1689
+G78_75｜分钟  有效/可起报  覆盖率  模型变化量MAE(dB)  维持最后读数MAE(dB)  基线减模型(dB)
+  1   1266/1459   86.77%   0.8274   0.9249   0.0975
+  2   1247/1459   85.47%   0.8896   0.9948   0.1053
+  3   1232/1459   84.44%   0.9458   1.0616   0.1158
+  4   1248/1459   85.54%   0.9771   1.0844   0.1073
+  5   1242/1459   85.13%   0.9730   1.1131   0.1400
+  白皮书指标：第6页：区域场强按10m×10m网格；指定5网格提交第1、2、3、4、5分钟场强；逐网格逐时刻误差≤3dB、≤6dB分别对应0.2、0.1分，否则0。第8—9页：电场强度E，dBV/m或V/m。
+  原文边界：原文同时写5次（第1至5分钟）与每网格10分钟、总10分；保留25点误差，禁止倍乘2或擅增5次。
+  对应结果：未评估；是否达标/差距：无法判断。原因：当前权重输出既有测点接收电平变化量（dB）。指定网格的绝对电场强度及对应实测基准尚未核验。
+
+下方完整记录保留每轮loss、每次历史测试、基线、配置与错误详情；旧记录中的暂定评分不是有效白皮书结论。
+===== 完整运行记录 JSON =====
+{
+  "format_version": 2,
+  "created_at": "2026-11-18T14:15:45",
+  "kind": "train",
+  "arguments": {
+    "task": "field",
+    "data": null,
+    "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+    "epochs": 40,
+    "batch_size": 128,
+    "hidden": 64,
+    "architecture": "receiver_delta",
+    "min_epochs": 15,
+    "history": 60,
+    "horizon": 300,
+    "step": 5,
+    "stride": 30,
+    "lr": 0.0003,
+    "patience": 12,
+    "seed": 42,
+    "device": "auto",
+    "experimental": false
+  },
+  "pytorch": "2.8.0",
+  "python": "3.10.20",
+  "tasks": {
+    "field": {
+      "arguments": {
+        "task": "field",
+        "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz",
+        "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+        "epochs": 40,
+        "batch_size": 128,
+        "hidden": 64,
+        "architecture": "receiver_delta",
+        "min_epochs": 15,
+        "history": 60,
+        "horizon": 300,
+        "step": 5,
+        "stride": 30,
+        "lr": 0.0003,
+        "patience": 12,
+        "seed": 42,
+        "device": "auto",
+        "experimental": false
+      },
+      "status": "completed",
+      "data_audit": {
+        "sources": [
+          {
+            "archive": "20260827_20260828_测向设备_测向定位数据.rar",
+            "sha256": "958de186188103104ae0e32c7c4d01ec3dd536c61ed4d405c97286ef36672644",
+            "member": "20260827_20260828_测向设备_测向定位数据/20260827-测向设备-测向定位数据/data_20260827.zip"
+          },
+          {
+            "archive": "20260827_20260828_测向设备_测向定位数据.rar",
+            "sha256": "958de186188103104ae0e32c7c4d01ec3dd536c61ed4d405c97286ef36672644",
+            "member": "20260827_20260828_测向设备_测向定位数据/20260828-测向设备-测向定位数据/data_20260828.zip"
+          },
+          {
+            "archive": "20260829_测向设备_测向定位数据.zip",
+            "sha256": "e87dc3148edd2ce1e59c456f1f0f075f264309db88ae55a6c5c939a17aa2f8fa",
+            "member": "20260829_▓Γ╧≥╔Φ▒╕_▓Γ╧≥╢¿╬╗╩²╛▌/data_20260829.zip"
+          }
+        ],
+        "counts": {
+          "frames": 49454,
+          "outside_area_frames": 1146,
+          "used_signal_rows": 178479
+        },
+        "timestamp_offset_counts": {
+          "28800.0": 49454
+        },
+        "origin_lon_lat": [
+          113.503,
+          31.848
+        ],
+        "grid_size_m": 10,
+        "frequency_band_hz": [
+          87500000,
+          108000000
+        ],
+        "label": "同测点、同设备、同报告频率及带宽的桶内电平中位数",
+        "rounds": {
+          "0827_pm": "train",
+          "0827_evening": "train",
+          "0828_am1": "train",
+          "0828_am2": "train",
+          "0828_pm1": "train",
+          "0828_pm2": "val",
+          "0828_pm3": "val",
+          "0829_am1": "test",
+          "0829_am2": "test",
+          "0829_am3": "test"
+        }
+      },
+      "training_target": "receiver_change_db",
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_huber": 0.4247150924041429,
+          "val_five_minute_macro_mae_db": 0.936643485804618
+        },
+        {
+          "epoch": 2,
+          "train_huber": 0.39424809273266487,
+          "val_five_minute_macro_mae_db": 0.8395940561823
+        },
+        {
+          "epoch": 3,
+          "train_huber": 0.3348328601910914,
+          "val_five_minute_macro_mae_db": 0.8081477198452213
+        },
+        {
+          "epoch": 4,
+          "train_huber": 0.3303656893714779,
+          "val_five_minute_macro_mae_db": 0.8056450491096456
+        },
+        {
+          "epoch": 5,
+          "train_huber": 0.3275731582630745,
+          "val_five_minute_macro_mae_db": 0.8060652652626553
+        },
+        {
+          "epoch": 6,
+          "train_huber": 0.32717440496239214,
+          "val_five_minute_macro_mae_db": 0.8045852765655885
+        },
+        {
+          "epoch": 7,
+          "train_huber": 0.3276034684809628,
+          "val_five_minute_macro_mae_db": 0.8041341347992287
+        },
+        {
+          "epoch": 8,
+          "train_huber": 0.32770849167881955,
+          "val_five_minute_macro_mae_db": 0.8098945159856964
+        },
+        {
+          "epoch": 9,
+          "train_huber": 0.3263660627177928,
+          "val_five_minute_macro_mae_db": 0.8047737404805977
+        },
+        {
+          "epoch": 10,
+          "train_huber": 0.3264736271869511,
+          "val_five_minute_macro_mae_db": 0.8052195966421939
+        },
+        {
+          "epoch": 11,
+          "train_huber": 0.32661164047869,
+          "val_five_minute_macro_mae_db": 0.8044505590933897
+        },
+        {
+          "epoch": 12,
+          "train_huber": 0.3257372865231123,
+          "val_five_minute_macro_mae_db": 0.8042973043167908
+        },
+        {
+          "epoch": 13,
+          "train_huber": 0.3250862705030743,
+          "val_five_minute_macro_mae_db": 0.8043120914781223
+        },
+        {
+          "epoch": 14,
+          "train_huber": 0.32503881326353734,
+          "val_five_minute_macro_mae_db": 0.8040526129531893
+        },
+        {
+          "epoch": 15,
+          "train_huber": 0.32413939984912055,
+          "val_five_minute_macro_mae_db": 0.8089102514041306
+        },
+        {
+          "epoch": 16,
+          "train_huber": 0.3248149837679753,
+          "val_five_minute_macro_mae_db": 0.8057396266641511
+        },
+        {
+          "epoch": 17,
+          "train_huber": 0.3244767408800502,
+          "val_five_minute_macro_mae_db": 0.8044860075996626
+        },
+        {
+          "epoch": 18,
+          "train_huber": 0.32445765157508877,
+          "val_five_minute_macro_mae_db": 0.8050654799647832
+        },
+        {
+          "epoch": 19,
+          "train_huber": 0.32511752523138604,
+          "val_five_minute_macro_mae_db": 0.8039203692776464
+        },
+        {
+          "epoch": 20,
+          "train_huber": 0.32398521687592013,
+          "val_five_minute_macro_mae_db": 0.806230088528037
+        },
+        {
+          "epoch": 21,
+          "train_huber": 0.32479988513084446,
+          "val_five_minute_macro_mae_db": 0.8049497230298039
+        },
+        {
+          "epoch": 22,
+          "train_huber": 0.3234724952217937,
+          "val_five_minute_macro_mae_db": 0.8040811179789547
+        },
+        {
+          "epoch": 23,
+          "train_huber": 0.3238788880590078,
+          "val_five_minute_macro_mae_db": 0.8081100984626227
+        },
+        {
+          "epoch": 24,
+          "train_huber": 0.3245952573388733,
+          "val_five_minute_macro_mae_db": 0.803944754397396
+        },
+        {
+          "epoch": 25,
+          "train_huber": 0.324140386578418,
+          "val_five_minute_macro_mae_db": 0.804476519582008
+        },
+        {
+          "epoch": 26,
+          "train_huber": 0.32419528398080455,
+          "val_five_minute_macro_mae_db": 0.8042666735922183
+        },
+        {
+          "epoch": 27,
+          "train_huber": 0.3241110660551893,
+          "val_five_minute_macro_mae_db": 0.8040616444802273
+        },
+        {
+          "epoch": 28,
+          "train_huber": 0.32302148808419157,
+          "val_five_minute_macro_mae_db": 0.8042499877477305
+        },
+        {
+          "epoch": 29,
+          "train_huber": 0.32292074454776054,
+          "val_five_minute_macro_mae_db": 0.8041348272447542
+        },
+        {
+          "epoch": 30,
+          "train_huber": 0.32317168930585966,
+          "val_five_minute_macro_mae_db": 0.804669410262487
+        },
+        {
+          "epoch": 31,
+          "train_huber": 0.32275109046975675,
+          "val_five_minute_macro_mae_db": 0.8037453309165208
+        },
+        {
+          "epoch": 32,
+          "train_huber": 0.3233583309530536,
+          "val_five_minute_macro_mae_db": 0.8095678151412743
+        },
+        {
+          "epoch": 33,
+          "train_huber": 0.3230646512122982,
+          "val_five_minute_macro_mae_db": 0.8036380148336318
+        },
+        {
+          "epoch": 34,
+          "train_huber": 0.32241533542536366,
+          "val_five_minute_macro_mae_db": 0.8038791434445832
+        },
+        {
+          "epoch": 35,
+          "train_huber": 0.3229286190394323,
+          "val_five_minute_macro_mae_db": 0.8039258911551685
+        },
+        {
+          "epoch": 36,
+          "train_huber": 0.32268239966166123,
+          "val_five_minute_macro_mae_db": 0.8059282648581387
+        },
+        {
+          "epoch": 37,
+          "train_huber": 0.32224334108617564,
+          "val_five_minute_macro_mae_db": 0.8037522393109763
+        },
+        {
+          "epoch": 38,
+          "train_huber": 0.3226751124510058,
+          "val_five_minute_macro_mae_db": 0.8038286214145698
+        },
+        {
+          "epoch": 39,
+          "train_huber": 0.3224883960966095,
+          "val_five_minute_macro_mae_db": 0.8039447836172796
+        },
+        {
+          "epoch": 40,
+          "train_huber": 0.3221085579890888,
+          "val_five_minute_macro_mae_db": 0.8047327061687355
+        }
+      ],
+      "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261118_141546_127379_receiver_delta.pt",
+      "best_epoch": 33,
+      "training_metrics": {
+        "samples": 5025,
+        "scheduled_windows": 63868,
+        "rounds": [
+          "0827_evening",
+          "0827_pm",
+          "0828_am1",
+          "0828_am2",
+          "0828_pm1"
+        ],
+        "by_minute": [
+          {
+            "minute": 1,
+            "valid": 4266,
+            "eligible": 5025,
+            "coverage": 0.848955223880597,
+            "model_mae_db": 0.5983573511670541,
+            "persistence_mae_db": 0.7174694995281007,
+            "improvement_db": 0.11911214836104653
+          },
+          {
+            "minute": 2,
+            "valid": 4171,
+            "eligible": 5025,
+            "coverage": 0.8300497512437811,
+            "model_mae_db": 0.6214634088167014,
+            "persistence_mae_db": 0.7607803845457024,
+            "improvement_db": 0.13931697572900098
+          },
+          {
+            "minute": 3,
+            "valid": 4083,
+            "eligible": 5025,
+            "coverage": 0.8125373134328359,
+            "model_mae_db": 0.6408909249150025,
+            "persistence_mae_db": 0.7604788042825722,
+            "improvement_db": 0.11958787936756961
+          },
+          {
+            "minute": 4,
+            "valid": 4060,
+            "eligible": 5025,
+            "coverage": 0.8079601990049752,
+            "model_mae_db": 0.639934795475886,
+            "persistence_mae_db": 0.7691021992067986,
+            "improvement_db": 0.12916740373091248
+          },
+          {
+            "minute": 5,
+            "valid": 4063,
+            "eligible": 5025,
+            "coverage": 0.8085572139303483,
+            "model_mae_db": 0.6564517700261031,
+            "persistence_mae_db": 0.7760250796656758,
+            "improvement_db": 0.11957330963957262
+          }
+        ],
+        "by_grid": {
+          "G18_35": [
+            {
+              "minute": 1,
+              "valid": 1500,
+              "eligible": 1828,
+              "coverage": 0.8205689277899344,
+              "model_mae_db": 0.6367383582846572,
+              "persistence_mae_db": 0.8138199628194173,
+              "improvement_db": 0.17708160453476013
+            },
+            {
+              "minute": 2,
+              "valid": 1461,
+              "eligible": 1828,
+              "coverage": 0.7992341356673961,
+              "model_mae_db": 0.6428802552671873,
+              "persistence_mae_db": 0.8215160761525744,
+              "improvement_db": 0.17863582088538713
+            },
+            {
+              "minute": 3,
+              "valid": 1417,
+              "eligible": 1828,
+              "coverage": 0.7751641137855579,
+              "model_mae_db": 0.6558652523324687,
+              "persistence_mae_db": 0.8044036590640782,
+              "improvement_db": 0.14853840673160945
+            },
+            {
+              "minute": 4,
+              "valid": 1384,
+              "eligible": 1828,
+              "coverage": 0.7571115973741794,
+              "model_mae_db": 0.6292684146551674,
+              "persistence_mae_db": 0.7920736563688069,
+              "improvement_db": 0.1628052417136395
+            },
+            {
+              "minute": 5,
+              "valid": 1394,
+              "eligible": 1828,
+              "coverage": 0.762582056892779,
+              "model_mae_db": 0.6582041314523801,
+              "persistence_mae_db": 0.808776880097355,
+              "improvement_db": 0.15057274864497494
+            }
+          ],
+          "G78_75": [
+            {
+              "minute": 1,
+              "valid": 2766,
+              "eligible": 3197,
+              "coverage": 0.8651861119799812,
+              "model_mae_db": 0.5775433559839722,
+              "persistence_mae_db": 0.6652187059861719,
+              "improvement_db": 0.08767535000219968
+            },
+            {
+              "minute": 2,
+              "valid": 2710,
+              "eligible": 3197,
+              "coverage": 0.8476696903346888,
+              "model_mae_db": 0.609917278682325,
+              "persistence_mae_db": 0.7280368991443592,
+              "improvement_db": 0.11811962046203413
+            },
+            {
+              "minute": 3,
+              "valid": 2666,
+              "eligible": 3197,
+              "coverage": 0.8339067876133875,
+              "model_mae_db": 0.6329319519403028,
+              "persistence_mae_db": 0.7371323979714717,
+              "improvement_db": 0.10420044603116883
+            },
+            {
+              "minute": 4,
+              "valid": 2676,
+              "eligible": 3197,
+              "coverage": 0.8370347200500469,
+              "model_mae_db": 0.6454513392187391,
+              "persistence_mae_db": 0.7572215950542501,
+              "improvement_db": 0.11177025583551108
+            },
+            {
+              "minute": 5,
+              "valid": 2669,
+              "eligible": 3197,
+              "coverage": 0.8348451673443854,
+              "model_mae_db": 0.6555365239308503,
+              "persistence_mae_db": 0.7589190437714229,
+              "improvement_db": 0.10338251984057269
+            }
+          ]
+        }
+      },
+      "validation_metrics": {
+        "samples": 1547,
+        "scheduled_windows": 12567,
+        "rounds": [
+          "0828_pm2",
+          "0828_pm3"
+        ],
+        "by_minute": [
+          {
+            "minute": 1,
+            "valid": 1395,
+            "eligible": 1547,
+            "coverage": 0.9017453135100194,
+            "model_mae_db": 0.6922846069773092,
+            "persistence_mae_db": 0.8429247285302822,
+            "improvement_db": 0.15064012155297302
+          },
+          {
+            "minute": 2,
+            "valid": 1391,
+            "eligible": 1547,
+            "coverage": 0.8991596638655462,
+            "model_mae_db": 0.7668184942728555,
+            "persistence_mae_db": 0.9155499405521528,
+            "improvement_db": 0.14873144627929719
+          },
+          {
+            "minute": 3,
+            "valid": 1372,
+            "eligible": 1547,
+            "coverage": 0.8868778280542986,
+            "model_mae_db": 0.8234413826360256,
+            "persistence_mae_db": 0.9542273932921296,
+            "improvement_db": 0.13078601065610396
+          },
+          {
+            "minute": 4,
+            "valid": 1364,
+            "eligible": 1547,
+            "coverage": 0.8817065287653523,
+            "model_mae_db": 0.8602277256952615,
+            "persistence_mae_db": 1.0143767941382624,
+            "improvement_db": 0.15414906844300083
+          },
+          {
+            "minute": 5,
+            "valid": 1365,
+            "eligible": 1547,
+            "coverage": 0.8823529411764706,
+            "model_mae_db": 0.8754178645867077,
+            "persistence_mae_db": 1.0225787557525077,
+            "improvement_db": 0.14716089116579992
+          }
+        ],
+        "by_grid": {
+          "G18_35": [
+            {
+              "minute": 1,
+              "valid": 425,
+              "eligible": 496,
+              "coverage": 0.8568548387096774,
+              "model_mae_db": 0.7068777930517407,
+              "persistence_mae_db": 0.8780352872960707,
+              "improvement_db": 0.17115749424433008
+            },
+            {
+              "minute": 2,
+              "valid": 428,
+              "eligible": 496,
+              "coverage": 0.8629032258064516,
+              "model_mae_db": 0.7814605542171363,
+              "persistence_mae_db": 0.9460747932719293,
+              "improvement_db": 0.16461423905479294
+            },
+            {
+              "minute": 3,
+              "valid": 417,
+              "eligible": 496,
+              "coverage": 0.8407258064516129,
+              "model_mae_db": 0.7803562476793282,
+              "persistence_mae_db": 0.9658631935394068,
+              "improvement_db": 0.18550694586007857
+            },
+            {
+              "minute": 4,
+              "valid": 407,
+              "eligible": 496,
+              "coverage": 0.8205645161290323,
+              "model_mae_db": 0.7896042283606105,
+              "persistence_mae_db": 0.9928377746657013,
+              "improvement_db": 0.20323354630509086
+            },
+            {
+              "minute": 5,
+              "valid": 394,
+              "eligible": 496,
+              "coverage": 0.7943548387096774,
+              "model_mae_db": 0.767356520275193,
+              "persistence_mae_db": 0.951941582152081,
+              "improvement_db": 0.18458506187688806
+            }
+          ],
+          "G78_75": [
+            {
+              "minute": 1,
+              "valid": 970,
+              "eligible": 1051,
+              "coverage": 0.922930542340628,
+              "model_mae_db": 0.6858906852436665,
+              "persistence_mae_db": 0.8275412362875397,
+              "improvement_db": 0.14165055104387328
+            },
+            {
+              "minute": 2,
+              "valid": 963,
+              "eligible": 1051,
+              "coverage": 0.9162702188392008,
+              "model_mae_db": 0.7603109120753974,
+              "persistence_mae_db": 0.9019833393433632,
+              "improvement_db": 0.14167242726796575
+            },
+            {
+              "minute": 3,
+              "valid": 955,
+              "eligible": 1051,
+              "coverage": 0.9086584205518554,
+              "model_mae_db": 0.8422544729783741,
+              "persistence_mae_db": 0.949146630252219,
+              "improvement_db": 0.10689215727384489
+            },
+            {
+              "minute": 4,
+              "valid": 957,
+              "eligible": 1051,
+              "coverage": 0.9105613701236918,
+              "model_mae_db": 0.8902630061709177,
+              "persistence_mae_db": 1.0235370667875126,
+              "improvement_db": 0.13327406061659475
+            },
+            {
+              "minute": 5,
+              "valid": 971,
+              "eligible": 1051,
+              "coverage": 0.9238820171265462,
+              "model_mae_db": 0.9192656191271162,
+              "persistence_mae_db": 1.051241007450312,
+              "improvement_db": 0.1319753883231957
+            }
+          ]
+        }
+      },
+      "tests": [
+        {
+          "status": "completed",
+          "metrics": {
+            "samples": 2144,
+            "scheduled_windows": 16284,
+            "rounds": [
+              "0829_am1",
+              "0829_am2",
+              "0829_am3"
+            ],
+            "by_minute": [
+              {
+                "minute": 1,
+                "valid": 1792,
+                "eligible": 2144,
+                "coverage": 0.835820895522388,
+                "model_mae_db": 0.7659908457395171,
+                "persistence_mae_db": 0.8788308283048016,
+                "improvement_db": 0.1128399825652845
+              },
+              {
+                "minute": 2,
+                "valid": 1776,
+                "eligible": 2144,
+                "coverage": 0.8283582089552238,
+                "model_mae_db": 0.8181678439613205,
+                "persistence_mae_db": 0.935075957495887,
+                "improvement_db": 0.11690811353456648
+              },
+              {
+                "minute": 3,
+                "valid": 1751,
+                "eligible": 2144,
+                "coverage": 0.8166977611940298,
+                "model_mae_db": 0.8613768075244435,
+                "persistence_mae_db": 0.9972357970520404,
+                "improvement_db": 0.13585898952759687
+              },
+              {
+                "minute": 4,
+                "valid": 1756,
+                "eligible": 2144,
+                "coverage": 0.8190298507462687,
+                "model_mae_db": 0.8829023114624083,
+                "persistence_mae_db": 1.0040859676439289,
+                "improvement_db": 0.12118365618152065
+              },
+              {
+                "minute": 5,
+                "valid": 1741,
+                "eligible": 2144,
+                "coverage": 0.8120335820895522,
+                "model_mae_db": 0.8820937112998699,
+                "persistence_mae_db": 1.030399211859443,
+                "improvement_db": 0.148305500559573
+              }
+            ],
+            "by_grid": {
+              "G18_35": [
+                {
+                  "minute": 1,
+                  "valid": 526,
+                  "eligible": 685,
+                  "coverage": 0.7678832116788321,
+                  "model_mae_db": 0.6182846148593968,
+                  "persistence_mae_db": 0.7679656612555791,
+                  "improvement_db": 0.1496810463961823
+                },
+                {
+                  "minute": 2,
+                  "valid": 529,
+                  "eligible": 685,
+                  "coverage": 0.7722627737226277,
+                  "model_mae_db": 0.6498791842698516,
+                  "persistence_mae_db": 0.7942437206188988,
+                  "improvement_db": 0.14436453634904722
+                },
+                {
+                  "minute": 3,
+                  "valid": 519,
+                  "eligible": 685,
+                  "coverage": 0.7576642335766424,
+                  "model_mae_db": 0.6609294669584215,
+                  "persistence_mae_db": 0.8444218754998062,
+                  "improvement_db": 0.18349240854138468
+                },
+                {
+                  "minute": 4,
+                  "valid": 508,
+                  "eligible": 685,
+                  "coverage": 0.7416058394160584,
+                  "model_mae_db": 0.6514815516535222,
+                  "persistence_mae_db": 0.8067913205604854,
+                  "improvement_db": 0.15530976890696316
+                },
+                {
+                  "minute": 5,
+                  "valid": 499,
+                  "eligible": 685,
+                  "coverage": 0.7284671532846715,
+                  "model_mae_db": 0.6557514086451554,
+                  "persistence_mae_db": 0.824629261880695,
+                  "improvement_db": 0.16887785323553967
+                }
+              ],
+              "G78_75": [
+                {
+                  "minute": 1,
+                  "valid": 1266,
+                  "eligible": 1459,
+                  "coverage": 0.8677176148046607,
+                  "model_mae_db": 0.8273601012236746,
+                  "persistence_mae_db": 0.9248932910756478,
+                  "improvement_db": 0.09753318985197311
+                },
+                {
+                  "minute": 2,
+                  "valid": 1247,
+                  "eligible": 1459,
+                  "coverage": 0.8546949965729952,
+                  "model_mae_db": 0.8895589433813582,
+                  "persistence_mae_db": 0.9948195447516422,
+                  "improvement_db": 0.10526060137028397
+                },
+                {
+                  "minute": 3,
+                  "valid": 1232,
+                  "eligible": 1459,
+                  "coverage": 0.8444139821795751,
+                  "model_mae_db": 0.9458185037531491,
+                  "persistence_mae_db": 1.0616111422513987,
+                  "improvement_db": 0.11579263849824957
+                },
+                {
+                  "minute": 4,
+                  "valid": 1248,
+                  "eligible": 1459,
+                  "coverage": 0.8553803975325566,
+                  "model_mae_db": 0.9771024284358972,
+                  "persistence_mae_db": 1.0843950066811,
+                  "improvement_db": 0.1072925782452027
+                },
+                {
+                  "minute": 5,
+                  "valid": 1242,
+                  "eligible": 1459,
+                  "coverage": 0.8512679917751885,
+                  "model_mae_db": 0.9730315607561522,
+                  "persistence_mae_db": 1.1130716796850428,
+                  "improvement_db": 0.14004011892889073
+                }
+              ]
+            }
+          },
+          "selected_grids": [
+            "G18_35",
+            "G78_75"
+          ],
+          "evaluation_scope": "receiver_change_db",
+          "whitepaper_metrics": {
+            "status": "not_evaluated",
+            "requirement": "第6页：区域场强按10m×10m网格；指定5网格提交第1、2、3、4、5分钟场强；逐网格逐时刻误差≤3dB、≤6dB分别对应0.2、0.1分，否则0。第8—9页：电场强度E，dBV/m或V/m。",
+            "reason": "当前权重输出既有测点接收电平变化量（dB）。指定网格的绝对电场强度及对应实测基准尚未核验。",
+            "rule_issue": "原文同时写5次（第1至5分钟）与每网格10分钟、总10分；保留25点误差，禁止倍乘2或擅增5次。",
+            "official_acceptance": "not_established",
+            "definition_version": 2
+          },
+          "model_config": {
+            "task": "field",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 128,
+            "hidden": 64,
+            "architecture": "receiver_delta",
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto",
+            "experimental": false
+          },
+          "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz",
+          "split": "test",
+          "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261118_141546_127379_receiver_delta.pt",
+          "timestamp": "2026-11-18T14:16:14"
+        },
+        {
+          "timestamp": "2026-11-18T14:18:10",
+          "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261118_141546_127379_receiver_delta.pt",
+          "split": "test",
+          "status": "completed",
+          "metrics": {
+            "samples": 2144,
+            "scheduled_windows": 16284,
+            "rounds": [
+              "0829_am1",
+              "0829_am2",
+              "0829_am3"
+            ],
+            "by_minute": [
+              {
+                "minute": 1,
+                "valid": 1792,
+                "eligible": 2144,
+                "coverage": 0.835820895522388,
+                "model_mae_db": 0.7659908457395171,
+                "persistence_mae_db": 0.8788308283048016,
+                "improvement_db": 0.1128399825652845
+              },
+              {
+                "minute": 2,
+                "valid": 1776,
+                "eligible": 2144,
+                "coverage": 0.8283582089552238,
+                "model_mae_db": 0.8181678439613205,
+                "persistence_mae_db": 0.935075957495887,
+                "improvement_db": 0.11690811353456648
+              },
+              {
+                "minute": 3,
+                "valid": 1751,
+                "eligible": 2144,
+                "coverage": 0.8166977611940298,
+                "model_mae_db": 0.8613768075244435,
+                "persistence_mae_db": 0.9972357970520404,
+                "improvement_db": 0.13585898952759687
+              },
+              {
+                "minute": 4,
+                "valid": 1756,
+                "eligible": 2144,
+                "coverage": 0.8190298507462687,
+                "model_mae_db": 0.8829023114624083,
+                "persistence_mae_db": 1.0040859676439289,
+                "improvement_db": 0.12118365618152065
+              },
+              {
+                "minute": 5,
+                "valid": 1741,
+                "eligible": 2144,
+                "coverage": 0.8120335820895522,
+                "model_mae_db": 0.8820937112998699,
+                "persistence_mae_db": 1.030399211859443,
+                "improvement_db": 0.148305500559573
+              }
+            ],
+            "by_grid": {
+              "G18_35": [
+                {
+                  "minute": 1,
+                  "valid": 526,
+                  "eligible": 685,
+                  "coverage": 0.7678832116788321,
+                  "model_mae_db": 0.6182846148593968,
+                  "persistence_mae_db": 0.7679656612555791,
+                  "improvement_db": 0.1496810463961823
+                },
+                {
+                  "minute": 2,
+                  "valid": 529,
+                  "eligible": 685,
+                  "coverage": 0.7722627737226277,
+                  "model_mae_db": 0.6498791842698516,
+                  "persistence_mae_db": 0.7942437206188988,
+                  "improvement_db": 0.14436453634904722
+                },
+                {
+                  "minute": 3,
+                  "valid": 519,
+                  "eligible": 685,
+                  "coverage": 0.7576642335766424,
+                  "model_mae_db": 0.6609294669584215,
+                  "persistence_mae_db": 0.8444218754998062,
+                  "improvement_db": 0.18349240854138468
+                },
+                {
+                  "minute": 4,
+                  "valid": 508,
+                  "eligible": 685,
+                  "coverage": 0.7416058394160584,
+                  "model_mae_db": 0.6514815516535222,
+                  "persistence_mae_db": 0.8067913205604854,
+                  "improvement_db": 0.15530976890696316
+                },
+                {
+                  "minute": 5,
+                  "valid": 499,
+                  "eligible": 685,
+                  "coverage": 0.7284671532846715,
+                  "model_mae_db": 0.6557514086451554,
+                  "persistence_mae_db": 0.824629261880695,
+                  "improvement_db": 0.16887785323553967
+                }
+              ],
+              "G78_75": [
+                {
+                  "minute": 1,
+                  "valid": 1266,
+                  "eligible": 1459,
+                  "coverage": 0.8677176148046607,
+                  "model_mae_db": 0.8273601012236746,
+                  "persistence_mae_db": 0.9248932910756478,
+                  "improvement_db": 0.09753318985197311
+                },
+                {
+                  "minute": 2,
+                  "valid": 1247,
+                  "eligible": 1459,
+                  "coverage": 0.8546949965729952,
+                  "model_mae_db": 0.8895589433813582,
+                  "persistence_mae_db": 0.9948195447516422,
+                  "improvement_db": 0.10526060137028397
+                },
+                {
+                  "minute": 3,
+                  "valid": 1232,
+                  "eligible": 1459,
+                  "coverage": 0.8444139821795751,
+                  "model_mae_db": 0.9458185037531491,
+                  "persistence_mae_db": 1.0616111422513987,
+                  "improvement_db": 0.11579263849824957
+                },
+                {
+                  "minute": 4,
+                  "valid": 1248,
+                  "eligible": 1459,
+                  "coverage": 0.8553803975325566,
+                  "model_mae_db": 0.9771024284358972,
+                  "persistence_mae_db": 1.0843950066811,
+                  "improvement_db": 0.1072925782452027
+                },
+                {
+                  "minute": 5,
+                  "valid": 1242,
+                  "eligible": 1459,
+                  "coverage": 0.8512679917751885,
+                  "model_mae_db": 0.9730315607561522,
+                  "persistence_mae_db": 1.1130716796850428,
+                  "improvement_db": 0.14004011892889073
+                }
+              ]
+            }
+          },
+          "selected_grids": [
+            "G18_35",
+            "G78_75"
+          ],
+          "evaluation_scope": "receiver_change_db",
+          "whitepaper_metrics": {
+            "status": "not_evaluated",
+            "requirement": "第6页：区域场强按10m×10m网格；指定5网格提交第1、2、3、4、5分钟场强；逐网格逐时刻误差≤3dB、≤6dB分别对应0.2、0.1分，否则0。第8—9页：电场强度E，dBV/m或V/m。",
+            "reason": "当前权重输出既有测点接收电平变化量（dB）。指定网格的绝对电场强度及对应实测基准尚未核验。",
+            "rule_issue": "原文同时写5次（第1至5分钟）与每网格10分钟、总10分；保留25点误差，禁止倍乘2或擅增5次。",
+            "official_acceptance": "not_established",
+            "definition_version": 2
+          },
+          "model_config": {
+            "task": "field",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 128,
+            "hidden": 64,
+            "architecture": "receiver_delta",
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto",
+            "experimental": false
+          },
+          "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz"
+        },
+        {
+          "timestamp": "2026-11-18T15:15:41",
+          "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261118_141546_127379_receiver_delta.pt",
+          "split": "test",
+          "status": "completed",
+          "metrics": {
+            "samples": 2144,
+            "scheduled_windows": 16284,
+            "rounds": [
+              "0829_am1",
+              "0829_am2",
+              "0829_am3"
+            ],
+            "by_minute": [
+              {
+                "minute": 1,
+                "valid": 1792,
+                "eligible": 2144,
+                "coverage": 0.835820895522388,
+                "model_mae_db": 0.7659908457395171,
+                "persistence_mae_db": 0.8788308283048016,
+                "improvement_db": 0.1128399825652845
+              },
+              {
+                "minute": 2,
+                "valid": 1776,
+                "eligible": 2144,
+                "coverage": 0.8283582089552238,
+                "model_mae_db": 0.8181678439613205,
+                "persistence_mae_db": 0.935075957495887,
+                "improvement_db": 0.11690811353456648
+              },
+              {
+                "minute": 3,
+                "valid": 1751,
+                "eligible": 2144,
+                "coverage": 0.8166977611940298,
+                "model_mae_db": 0.8613768075244435,
+                "persistence_mae_db": 0.9972357970520404,
+                "improvement_db": 0.13585898952759687
+              },
+              {
+                "minute": 4,
+                "valid": 1756,
+                "eligible": 2144,
+                "coverage": 0.8190298507462687,
+                "model_mae_db": 0.8829023114624083,
+                "persistence_mae_db": 1.0040859676439289,
+                "improvement_db": 0.12118365618152065
+              },
+              {
+                "minute": 5,
+                "valid": 1741,
+                "eligible": 2144,
+                "coverage": 0.8120335820895522,
+                "model_mae_db": 0.8820937112998699,
+                "persistence_mae_db": 1.030399211859443,
+                "improvement_db": 0.148305500559573
+              }
+            ],
+            "by_grid": {
+              "G18_35": [
+                {
+                  "minute": 1,
+                  "valid": 526,
+                  "eligible": 685,
+                  "coverage": 0.7678832116788321,
+                  "model_mae_db": 0.6182846148593968,
+                  "persistence_mae_db": 0.7679656612555791,
+                  "improvement_db": 0.1496810463961823
+                },
+                {
+                  "minute": 2,
+                  "valid": 529,
+                  "eligible": 685,
+                  "coverage": 0.7722627737226277,
+                  "model_mae_db": 0.6498791842698516,
+                  "persistence_mae_db": 0.7942437206188988,
+                  "improvement_db": 0.14436453634904722
+                },
+                {
+                  "minute": 3,
+                  "valid": 519,
+                  "eligible": 685,
+                  "coverage": 0.7576642335766424,
+                  "model_mae_db": 0.6609294669584215,
+                  "persistence_mae_db": 0.8444218754998062,
+                  "improvement_db": 0.18349240854138468
+                },
+                {
+                  "minute": 4,
+                  "valid": 508,
+                  "eligible": 685,
+                  "coverage": 0.7416058394160584,
+                  "model_mae_db": 0.6514815516535222,
+                  "persistence_mae_db": 0.8067913205604854,
+                  "improvement_db": 0.15530976890696316
+                },
+                {
+                  "minute": 5,
+                  "valid": 499,
+                  "eligible": 685,
+                  "coverage": 0.7284671532846715,
+                  "model_mae_db": 0.6557514086451554,
+                  "persistence_mae_db": 0.824629261880695,
+                  "improvement_db": 0.16887785323553967
+                }
+              ],
+              "G78_75": [
+                {
+                  "minute": 1,
+                  "valid": 1266,
+                  "eligible": 1459,
+                  "coverage": 0.8677176148046607,
+                  "model_mae_db": 0.8273601012236746,
+                  "persistence_mae_db": 0.9248932910756478,
+                  "improvement_db": 0.09753318985197311
+                },
+                {
+                  "minute": 2,
+                  "valid": 1247,
+                  "eligible": 1459,
+                  "coverage": 0.8546949965729952,
+                  "model_mae_db": 0.8895589433813582,
+                  "persistence_mae_db": 0.9948195447516422,
+                  "improvement_db": 0.10526060137028397
+                },
+                {
+                  "minute": 3,
+                  "valid": 1232,
+                  "eligible": 1459,
+                  "coverage": 0.8444139821795751,
+                  "model_mae_db": 0.9458185037531491,
+                  "persistence_mae_db": 1.0616111422513987,
+                  "improvement_db": 0.11579263849824957
+                },
+                {
+                  "minute": 4,
+                  "valid": 1248,
+                  "eligible": 1459,
+                  "coverage": 0.8553803975325566,
+                  "model_mae_db": 0.9771024284358972,
+                  "persistence_mae_db": 1.0843950066811,
+                  "improvement_db": 0.1072925782452027
+                },
+                {
+                  "minute": 5,
+                  "valid": 1242,
+                  "eligible": 1459,
+                  "coverage": 0.8512679917751885,
+                  "model_mae_db": 0.9730315607561522,
+                  "persistence_mae_db": 1.1130716796850428,
+                  "improvement_db": 0.14004011892889073
+                }
+              ]
+            }
+          },
+          "selected_grids": [
+            "G18_35",
+            "G78_75"
+          ],
+          "grid_seed": 42,
+          "available_grids": [
+            "G18_35",
+            "G78_75"
+          ],
+          "heatmap": {
+            "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/测试热力图/训练测试结果_20261118_141545_389088_test.png",
+            "session": "0829_am1",
+            "observed": [
+              [
+                26.604999542236328,
+                null,
+                27.959999084472656,
+                27.200000762939453,
+                null
+              ],
+              [
+                37.810001373291016,
+                36.095001220703125,
+                37.04999923706055,
+                39.880001068115234,
+                37.6349983215332
+              ]
+            ],
+            "quantity": "receiver_level",
+            "input_unit": "dBμV",
+            "unit": "dBμV",
+            "grid_size_m": [
+              10,
+              10
+            ],
+            "grid_ids": [
+              "G18_35",
+              "G78_75"
+            ],
+            "cells": [
+              [
+                18,
+                35
+              ],
+              [
+                78,
+                75
+              ]
+            ],
+            "minutes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "frequency_hz": 98900000,
+            "bandwidth_hz": 75000,
+            "anchor_time": 1787963730.0,
+            "times": [
+              1787963790.0,
+              1787963850.0,
+              1787963910.0,
+              1787963970.0,
+              1787964030.0
+            ],
+            "anchor": [
+              27.389999389648438,
+              37.7400016784668
+            ],
+            "change_db": [
+              [
+                0.0740840882062912,
+                0.09362921863794327,
+                0.0846867561340332,
+                0.08787357062101364,
+                0.082925945520401
+              ],
+              [
+                -0.580366849899292,
+                -0.6131616830825806,
+                -0.5743733048439026,
+                -0.5863000154495239,
+                -0.601739764213562
+              ]
+            ],
+            "prediction": [
+              [
+                27.46408347785473,
+                27.48362860828638,
+                27.47468614578247,
+                27.47787296026945,
+                27.47292533516884
+              ],
+              [
+                37.159634828567505,
+                37.126839995384216,
+                37.165628373622894,
+                37.15370166301727,
+                37.138261914253235
+              ]
+            ],
+            "assumption": "同一网格与频带内，接收电平到场强的dB修正在历史与预测区间恒定",
+            "grid_count": 2,
+            "official_accuracy": "尚无独立实测评测"
+          },
+          "evaluation_scope": "receiver_change_db",
+          "whitepaper_metrics": {
+            "status": "not_evaluated",
+            "requirement": "第6页：区域场强按10m×10m网格；指定5网格提交第1、2、3、4、5分钟场强；逐网格逐时刻误差≤3dB、≤6dB分别对应0.2、0.1分，否则0。第8—9页：电场强度E，dBV/m或V/m。",
+            "reason": "当前权重输出既有测点接收电平变化量（dB）。指定网格的绝对电场强度及对应实测基准尚未核验。",
+            "rule_issue": "原文同时写5次（第1至5分钟）与每网格10分钟、总10分；保留25点误差，禁止倍乘2或擅增5次。",
+            "official_acceptance": "not_established",
+            "definition_version": 2
+          },
+          "model_config": {
+            "task": "field",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 128,
+            "hidden": 64,
+            "architecture": "receiver_delta",
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto",
+            "experimental": false
+          },
+          "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz"
+        },
+        {
+          "timestamp": "2026-11-18T15:28:16",
+          "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261118_141546_127379_receiver_delta.pt",
+          "split": "test",
+          "status": "completed",
+          "metrics": {
+            "samples": 2144,
+            "scheduled_windows": 16284,
+            "rounds": [
+              "0829_am1",
+              "0829_am2",
+              "0829_am3"
+            ],
+            "by_minute": [
+              {
+                "minute": 1,
+                "valid": 1792,
+                "eligible": 2144,
+                "coverage": 0.835820895522388,
+                "model_mae_db": 0.7659908457395171,
+                "persistence_mae_db": 0.8788308283048016,
+                "improvement_db": 0.1128399825652845
+              },
+              {
+                "minute": 2,
+                "valid": 1776,
+                "eligible": 2144,
+                "coverage": 0.8283582089552238,
+                "model_mae_db": 0.8181678439613205,
+                "persistence_mae_db": 0.935075957495887,
+                "improvement_db": 0.11690811353456648
+              },
+              {
+                "minute": 3,
+                "valid": 1751,
+                "eligible": 2144,
+                "coverage": 0.8166977611940298,
+                "model_mae_db": 0.8613768075244435,
+                "persistence_mae_db": 0.9972357970520404,
+                "improvement_db": 0.13585898952759687
+              },
+              {
+                "minute": 4,
+                "valid": 1756,
+                "eligible": 2144,
+                "coverage": 0.8190298507462687,
+                "model_mae_db": 0.8829023114624083,
+                "persistence_mae_db": 1.0040859676439289,
+                "improvement_db": 0.12118365618152065
+              },
+              {
+                "minute": 5,
+                "valid": 1741,
+                "eligible": 2144,
+                "coverage": 0.8120335820895522,
+                "model_mae_db": 0.8820937112998699,
+                "persistence_mae_db": 1.030399211859443,
+                "improvement_db": 0.148305500559573
+              }
+            ],
+            "by_grid": {
+              "G18_35": [
+                {
+                  "minute": 1,
+                  "valid": 526,
+                  "eligible": 685,
+                  "coverage": 0.7678832116788321,
+                  "model_mae_db": 0.6182846148593968,
+                  "persistence_mae_db": 0.7679656612555791,
+                  "improvement_db": 0.1496810463961823
+                },
+                {
+                  "minute": 2,
+                  "valid": 529,
+                  "eligible": 685,
+                  "coverage": 0.7722627737226277,
+                  "model_mae_db": 0.6498791842698516,
+                  "persistence_mae_db": 0.7942437206188988,
+                  "improvement_db": 0.14436453634904722
+                },
+                {
+                  "minute": 3,
+                  "valid": 519,
+                  "eligible": 685,
+                  "coverage": 0.7576642335766424,
+                  "model_mae_db": 0.6609294669584215,
+                  "persistence_mae_db": 0.8444218754998062,
+                  "improvement_db": 0.18349240854138468
+                },
+                {
+                  "minute": 4,
+                  "valid": 508,
+                  "eligible": 685,
+                  "coverage": 0.7416058394160584,
+                  "model_mae_db": 0.6514815516535222,
+                  "persistence_mae_db": 0.8067913205604854,
+                  "improvement_db": 0.15530976890696316
+                },
+                {
+                  "minute": 5,
+                  "valid": 499,
+                  "eligible": 685,
+                  "coverage": 0.7284671532846715,
+                  "model_mae_db": 0.6557514086451554,
+                  "persistence_mae_db": 0.824629261880695,
+                  "improvement_db": 0.16887785323553967
+                }
+              ],
+              "G78_75": [
+                {
+                  "minute": 1,
+                  "valid": 1266,
+                  "eligible": 1459,
+                  "coverage": 0.8677176148046607,
+                  "model_mae_db": 0.8273601012236746,
+                  "persistence_mae_db": 0.9248932910756478,
+                  "improvement_db": 0.09753318985197311
+                },
+                {
+                  "minute": 2,
+                  "valid": 1247,
+                  "eligible": 1459,
+                  "coverage": 0.8546949965729952,
+                  "model_mae_db": 0.8895589433813582,
+                  "persistence_mae_db": 0.9948195447516422,
+                  "improvement_db": 0.10526060137028397
+                },
+                {
+                  "minute": 3,
+                  "valid": 1232,
+                  "eligible": 1459,
+                  "coverage": 0.8444139821795751,
+                  "model_mae_db": 0.9458185037531491,
+                  "persistence_mae_db": 1.0616111422513987,
+                  "improvement_db": 0.11579263849824957
+                },
+                {
+                  "minute": 4,
+                  "valid": 1248,
+                  "eligible": 1459,
+                  "coverage": 0.8553803975325566,
+                  "model_mae_db": 0.9771024284358972,
+                  "persistence_mae_db": 1.0843950066811,
+                  "improvement_db": 0.1072925782452027
+                },
+                {
+                  "minute": 5,
+                  "valid": 1242,
+                  "eligible": 1459,
+                  "coverage": 0.8512679917751885,
+                  "model_mae_db": 0.9730315607561522,
+                  "persistence_mae_db": 1.1130716796850428,
+                  "improvement_db": 0.14004011892889073
+                }
+              ]
+            }
+          },
+          "selected_grids": [
+            "G18_35",
+            "G78_75"
+          ],
+          "grid_seed": 42,
+          "available_grids": [
+            "G18_35",
+            "G78_75"
+          ],
+          "heatmap": {
+            "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/测试热力图/训练测试结果_20261118_141545_389088_test.png",
+            "session": "0829_am1",
+            "observed": [
+              [
+                26.604999542236328,
+                null,
+                27.959999084472656,
+                27.200000762939453,
+                null
+              ],
+              [
+                37.810001373291016,
+                36.095001220703125,
+                37.04999923706055,
+                39.880001068115234,
+                37.6349983215332
+              ]
+            ],
+            "quantity": "receiver_level",
+            "input_unit": "dBμV",
+            "unit": "dBμV",
+            "grid_size_m": [
+              10,
+              10
+            ],
+            "grid_ids": [
+              "G18_35",
+              "G78_75"
+            ],
+            "cells": [
+              [
+                18,
+                35
+              ],
+              [
+                78,
+                75
+              ]
+            ],
+            "minutes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "frequency_hz": 98900000,
+            "bandwidth_hz": 75000,
+            "anchor_time": 1787963730.0,
+            "times": [
+              1787963790.0,
+              1787963850.0,
+              1787963910.0,
+              1787963970.0,
+              1787964030.0
+            ],
+            "anchor": [
+              27.389999389648438,
+              37.7400016784668
+            ],
+            "change_db": [
+              [
+                0.0740840882062912,
+                0.09362921863794327,
+                0.0846867561340332,
+                0.08787357062101364,
+                0.082925945520401
+              ],
+              [
+                -0.580366849899292,
+                -0.6131616830825806,
+                -0.5743733048439026,
+                -0.5863000154495239,
+                -0.601739764213562
+              ]
+            ],
+            "prediction": [
+              [
+                27.46408347785473,
+                27.48362860828638,
+                27.47468614578247,
+                27.47787296026945,
+                27.47292533516884
+              ],
+              [
+                37.159634828567505,
+                37.126839995384216,
+                37.165628373622894,
+                37.15370166301727,
+                37.138261914253235
+              ]
+            ],
+            "assumption": "同一网格与频带内，接收电平到场强的dB修正在历史与预测区间恒定",
+            "grid_count": 2,
+            "official_accuracy": "尚无独立实测评测"
+          },
+          "evaluation_scope": "receiver_change_db",
+          "whitepaper_metrics": {
+            "status": "not_evaluated",
+            "requirement": "第6页：区域场强按10m×10m网格；指定5网格提交第1、2、3、4、5分钟场强；逐网格逐时刻误差≤3dB、≤6dB分别对应0.2、0.1分，否则0。第8—9页：电场强度E，dBV/m或V/m。",
+            "reason": "当前权重输出既有测点接收电平变化量（dB）。指定网格的绝对电场强度及对应实测基准尚未核验。",
+            "rule_issue": "原文同时写5次（第1至5分钟）与每网格10分钟、总10分；保留25点误差，禁止倍乘2或擅增5次。",
+            "official_acceptance": "not_established",
+            "definition_version": 2
+          },
+          "model_config": {
+            "task": "field",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 128,
+            "hidden": 64,
+            "architecture": "receiver_delta",
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto",
+            "experimental": false
+          },
+          "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz"
+        }
+      ],
+      "grid_transfer_check": {
+        "interface": {
+          "shape": [
+            5,
+            5
+          ],
+          "verified": "同一T7历史加常数的五槽测试，V/m与dBV/m结果一致；未增加实测地点"
+        },
+        "folds": [
+          {
+            "training_grid": "G78_75",
+            "test_grid": "G18_35",
+            "best_epoch": 15,
+            "training_windows": 3197,
+            "validation_windows": 1051,
+            "test_windows": 685,
+            "by_minute": [
+              {
+                "minute": 1,
+                "valid": 526,
+                "eligible": 685,
+                "coverage": 0.7678832116788321,
+                "model_mae_db": 0.621196290541851,
+                "persistence_mae_db": 0.7679656612555791,
+                "improvement_db": 0.146769370713728
+              },
+              {
+                "minute": 2,
+                "valid": 529,
+                "eligible": 685,
+                "coverage": 0.7722627737226277,
+                "model_mae_db": 0.6517780789425895,
+                "persistence_mae_db": 0.7942437206188988,
+                "improvement_db": 0.1424656416763092
+              },
+              {
+                "minute": 3,
+                "valid": 519,
+                "eligible": 685,
+                "coverage": 0.7576642335766424,
+                "model_mae_db": 0.6648625764486188,
+                "persistence_mae_db": 0.8444218754998062,
+                "improvement_db": 0.1795592990511874
+              },
+              {
+                "minute": 4,
+                "valid": 508,
+                "eligible": 685,
+                "coverage": 0.7416058394160584,
+                "model_mae_db": 0.6565857159457807,
+                "persistence_mae_db": 0.8067913205604854,
+                "improvement_db": 0.1502056046147046
+              },
+              {
+                "minute": 5,
+                "valid": 499,
+                "eligible": 685,
+                "coverage": 0.7284671532846715,
+                "model_mae_db": 0.6587996746512328,
+                "persistence_mae_db": 0.824629261880695,
+                "improvement_db": 0.1658295872294622
+              }
+            ]
+          },
+          {
+            "training_grid": "G18_35",
+            "test_grid": "G78_75",
+            "best_epoch": 27,
+            "training_windows": 1828,
+            "validation_windows": 496,
+            "test_windows": 1459,
+            "by_minute": [
+              {
+                "minute": 1,
+                "valid": 1266,
+                "eligible": 1459,
+                "coverage": 0.8677176148046607,
+                "model_mae_db": 0.8413367899455495,
+                "persistence_mae_db": 0.9248932910756478,
+                "improvement_db": 0.08355650113009823
+              },
+              {
+                "minute": 2,
+                "valid": 1247,
+                "eligible": 1459,
+                "coverage": 0.8546949965729952,
+                "model_mae_db": 0.8932554788705269,
+                "persistence_mae_db": 0.9948195447516422,
+                "improvement_db": 0.1015640658811153
+              },
+              {
+                "minute": 3,
+                "valid": 1232,
+                "eligible": 1459,
+                "coverage": 0.8444139821795751,
+                "model_mae_db": 0.9504075055796798,
+                "persistence_mae_db": 1.0616111422513987,
+                "improvement_db": 0.11120363667171884
+              },
+              {
+                "minute": 4,
+                "valid": 1248,
+                "eligible": 1459,
+                "coverage": 0.8553803975325566,
+                "model_mae_db": 0.9804364451019165,
+                "persistence_mae_db": 1.0843950066811,
+                "improvement_db": 0.10395856157918341
+              },
+              {
+                "minute": 5,
+                "valid": 1242,
+                "eligible": 1459,
+                "coverage": 0.8512679917751885,
+                "model_mae_db": 0.9729499274582847,
+                "persistence_mae_db": 1.1130716796850428,
+                "improvement_db": 0.1401217522267582
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

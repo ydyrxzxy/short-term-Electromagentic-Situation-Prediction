@@ -1,0 +1,188 @@
+PAGE 96
+SAStudio4 用户指南 90
+表 4 iq.wav 格式详细说明
+Chunk 字节序号 块内字
+节序号 字节数 数据类型 字段名称 字段说明 端序
+RIFF
+文件头信息
+RIFF 0 4 文档标识 "RIFF"
+4 4 uint32_t 数据长度 格式块长度 小端
+8 4 文件格式类型 "WAVE"
+fmt
+格式块说明
+fmt 12 4 格式块标识 "fmt "
+16 4 uint32_t 格式块长度 16 小端
+20 2 uint16_t 编码格式代码 1 小端
+22 2 uint16_t 声道个数 2 小端
+24 4 uint32_t 采样频率 小端
+28 4 uint32_t 数据传输速率 小端
+32 2 uint16_t 数据块对齐单位 小端
+34 2 uint16_t 采样位数 小端
+文件头信息 prof 36 4 格式块标识 “prof”
+40 4 uint32_t 格式块长度 小端
+44 0 2 uint16_t 文件编号 大端
+46 2 1 uint8_t 0x8c 大端
+47 3 1 uint8_t 0x22 大端
+48 4 1 uint8_t 0x52 大端
+49 5 1 uint8_t 0x9b 大端
+50 6 1 uint8_t 0x00 协议版本 大端
+51 7 1 uint8_t 0x02 协议版本 大端
+52 8 4 uint32_t api 版本信息 大端
+53-107 56 预留
+IQS_Profile
+信息
+msgpack
+字节数组
+108 64 2 uint16_t
+IQS_Profile +
+IQS_StreamInfo
+结构体字节长度
+大端
+110 66 double CenterFreq_Hz
+double RefLevel_dBm
+uint32_t DecimateFactor
+int RxPort
+uint32_t BusTimeout_ms
+PAGE 97
+SAStudio4 用户指南 91
+Chunk 字节序号 块内字节
+序号 字节数 数据类型 字段名称 字段说明 端序
+int TriggerSource
+int TriggerEdge
+int TriggerMode
+uint64_t TriggerLength
+int TriggerOutMode
+int TriggerOutPulsePolarity
+double TriggerLevel_dBm
+double TriggerLevel_SafeTime
+double TriggerDelay
+double PreTriggerTime
+int TriggerTimerSync
+double TriggerTimer_Period
+uint8_t EnableReTrigger
+double ReTrigger_Period
+uint16_t ReTrigger_Count
+int DataFormat
+int GainStrategy
+int Preamplifier
+uint8_t AnalogIFBWGrade
+uint8_t IFGainGrade
+uint8_t EnableDebugMode
+int ReferenceClockSource
+double ReferenceClockFrequency
+uint8_t EnableReferenceClockOut
+int SystemClockSource
+double ExternalSystemClockFrequency
+double NativeIQSampleRate_SPS
+uint8_t EnableIFAGC
+int8_t Atten
+int DCCancelerMode
+PAGE 98
+SAStudio4 用户指南 92
+Chunk
+字节
+序号
+块内字
+节序号 字节数 数据类型 字段名称 字段
+说明 端序
+int QDCMode
+float QDCIGain
+float QDCQGain
+float QDCPhaseComp
+int8_t DCCIOffset
+int8_t DCCQOffset
+int LOOptimization
+IQS_
+StreamInfo
+结构体信息
+msgpack
+字节数组
+double Bandwidth
+double IQSampleRate
+uint64_t PacketCount
+uint64_t StreamSamples
+uint64_t StreamDataSize
+uint32_t PacketSamples
+uint32_t PacketDataSize
+uint32_t GainParameter
+DeviceInfo
+结构体信息
+2 uint16_t DeviceInfo 结构体字节长度 大端
+8 uint64_t DeviceUID 大端
+2 uint16_t Model 大端
+2 uint16_t HardwareVersion 大端
+4 uint32_t MFWVersion 大端
+4 uint32_t FFWVersion 大端
+预留
+IQS_
+TriggerInfo
+结构体信息
+trig 400 4 格式块标识 “trig”
+404 4 uint32_t 格式块长度 小端
+408 2 uint16_t IQS_TriggerInfo 结构体字节长度 大端
+8 uint64_t SysTimerCountOfFirstDataPoint 大端
+2 uint16_t InPacketTriggeredDataSize 大端
+2 uint16_t InPacketTriggerEdges 大端
+4*25 uint32_t StartDataIndexOfTriggerEdges[25] 取决于平台
+8*25 uint64_t SysTimerCountOfEdges[25] 取决于平台
+PAGE 99
+SAStudio4 用户指南 93
+Chunk 字节序号 块内字节
+序号 字节数 数据类型 字段名称 字段说明 端序
+25 int8_t EdgeType[25] 取决于平台
+DeviceState
+结构体信息 2 uint16_t
+DeviceState 结构体
+字节长度 大端
+2 int16_t Temperature 大端
+2 uint16_t RFState 大端
+2 uint16_t BBState 大端
+8 double AbsoluteTimeStamp 大端
+4 float Latitude 大端
+4 float Longitude 大端
+2 uint16_t GainPattern 大端
+8 int64_t RFCFreq 大端
+4 uint32_t ConvertPattern 大端
+4 uint32_t NCOFTW 大端
+4 uint32_t SampleRate 大端
+2 uint16_t CPU_BCFlag 大端
+2 uint16_t IFOverflow 大端
+2 uint16_t DecimateFactor 大端
+2 uint16_t OptionState 大端
+返回信息 4 float IQS_ScaleToV 大端
+4 float MaxPower_dBm 大端
+4 uint32_t MaxIndex 大端
+预留
+数据包 Data 25*1024*1024+400 4 格式块标识 “data”
+25*1024*1024+404 4 uint32_t 格式块长度 小端
+25*1024*1024+408 64968 IQ 数据包 取决于平台
+64968 IQ 数据包 取决于平台
+… 取决于平台
+第(格式块长度/64968)
+个 IQ 数据包 取决于平台
+PAGE 100
+SAStudio4 用户指南 94
+附录 4：检波分析模式
+DET 记录文件使用标准的 wav 格式，但不支持第三方软件播放，格式说明见下表:
+表 5 WAV 格式说明
+Chunk 说明
+RIFF chunk
+RIFF chunk size
+文件格式类型“WAVE”
+fmt chunk
+fmt chunk size
+fmt chunk data
+prof chunk 格式块标识 "prof"
+prof chunk size 格式块长度
+prof chunk data
+此 chunk 用于存放 IQS_Profile_TypeDef、 IQS_StreamInfo_TypeDef、
+DeviceInfo_TypeDef 等信息
+trig chunk 格式块标识 "trig"
+trig chunk size 格式块长度
+trig chunk data
+此 chunk 用 于 存 放 每 包 IQ 数 据 对 应 的 IQS_TriggerInfo_TypeDef、
+DeviceState_TypeDef、IQS_ScaleToV、MaxPower_dBm 和 MaxIndex，依次
+排列，并与 data chunk 的数据包一一对应。
+data chunk 格式块标识 "data"
+data chunk size 格式块长度
+data chunk data 此 chunk 用于存放 IQ 数据包，依次排列。

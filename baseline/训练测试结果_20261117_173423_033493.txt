@@ -1,0 +1,1573 @@
+电磁态势预测——本次训练与测试汇总
+创建时间：2026-11-17T17:34:23
+轨迹误差单位为米；强度误差为dB；占用窗口误差为百分点。
+场强/占用当前缓存含代理标签，正式分数以完整标签评测为准。
+
+【轨迹预测】
+训练状态：completed；最佳轮次：2
+权重：/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/trajectory_20261117_165613_162279_v2.pt
+训练集：样本数=354，平均位置误差=83.3882，终点误差=127.6674，MAE=51.6625，有效覆盖率=1.0000
+验证集：样本数=264，平均位置误差=252.9468，终点误差=346.3785，MAE=155.0046，有效覆盖率=1.0000
+测试第1次（test）：completed：样本数=418，平均位置误差=256.9506，终点误差=331.4835，MAE=158.6317，有效覆盖率=1.0000
+
+【场强/接收电平预测】
+训练状态：completed；最佳轮次：19
+权重：/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261117_165625_081362_v2.pt
+训练集：样本数=4159，MAE=0.6805，有效覆盖率=0.3594
+验证集：样本数=1762，MAE=0.6246，有效覆盖率=0.4530
+测试第1次（test）：completed：样本数=2592，MAE=0.5483，有效覆盖率=0.3895
+
+【占用度预测】
+训练状态：completed；最佳轮次：8
+权重：/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/occupancy_20261117_170058_982911_v2.pt
+训练集：样本数=4159，MAE=0.0465，占用窗口误差=3.2464，有效覆盖率=0.3594
+验证集：样本数=1762，MAE=0.0359，占用窗口误差=2.2387，有效覆盖率=0.4530
+测试第1次（test）：completed：样本数=2592，MAE=0.0366，占用窗口误差=2.8365，有效覆盖率=0.3895
+
+下方完整记录包含每轮loss、学习率、全部评价指标、基线、配置与错误详情。
+===== 完整运行记录 JSON =====
+{
+  "format_version": 1,
+  "created_at": "2026-11-17T17:34:23",
+  "kind": "train",
+  "arguments": {
+    "说明": "汇总已有V2三个任务最近的训练及其对应测试结果；本次整理没有重新训练"
+  },
+  "pytorch": "2.8.0",
+  "python": "3.10.20",
+  "tasks": {
+    "trajectory": {
+      "arguments": {
+        "task": "trajectory",
+        "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_trajectory.npz",
+        "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+        "epochs": 40,
+        "batch_size": 32,
+        "hidden": 128,
+        "architecture": "v2",
+        "min_epochs": 15,
+        "history": 60,
+        "horizon": 300,
+        "step": 5,
+        "stride": 30,
+        "lr": 0.0003,
+        "patience": 12,
+        "seed": 42,
+        "device": "auto"
+      },
+      "status": "completed",
+      "windows": {
+        "train": 354,
+        "val": 264
+      },
+      "parameter_count": 846096,
+      "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/trajectory_20261117_165613_162279_v2.pt",
+      "best_epoch": 2,
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.9896583193439549,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 253.02610778808594
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8070980072610796,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 252.94677734375
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8477119658626405,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 253.74598693847656
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.721562883190516,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 254.72862243652344
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.6832079277873713,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 254.3983154296875
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.6708187839742434,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 262.01214599609375
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.6622720551861208,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 273.2630615234375
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.6543246857022161,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 273.5058288574219
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.6583173127666031,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 269.8039245605469
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.6678723844220746,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 278.6014404296875
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.6670780210508465,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 293.1781005859375
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.6575815382776624,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 290.8595275878906
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.6563164348277332,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 292.972412109375
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.6523641767980015,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 293.6026306152344
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.6538055747915796,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 299.9039001464844
+        }
+      ],
+      "training_metrics": {
+        "samples": 354,
+        "valid_target_values": 42480,
+        "target_coverage": 1.0,
+        "mae": 51.6624755859375,
+        "rmse": 146.62496948242188,
+        "label_kinds": [
+          "rtk_xy"
+        ],
+        "ade_m": 83.38819122314453,
+        "fde_m": 127.66735076904297,
+        "within_100m": 0.803060263653484,
+        "within_300m": 0.8934086629001883,
+        "trajectory_point_score": 0.8534153699874878,
+        "mean_track_score_out_of_0_5": 0.42670768480958404,
+        "official_total_score": null,
+        "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+        "by_horizon": {
+          "60": {
+            "mae": 33.54064178466797,
+            "coverage": 1.0,
+            "distance_m": 53.5545539855957
+          },
+          "120": {
+            "mae": 51.69101333618164,
+            "coverage": 1.0,
+            "distance_m": 82.4216079711914
+          },
+          "180": {
+            "mae": 58.81448745727539,
+            "coverage": 1.0,
+            "distance_m": 94.99053192138672
+          },
+          "240": {
+            "mae": 68.44964599609375,
+            "coverage": 1.0,
+            "distance_m": 110.88263702392578
+          },
+          "300": {
+            "mae": 78.32255554199219,
+            "coverage": 1.0,
+            "distance_m": 127.66735076904297
+          }
+        },
+        "evaluation_seconds": 0.17183441668748856,
+        "persistence_baseline": {
+          "samples": 354,
+          "valid_target_values": 42480,
+          "target_coverage": 1.0,
+          "mae": 51.512359619140625,
+          "rmse": 147.0702667236328,
+          "label_kinds": [
+            "rtk_xy"
+          ],
+          "ade_m": 83.16210174560547,
+          "fde_m": 127.27959442138672,
+          "within_100m": 0.8027777777777778,
+          "within_300m": 0.8918549905838041,
+          "trajectory_point_score": 0.8530893325805664,
+          "mean_track_score_out_of_0_5": 0.4265446599604467,
+          "official_total_score": null,
+          "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+          "by_horizon": {
+            "60": {
+              "mae": 33.41335678100586,
+              "coverage": 1.0,
+              "distance_m": 53.33356475830078
+            },
+            "120": {
+              "mae": 51.56938552856445,
+              "coverage": 1.0,
+              "distance_m": 82.20179748535156
+            },
+            "180": {
+              "mae": 58.65571975708008,
+              "coverage": 1.0,
+              "distance_m": 94.75907135009766
+            },
+            "240": {
+              "mae": 68.22784423828125,
+              "coverage": 1.0,
+              "distance_m": 110.58564758300781
+            },
+            "300": {
+              "mae": 78.07144165039062,
+              "coverage": 1.0,
+              "distance_m": 127.27959442138672
+            }
+          }
+        },
+        "constant_velocity_baseline": {
+          "samples": 354,
+          "valid_target_values": 42480,
+          "target_coverage": 1.0,
+          "mae": 181.88352656000714,
+          "rmse": 712.2869686742994,
+          "label_kinds": [
+            "rtk_xy"
+          ],
+          "ade_m": 304.8843609500495,
+          "fde_m": 584.7021553957752,
+          "within_100m": 0.74030131826742,
+          "within_300m": 0.8041902071563088,
+          "trajectory_point_score": 0.7756399380118949,
+          "mean_track_score_out_of_0_5": 0.38781996900594745,
+          "official_total_score": null,
+          "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+          "by_horizon": {
+            "60": {
+              "mae": 74.51391286479762,
+              "coverage": 1.0,
+              "distance_m": 124.91119558578279
+            },
+            "120": {
+              "mae": 148.0799201263462,
+              "coverage": 1.0,
+              "distance_m": 247.78536499892908
+            },
+            "180": {
+              "mae": 214.74363992910432,
+              "coverage": 1.0,
+              "distance_m": 360.1375787842045
+            },
+            "240": {
+              "mae": 281.0190626601294,
+              "coverage": 1.0,
+              "distance_m": 471.6421164046821
+            },
+            "300": {
+              "mae": 348.47981925107183,
+              "coverage": 1.0,
+              "distance_m": 584.7021553957752
+            }
+          }
+        },
+        "sessions": [
+          "0827_evening",
+          "0827_pm",
+          "0828_am1",
+          "0828_pm2"
+        ]
+      },
+      "validation_metrics": {
+        "samples": 264,
+        "valid_target_values": 31680,
+        "target_coverage": 1.0,
+        "mae": 155.004638671875,
+        "rmse": 304.1472473144531,
+        "label_kinds": [
+          "rtk_xy"
+        ],
+        "ade_m": 252.94677734375,
+        "fde_m": 346.3785400390625,
+        "within_100m": 0.569949494949495,
+        "within_300m": 0.6787247474747474,
+        "trajectory_point_score": 0.6355831027030945,
+        "mean_track_score_out_of_0_5": 0.3177915418381224,
+        "official_total_score": null,
+        "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+        "by_horizon": {
+          "60": {
+            "mae": 118.69902801513672,
+            "coverage": 1.0,
+            "distance_m": 190.76214599609375
+          },
+          "120": {
+            "mae": 153.72067260742188,
+            "coverage": 1.0,
+            "distance_m": 249.463134765625
+          },
+          "180": {
+            "mae": 172.53819274902344,
+            "coverage": 1.0,
+            "distance_m": 284.50616455078125
+          },
+          "240": {
+            "mae": 186.98606872558594,
+            "coverage": 1.0,
+            "distance_m": 308.5506591796875
+          },
+          "300": {
+            "mae": 209.1002197265625,
+            "coverage": 1.0,
+            "distance_m": 346.3785400390625
+          }
+        },
+        "evaluation_seconds": 0.1272807912901044,
+        "persistence_baseline": {
+          "samples": 264,
+          "valid_target_values": 31680,
+          "target_coverage": 1.0,
+          "mae": 154.9749298095703,
+          "rmse": 305.0567932128906,
+          "label_kinds": [
+            "rtk_xy"
+          ],
+          "ade_m": 252.8695068359375,
+          "fde_m": 346.549072265625,
+          "within_100m": 0.5698232323232323,
+          "within_300m": 0.6785353535353535,
+          "trajectory_point_score": 0.6351918578147888,
+          "mean_track_score_out_of_0_5": 0.31759595966308773,
+          "official_total_score": null,
+          "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+          "by_horizon": {
+            "60": {
+              "mae": 118.60596466064453,
+              "coverage": 1.0,
+              "distance_m": 190.6210479736328
+            },
+            "120": {
+              "mae": 153.81446838378906,
+              "coverage": 1.0,
+              "distance_m": 249.5647430419922
+            },
+            "180": {
+              "mae": 172.482666015625,
+              "coverage": 1.0,
+              "distance_m": 284.4345397949219
+            },
+            "240": {
+              "mae": 186.94752502441406,
+              "coverage": 1.0,
+              "distance_m": 308.376953125
+            },
+            "300": {
+              "mae": 209.31082153320312,
+              "coverage": 1.0,
+              "distance_m": 346.549072265625
+            }
+          }
+        },
+        "constant_velocity_baseline": {
+          "samples": 264,
+          "valid_target_values": 31680,
+          "target_coverage": 1.0,
+          "mae": 838.7219755527087,
+          "rmse": 2486.2057707023055,
+          "label_kinds": [
+            "rtk_xy"
+          ],
+          "ade_m": 1323.6954634734716,
+          "fde_m": 2497.2571437799556,
+          "within_100m": 0.47619949494949493,
+          "within_300m": 0.5354166666666667,
+          "trajectory_point_score": 0.5139341199784885,
+          "mean_track_score_out_of_0_5": 0.25696705998924424,
+          "official_total_score": null,
+          "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+          "by_horizon": {
+            "60": {
+              "mae": 367.7943445892447,
+              "coverage": 1.0,
+              "distance_m": 583.2750859719781
+            },
+            "120": {
+              "mae": 683.8855154039127,
+              "coverage": 1.0,
+              "distance_m": 1078.3592493386739
+            },
+            "180": {
+              "mae": 982.1042492780376,
+              "coverage": 1.0,
+              "distance_m": 1551.0588851167947
+            },
+            "240": {
+              "mae": 1281.858622383171,
+              "coverage": 1.0,
+              "distance_m": 2024.943391825003
+            },
+            "300": {
+              "mae": 1581.5966256590327,
+              "coverage": 1.0,
+              "distance_m": 2497.2571437799556
+            }
+          }
+        },
+        "sessions": [
+          "0828_am2",
+          "0828_pm3"
+        ]
+      },
+      "pytorch": "2.8.0",
+      "python": "3.10.20",
+      "report_path": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/train_trajectory_20261117_165624_075581.txt",
+      "historical_training_report": "历史记录/旧版逐任务日志/train_trajectory_20261117_165624_075581.txt",
+      "tests": [
+        {
+          "arguments": {
+            "checkpoint": "weights/trajectory_20261117_165613_162279_v2.pt",
+            "data": "data_trajectory.npz",
+            "split": "test",
+            "device": "auto"
+          },
+          "status": "completed",
+          "metrics": {
+            "samples": 418,
+            "valid_target_values": 50160,
+            "target_coverage": 1.0,
+            "mae": 158.6316680908203,
+            "rmse": 334.238037109375,
+            "label_kinds": [
+              "rtk_xy"
+            ],
+            "ade_m": 256.9505920410156,
+            "fde_m": 331.4834899902344,
+            "within_100m": 0.5586523125996811,
+            "within_300m": 0.7302631578947368,
+            "trajectory_point_score": 0.6604131460189819,
+            "mean_track_score_out_of_0_5": 0.3302065888753954,
+            "official_total_score": null,
+            "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+            "by_horizon": {
+              "60": {
+                "mae": 128.22775268554688,
+                "coverage": 1.0,
+                "distance_m": 208.14866638183594
+              },
+              "120": {
+                "mae": 169.879638671875,
+                "coverage": 1.0,
+                "distance_m": 276.1344909667969
+              },
+              "180": {
+                "mae": 179.4555206298828,
+                "coverage": 1.0,
+                "distance_m": 290.873046875
+              },
+              "240": {
+                "mae": 195.4770050048828,
+                "coverage": 1.0,
+                "distance_m": 315.7872314453125
+              },
+              "300": {
+                "mae": 204.33193969726562,
+                "coverage": 1.0,
+                "distance_m": 331.4834899902344
+              }
+            },
+            "evaluation_seconds": 0.42724308278411627,
+            "persistence_baseline": {
+              "samples": 418,
+              "valid_target_values": 50160,
+              "target_coverage": 1.0,
+              "mae": 158.8663330078125,
+              "rmse": 335.00592041015625,
+              "label_kinds": [
+                "rtk_xy"
+              ],
+              "ade_m": 257.3642883300781,
+              "fde_m": 332.83184814453125,
+              "within_100m": 0.5576555023923445,
+              "within_300m": 0.730103668261563,
+              "trajectory_point_score": 0.6595887541770935,
+              "mean_track_score_out_of_0_5": 0.32979437224032204,
+              "official_total_score": null,
+              "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+              "by_horizon": {
+                "60": {
+                  "mae": 128.21786499023438,
+                  "coverage": 1.0,
+                  "distance_m": 208.12249755859375
+                },
+                "120": {
+                  "mae": 169.9972381591797,
+                  "coverage": 1.0,
+                  "distance_m": 276.3252258300781
+                },
+                "180": {
+                  "mae": 179.58436584472656,
+                  "coverage": 1.0,
+                  "distance_m": 291.17767333984375
+                },
+                "240": {
+                  "mae": 196.05751037597656,
+                  "coverage": 1.0,
+                  "distance_m": 316.8208312988281
+                },
+                "300": {
+                  "mae": 205.17039489746094,
+                  "coverage": 1.0,
+                  "distance_m": 332.83184814453125
+                }
+              }
+            },
+            "constant_velocity_baseline": {
+              "samples": 418,
+              "valid_target_values": 50160,
+              "target_coverage": 1.0,
+              "mae": 745.193419416824,
+              "rmse": 2481.365306391911,
+              "label_kinds": [
+                "rtk_xy"
+              ],
+              "ade_m": 1255.594536064107,
+              "fde_m": 2403.8463783804395,
+              "within_100m": 0.4858054226475279,
+              "within_300m": 0.5759569377990431,
+              "trajectory_point_score": 0.5370785989283497,
+              "mean_track_score_out_of_0_5": 0.2685392994641749,
+              "official_total_score": null,
+              "score_note": "单窗口已知ID离线评分。正式全轨迹须经一对一匹配、插值并按轨迹归一化，总分上限5。",
+              "by_horizon": {
+                "60": {
+                  "mae": 316.14427886326666,
+                  "coverage": 1.0,
+                  "distance_m": 529.6714709812076
+                },
+                "120": {
+                  "mae": 608.192325702445,
+                  "coverage": 1.0,
+                  "distance_m": 1021.5463884552543
+                },
+                "180": {
+                  "mae": 877.863653451182,
+                  "coverage": 1.0,
+                  "distance_m": 1480.4912719427948
+                },
+                "240": {
+                  "mae": 1155.8257863556335,
+                  "coverage": 1.0,
+                  "distance_m": 1949.4388413968475
+                },
+                "300": {
+                  "mae": 1424.451763868537,
+                  "coverage": 1.0,
+                  "distance_m": 2403.8463783804395
+                }
+              }
+            },
+            "parameter_count": 846096,
+            "oracle_min_candidate_ade_m": 217.91570923442472,
+            "oracle_note": "使用未来真值挑选候选，仅诊断候选覆盖，不能作为提交成绩",
+            "sessions": [
+              "0828_pm1",
+              "0829_am1",
+              "0829_am2",
+              "0829_am3"
+            ]
+          },
+          "model_config": {
+            "task": "trajectory",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_trajectory.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 32,
+            "hidden": 128,
+            "architecture": "v2",
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto"
+          },
+          "pytorch": "2.8.0",
+          "python": "3.10.20",
+          "report_path": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/test_trajectory_20261117_170232_462139.txt",
+          "historical_test_report": "历史记录/旧版逐任务日志/test_trajectory_20261117_170232_462139.txt",
+          "split": "test"
+        }
+      ]
+    },
+    "field": {
+      "arguments": {
+        "task": "field",
+        "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_spectra.npz",
+        "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+        "epochs": 40,
+        "batch_size": 32,
+        "hidden": 128,
+        "architecture": "v2",
+        "min_epochs": 15,
+        "history": 60,
+        "horizon": 300,
+        "step": 5,
+        "stride": 30,
+        "lr": 0.0003,
+        "patience": 12,
+        "seed": 42,
+        "device": "auto"
+      },
+      "status": "completed",
+      "windows": {
+        "train": 4159,
+        "val": 1762
+      },
+      "parameter_count": 845188,
+      "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/field_20261117_165625_081362_v2.pt",
+      "best_epoch": 19,
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.03029036326354034,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.7028361558914185
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.02259111999802562,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.8803758025169373
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.022331411303805886,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.7161229848861694
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.021372288872603614,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.9025004506111145
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.02126358141018654,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.7359811663627625
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.020877667724119732,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.6402524709701538
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.02021831788185802,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.7421602606773376
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.020132696784962885,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.6518352031707764
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.01947810115388062,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.6508836150169373
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.01952178054808295,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 0.6885825991630554
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.019425471711668238,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6639395952224731
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.018915484287874807,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.656310498714447
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.018913102615020057,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6380687355995178
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.018861789349488955,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6317490935325623
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.018842952518519456,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6434740424156189
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.018926587038863577,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6267659664154053
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.01875456539301789,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.640605092048645
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.01883997720377137,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6276307106018066
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.018661161857793956,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.624605655670166
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.018980098581494662,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6345145106315613
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.018777615330480963,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.653590977191925
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.01884731511068361,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6396644115447998
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.01881124828853668,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 0.6570681929588318
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.018815070767798484,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 0.6254010200500488
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.018627026712422935,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 0.6695540547370911
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.0184302130491473,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 0.6296748518943787
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.01841419248569181,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 0.6293953657150269
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.01832840790932702,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 0.6353553533554077
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.01834182466225115,
+          "learning_rate": 3.75e-05,
+          "validation_selection_metric": 0.6272924542427063
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.018326848077812385,
+          "learning_rate": 3.75e-05,
+          "validation_selection_metric": 0.6304424405097961
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.018311566356806894,
+          "learning_rate": 3.75e-05,
+          "validation_selection_metric": 0.6398585438728333
+        }
+      ],
+      "training_metrics": {
+        "samples": 4159,
+        "valid_target_values": 89682,
+        "target_coverage": 0.3593892762683337,
+        "mae": 0.6805499196052551,
+        "rmse": 2.546431541442871,
+        "label_kinds": [
+          "receiver_power_proxy"
+        ],
+        "within_3db": 0.9469570259360853,
+        "within_6db": 0.9687116701233246,
+        "mean_point_score_out_of_0_2": 0.19156686960594102,
+        "official_field_score": null,
+        "score_note": "正式场强须为标定场强标签。5网格×5时刻×0.2=5分，与白皮书10分冲突。",
+        "field_score_eligible": false,
+        "by_horizon": {
+          "60": {
+            "mae": 0.5423744320869446,
+            "coverage": 0.6766049531137293
+          },
+          "120": {
+            "mae": 0.568576455116272,
+            "coverage": 0.3635489300312575
+          },
+          "180": {
+            "mae": 1.246907114982605,
+            "coverage": 0.16398172637653283
+          },
+          "240": {
+            "mae": 2.0232155323028564,
+            "coverage": 0.1644626112046165
+          },
+          "300": {
+            "mae": 1.5650357007980347,
+            "coverage": 0.20918490021639818
+          }
+        },
+        "evaluation_seconds": 2.0764673333615065,
+        "persistence_baseline": {
+          "samples": 4159,
+          "valid_target_values": 89682,
+          "target_coverage": 0.3593892762683337,
+          "mae": 0.7638931274414062,
+          "rmse": 2.7477827072143555,
+          "label_kinds": [
+            "receiver_power_proxy"
+          ],
+          "within_3db": 0.9418835440779644,
+          "within_6db": 0.9611516246292455,
+          "mean_point_score_out_of_0_2": 0.19030351687072097,
+          "official_field_score": null,
+          "score_note": "正式场强须为标定场强标签。5网格×5时刻×0.2=5分，与白皮书10分冲突。",
+          "field_score_eligible": false,
+          "by_horizon": {
+            "60": {
+              "mae": 0.609471321105957,
+              "coverage": 0.6766049531137293
+            },
+            "120": {
+              "mae": 0.64984130859375,
+              "coverage": 0.3635489300312575
+            },
+            "180": {
+              "mae": 1.2680763006210327,
+              "coverage": 0.16398172637653283
+            },
+            "240": {
+              "mae": 2.098844528198242,
+              "coverage": 0.1644626112046165
+            },
+            "300": {
+              "mae": 1.550532579421997,
+              "coverage": 0.20918490021639818
+            }
+          }
+        },
+        "sessions": [
+          "0827_evening",
+          "0827_pm",
+          "0828_am1",
+          "0828_pm2"
+        ]
+      },
+      "validation_metrics": {
+        "samples": 1762,
+        "valid_target_values": 47892,
+        "target_coverage": 0.45300794551645857,
+        "mae": 0.624605655670166,
+        "rmse": 2.588118076324463,
+        "label_kinds": [
+          "receiver_power_proxy"
+        ],
+        "within_3db": 0.9619769481332999,
+        "within_6db": 0.969827946212311,
+        "mean_point_score_out_of_0_2": 0.19318048943456115,
+        "official_field_score": null,
+        "score_note": "正式场强须为标定场强标签。5网格×5时刻×0.2=5分，与白皮书10分冲突。",
+        "field_score_eligible": false,
+        "by_horizon": {
+          "60": {
+            "mae": 0.27636614441871643,
+            "coverage": 0.8581157775255391
+          },
+          "120": {
+            "mae": 0.2829919457435608,
+            "coverage": 0.6129398410896708
+          },
+          "180": {
+            "mae": 0.770346462726593,
+            "coverage": 0.3870601589103292
+          },
+          "240": {
+            "mae": 1.6402336359024048,
+            "coverage": 0.14188422247446084
+          },
+          "300": {
+            "mae": 10.082489967346191,
+            "coverage": 0.019296254256526674
+          }
+        },
+        "evaluation_seconds": 0.8337935828603804,
+        "persistence_baseline": {
+          "samples": 1762,
+          "valid_target_values": 47892,
+          "target_coverage": 0.45300794551645857,
+          "mae": 0.6895440816879272,
+          "rmse": 2.638784408569336,
+          "label_kinds": [
+            "receiver_power_proxy"
+          ],
+          "within_3db": 0.9572788774743172,
+          "within_6db": 0.9674475904117598,
+          "mean_point_score_out_of_0_2": 0.19247264678860773,
+          "official_field_score": null,
+          "score_note": "正式场强须为标定场强标签。5网格×5时刻×0.2=5分，与白皮书10分冲突。",
+          "field_score_eligible": false,
+          "by_horizon": {
+            "60": {
+              "mae": 0.3199974000453949,
+              "coverage": 0.8581157775255391
+            },
+            "120": {
+              "mae": 0.3452703356742859,
+              "coverage": 0.6129398410896708
+            },
+            "180": {
+              "mae": 0.904358446598053,
+              "coverage": 0.3870601589103292
+            },
+            "240": {
+              "mae": 1.7854015827178955,
+              "coverage": 0.14188422247446084
+            },
+            "300": {
+              "mae": 9.835166931152344,
+              "coverage": 0.019296254256526674
+            }
+          }
+        },
+        "sessions": [
+          "0828_am2",
+          "0828_pm3"
+        ]
+      },
+      "pytorch": "2.8.0",
+      "python": "3.10.20",
+      "report_path": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/train_field_20261117_170057_932872.txt",
+      "historical_training_report": "历史记录/旧版逐任务日志/train_field_20261117_170057_932872.txt",
+      "tests": [
+        {
+          "arguments": {
+            "checkpoint": "weights/field_20261117_165625_081362_v2.pt",
+            "data": "data_spectra.npz",
+            "split": "test",
+            "device": "auto"
+          },
+          "status": "completed",
+          "metrics": {
+            "samples": 2592,
+            "valid_target_values": 60576,
+            "target_coverage": 0.38950617283950617,
+            "mae": 0.5483002066612244,
+            "rmse": 1.9778238534927368,
+            "label_kinds": [
+              "receiver_power_proxy"
+            ],
+            "within_3db": 0.9568641045958796,
+            "within_6db": 0.9675944268357105,
+            "mean_point_score_out_of_0_2": 0.19244585314315907,
+            "official_field_score": null,
+            "score_note": "正式场强须为标定场强标签。5网格×5时刻×0.2=5分，与白皮书10分冲突。",
+            "field_score_eligible": false,
+            "by_horizon": {
+              "60": {
+                "mae": 0.3395247757434845,
+                "coverage": 0.5833333333333334
+              },
+              "120": {
+                "mae": 0.33569738268852234,
+                "coverage": 0.4166666666666667
+              },
+              "180": {
+                "mae": 0.43852129578590393,
+                "coverage": 0.25
+              },
+              "240": {
+                "mae": 0.43369537591934204,
+                "coverage": 0.08333333333333333
+              },
+              "300": {
+                "mae": 9.855061531066895,
+                "coverage": 0.08333333333333333
+              }
+            },
+            "evaluation_seconds": 1.7825953750871122,
+            "persistence_baseline": {
+              "samples": 2592,
+              "valid_target_values": 60576,
+              "target_coverage": 0.38950617283950617,
+              "mae": 0.6091606020927429,
+              "rmse": 2.0943105220794678,
+              "label_kinds": [
+                "receiver_power_proxy"
+              ],
+              "within_3db": 0.9535129424194401,
+              "within_6db": 0.9639791336502905,
+              "mean_point_score_out_of_0_2": 0.19174920760697312,
+              "official_field_score": null,
+              "score_note": "正式场强须为标定场强标签。5网格×5时刻×0.2=5分，与白皮书10分冲突。",
+              "field_score_eligible": false,
+              "by_horizon": {
+                "60": {
+                  "mae": 0.3735218644142151,
+                  "coverage": 0.5833333333333334
+                },
+                "120": {
+                  "mae": 0.4009477198123932,
+                  "coverage": 0.4166666666666667
+                },
+                "180": {
+                  "mae": 0.49699920415878296,
+                  "coverage": 0.25
+                },
+                "240": {
+                  "mae": 0.49865901470184326,
+                  "coverage": 0.08333333333333333
+                },
+                "300": {
+                  "mae": 9.881532669067383,
+                  "coverage": 0.08333333333333333
+                }
+              }
+            },
+            "parameter_count": 845188,
+            "interval_10_90_coverage": 0.880216587427364,
+            "interval_10_90_mean_width": 1.1271837949752808,
+            "sessions": [
+              "0828_pm1"
+            ]
+          },
+          "model_config": {
+            "task": "field",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_spectra.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 32,
+            "hidden": 128,
+            "architecture": "v2",
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto"
+          },
+          "pytorch": "2.8.0",
+          "python": "3.10.20",
+          "report_path": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/test_field_20261117_170236_179690.txt",
+          "historical_test_report": "历史记录/旧版逐任务日志/test_field_20261117_170236_179690.txt",
+          "split": "test"
+        }
+      ]
+    },
+    "occupancy": {
+      "arguments": {
+        "task": "occupancy",
+        "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_spectra.npz",
+        "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+        "epochs": 40,
+        "batch_size": 32,
+        "hidden": 128,
+        "architecture": "v2",
+        "min_epochs": 15,
+        "history": 60,
+        "horizon": 300,
+        "step": 5,
+        "stride": 30,
+        "lr": 0.0003,
+        "patience": 12,
+        "seed": 42,
+        "device": "auto"
+      },
+      "status": "completed",
+      "windows": {
+        "train": 4159,
+        "val": 1762
+      },
+      "parameter_count": 844162,
+      "checkpoint": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/weights/occupancy_20261117_170058_982911_v2.pt",
+      "best_epoch": 8,
+      "epochs": [
+        {
+          "epoch": 1,
+          "train_loss": 0.42508891263556153,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 12.730174129470509
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.2998769549287033,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 3.177179937154628
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.2889417830525926,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 3.278141025664965
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.2837943632059815,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 2.872980679997856
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.28342013930609433,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 2.8646571904740465
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.28416466740898055,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 3.2080884817621262
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.2803612868712481,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 3.164309698904
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.2765605763177741,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 2.238711427412957
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.2695413020746901,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 2.5018388334105564
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.27217402247733063,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 3.262963591860454
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.26710619817748327,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 2.9666754698551743
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.25785142535500066,
+          "learning_rate": 0.0003,
+          "validation_selection_metric": 3.9433235586878745
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.2528478978781724,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 3.0703753825725517
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.24336482789058414,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 3.632859536185092
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.23804407673017944,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 3.7028055390245713
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.23532084801802414,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 3.7715983177044774
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.2307993675810295,
+          "learning_rate": 0.00015,
+          "validation_selection_metric": 3.716793420227032
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.23060904744225186,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 3.2904924551802175
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.22231680602659312,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 4.0002428320300245
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.2217499769580969,
+          "learning_rate": 7.5e-05,
+          "validation_selection_metric": 3.465344656688521
+        }
+      ],
+      "training_metrics": {
+        "samples": 4159,
+        "valid_target_values": 89682,
+        "target_coverage": 0.3593892762683337,
+        "mae": 0.046483609825372696,
+        "rmse": 0.11982600390911102,
+        "label_kinds": [
+          "frequency_bin_observed_proxy"
+        ],
+        "observed_window_mae_percentage_points": 3.2463700103145645,
+        "below_3_percentage_points": 0.7362346717961048,
+        "below_5_percentage_points": 0.8379418129358018,
+        "below_10_percentage_points": 0.9290694878576581,
+        "mean_source_score_out_of_0_5": 0.40774224573214707,
+        "official_occupancy_score": null,
+        "score_note": "误差暂按百分点差实现。代理频格标签和部分覆盖窗口不构成正式逐源5分钟评分。",
+        "occupancy_score_eligible": false,
+        "by_horizon": {
+          "60": {
+            "mae": 0.03454151749610901,
+            "coverage": 0.6766049531137293
+          },
+          "120": {
+            "mae": 0.04216451570391655,
+            "coverage": 0.3635489300312575
+          },
+          "180": {
+            "mae": 0.11079318076372147,
+            "coverage": 0.16398172637653283
+          },
+          "240": {
+            "mae": 0.14140662550926208,
+            "coverage": 0.1644626112046165
+          },
+          "300": {
+            "mae": 0.10034765303134918,
+            "coverage": 0.20918490021639818
+          }
+        },
+        "evaluation_seconds": 1.9942831667140126,
+        "persistence_baseline": {
+          "samples": 4159,
+          "valid_target_values": 89682,
+          "target_coverage": 0.3593892762683337,
+          "mae": 0.04452940449118614,
+          "rmse": 0.1331702023744583,
+          "label_kinds": [
+            "frequency_bin_observed_proxy"
+          ],
+          "observed_window_mae_percentage_points": 3.95476328515396,
+          "below_3_percentage_points": 0.7386390959365232,
+          "below_5_percentage_points": 0.8076460687665304,
+          "below_10_percentage_points": 0.8843471988458764,
+          "mean_source_score_out_of_0_5": 0.39769175282519836,
+          "official_occupancy_score": null,
+          "score_note": "误差暂按百分点差实现。代理频格标签和部分覆盖窗口不构成正式逐源5分钟评分。",
+          "occupancy_score_eligible": false,
+          "by_horizon": {
+            "60": {
+              "mae": 0.035710860043764114,
+              "coverage": 0.6766049531137293
+            },
+            "120": {
+              "mae": 0.04028397053480148,
+              "coverage": 0.3635489300312575
+            },
+            "180": {
+              "mae": 0.0882151797413826,
+              "coverage": 0.16398172637653283
+            },
+            "240": {
+              "mae": 0.11998096108436584,
+              "coverage": 0.1644626112046165
+            },
+            "300": {
+              "mae": 0.08809442818164825,
+              "coverage": 0.20918490021639818
+            }
+          }
+        },
+        "sessions": [
+          "0827_evening",
+          "0827_pm",
+          "0828_am1",
+          "0828_pm2"
+        ]
+      },
+      "validation_metrics": {
+        "samples": 1762,
+        "valid_target_values": 47892,
+        "target_coverage": 0.45300794551645857,
+        "mae": 0.03586208075284958,
+        "rmse": 0.05814152956008911,
+        "label_kinds": [
+          "frequency_bin_observed_proxy"
+        ],
+        "observed_window_mae_percentage_points": 2.238711422902579,
+        "below_3_percentage_points": 0.7837684449489217,
+        "below_5_percentage_points": 0.9233825198637912,
+        "below_10_percentage_points": 0.9795686719636776,
+        "mean_source_score_out_of_0_5": 0.4393870601589104,
+        "official_occupancy_score": null,
+        "score_note": "误差暂按百分点差实现。代理频格标签和部分覆盖窗口不构成正式逐源5分钟评分。",
+        "occupancy_score_eligible": false,
+        "by_horizon": {
+          "60": {
+            "mae": 0.03471925109624863,
+            "coverage": 0.8581157775255391
+          },
+          "120": {
+            "mae": 0.03461793437600136,
+            "coverage": 0.6129398410896708
+          },
+          "180": {
+            "mae": 0.04779297858476639,
+            "coverage": 0.3870601589103292
+          },
+          "240": {
+            "mae": 0.04918021336197853,
+            "coverage": 0.14188422247446084
+          },
+          "300": {
+            "mae": 0.04027959704399109,
+            "coverage": 0.019296254256526674
+          }
+        },
+        "evaluation_seconds": 0.8624235829338431,
+        "persistence_baseline": {
+          "samples": 1762,
+          "valid_target_values": 47892,
+          "target_coverage": 0.45300794551645857,
+          "mae": 0.03742831572890282,
+          "rmse": 0.0634765550494194,
+          "label_kinds": [
+            "frequency_bin_observed_proxy"
+          ],
+          "observed_window_mae_percentage_points": 2.788946794953183,
+          "below_3_percentage_points": 0.6969353007945517,
+          "below_5_percentage_points": 0.8706015891032917,
+          "below_10_percentage_points": 0.97105561861521,
+          "mean_source_score_out_of_0_5": 0.41061293984108965,
+          "official_occupancy_score": null,
+          "score_note": "误差暂按百分点差实现。代理频格标签和部分覆盖窗口不构成正式逐源5分钟评分。",
+          "occupancy_score_eligible": false,
+          "by_horizon": {
+            "60": {
+              "mae": 0.03724151849746704,
+              "coverage": 0.8581157775255391
+            },
+            "120": {
+              "mae": 0.03591008484363556,
+              "coverage": 0.6129398410896708
+            },
+            "180": {
+              "mae": 0.03919399902224541,
+              "coverage": 0.3870601589103292
+            },
+            "240": {
+              "mae": 0.036808911710977554,
+              "coverage": 0.14188422247446084
+            },
+            "300": {
+              "mae": 0.05129058286547661,
+              "coverage": 0.019296254256526674
+            }
+          }
+        },
+        "sessions": [
+          "0828_am2",
+          "0828_pm3"
+        ]
+      },
+      "pytorch": "2.8.0",
+      "python": "3.10.20",
+      "report_path": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/train_occupancy_20261117_170356_016166.txt",
+      "historical_training_report": "历史记录/旧版逐任务日志/train_occupancy_20261117_170356_016166.txt",
+      "tests": [
+        {
+          "arguments": {
+            "checkpoint": "weights/occupancy_20261117_170058_982911_v2.pt",
+            "data": "data_spectra.npz",
+            "split": "test",
+            "device": "auto"
+          },
+          "status": "completed",
+          "metrics": {
+            "samples": 2592,
+            "valid_target_values": 60576,
+            "target_coverage": 0.38950617283950617,
+            "mae": 0.03663496673107147,
+            "rmse": 0.08280561119318008,
+            "label_kinds": [
+              "frequency_bin_observed_proxy"
+            ],
+            "observed_window_mae_percentage_points": 2.836453324368395,
+            "below_3_percentage_points": 0.7330246913580247,
+            "below_5_percentage_points": 0.8229166666666666,
+            "below_10_percentage_points": 0.933641975308642,
+            "mean_source_score_out_of_0_5": 0.40455246913580245,
+            "official_occupancy_score": null,
+            "score_note": "误差暂按百分点差实现。代理频格标签和部分覆盖窗口不构成正式逐源5分钟评分。",
+            "occupancy_score_eligible": false,
+            "by_horizon": {
+              "60": {
+                "mae": 0.025153694674372673,
+                "coverage": 0.5833333333333334
+              },
+              "120": {
+                "mae": 0.029153691604733467,
+                "coverage": 0.4166666666666667
+              },
+              "180": {
+                "mae": 0.0660262256860733,
+                "coverage": 0.25
+              },
+              "240": {
+                "mae": 0.05471836030483246,
+                "coverage": 0.08333333333333333
+              },
+              "300": {
+                "mae": 0.08137229830026627,
+                "coverage": 0.08333333333333333
+              }
+            },
+            "evaluation_seconds": 1.5920708337798715,
+            "persistence_baseline": {
+              "samples": 2592,
+              "valid_target_values": 60576,
+              "target_coverage": 0.38950617283950617,
+              "mae": 0.03142807260155678,
+              "rmse": 0.08530526608228683,
+              "label_kinds": [
+                "frequency_bin_observed_proxy"
+              ],
+              "observed_window_mae_percentage_points": 2.7641187208922244,
+              "below_3_percentage_points": 0.7739197530864198,
+              "below_5_percentage_points": 0.839891975308642,
+              "below_10_percentage_points": 0.9236111111111112,
+              "mean_source_score_out_of_0_5": 0.41512345679012347,
+              "official_occupancy_score": null,
+              "score_note": "误差暂按百分点差实现。代理频格标签和部分覆盖窗口不构成正式逐源5分钟评分。",
+              "occupancy_score_eligible": false,
+              "by_horizon": {
+                "60": {
+                  "mae": 0.030712656676769257,
+                  "coverage": 0.5833333333333334
+                },
+                "120": {
+                  "mae": 0.03029230609536171,
+                  "coverage": 0.4166666666666667
+                },
+                "180": {
+                  "mae": 0.03422839567065239,
+                  "coverage": 0.25
+                },
+                "240": {
+                  "mae": 0.027333330363035202,
+                  "coverage": 0.08333333333333333
+                },
+                "300": {
+                  "mae": 0.06674358993768692,
+                  "coverage": 0.08333333333333333
+                }
+              }
+            },
+            "parameter_count": 844162,
+            "brier_error": 0.006856768857687712,
+            "sessions": [
+              "0828_pm1"
+            ]
+          },
+          "model_config": {
+            "task": "occupancy",
+            "data": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_spectra.npz",
+            "data_root": "/Volumes/T7 Shield/随州电磁态势实验数据",
+            "epochs": 40,
+            "batch_size": 32,
+            "hidden": 128,
+            "architecture": "v2",
+            "min_epochs": 15,
+            "history": 60,
+            "horizon": 300,
+            "step": 5,
+            "stride": 30,
+            "lr": 0.0003,
+            "patience": 12,
+            "seed": 42,
+            "device": "auto"
+          },
+          "pytorch": "2.8.0",
+          "python": "3.10.20",
+          "report_path": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/test_occupancy_20261117_170423_842404.txt",
+          "historical_test_report": "历史记录/旧版逐任务日志/test_occupancy_20261117_170423_842404.txt",
+          "split": "test"
+        }
+      ]
+    }
+  },
+  "historical_import": true
+}

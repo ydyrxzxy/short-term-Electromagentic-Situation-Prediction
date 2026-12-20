@@ -1,0 +1,3535 @@
+[
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+    "duration_seconds": 2232.5,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 29.999328122550445
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 59.99865624510089
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 89.99798436765134
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 119.99731249020178
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 149.99664061275223
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 179.99596873530268
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 209.9952968578531
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 239.99462498040356
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 269.993953102954
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 299.99328122550446
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 329.9926093480549
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 359.99193747060536
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 389.9912655931558
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 419.9905937157062
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 449.9899218382567
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 479.9892499608071
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 509.9885780833576
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 539.987906205908
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 569.9872343284585
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 599.9865624510089
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 629.9858905735593
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 659.9852186961098
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 689.9845468186602
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 719.9838749412107
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 749.9832030637612
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 779.9825311863116
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 809.981859308862
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 839.9811874314124
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 869.980515553963
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 899.9798436765134
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 929.9791717990638
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 959.9784999216142
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 989.9778280441647
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1019.9771561667152
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1049.9764842892655
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1079.975812411816
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1109.9751405343666
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1139.974468656917
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1169.9737967794674
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1199.9731249020178
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1229.9724530245683
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1259.9717811471187
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1289.9711092696691
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1319.9704373922195
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1349.96976551477
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1379.9690936373204
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1409.968421759871
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1439.9677498824215
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0049.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1469.9670780049719
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0050.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1499.9664061275223
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0051.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1529.9657342500727
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0052.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1559.9650623726232
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0053.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1589.9643904951736
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0054.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1619.963718617724
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0055.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1649.9630467402744
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0056.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1679.9623748628248
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0057.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1709.9617029853753
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0058.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1739.961031107926
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0059.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1769.9603592304763
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0060.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1799.9596873530268
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0061.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1829.9590154755772
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0062.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1859.9583435981276
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0063.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1889.957671720678
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0064.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1919.9569998432285
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0065.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1949.9563279657789
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0066.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 1979.9556560883293
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0067.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2009.9549842108797
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0068.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2039.9543123334304
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0069.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2069.953640455981
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0070.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2099.952968578531
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0071.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2129.9522967010817
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0072.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2159.951624823632
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0073.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2189.9509529461825
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0074.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2219.950281068733
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/00_0075.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0827下午/20260827测试录屏2.mp4",
+        "seconds": 2232.4500011197956
+      }
+    ]
+  },
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+    "duration_seconds": 7655.25,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 29.999804057319764
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 59.99960811463953
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 89.99941217195929
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 119.99921622927906
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 149.99902028659884
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 179.99882434391859
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 209.99862840123836
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 239.9984324585581
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 269.99823651587786
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 299.99804057319767
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 329.9978446305174
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 359.99764868783717
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 389.9974527451569
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 419.9972568024767
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 449.9970608597965
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 479.9968649171162
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 509.996668974436
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 539.9964730317557
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 569.9962770890755
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 599.9960811463953
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 629.995885203715
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 659.9956892610348
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 689.9954933183545
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 719.9952973756743
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 749.9951014329941
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 779.9949054903138
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 809.9947095476336
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 839.9945136049535
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 869.9943176622731
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 899.994121719593
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 929.9939257769128
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 959.9937298342325
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 989.9935338915523
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1019.993337948872
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1049.9931420061919
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1079.9929460635115
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1109.9927501208313
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1139.992554178151
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1169.9923582354709
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1199.9921622927907
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1229.9919663501103
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1259.99177040743
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1289.9915744647499
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1319.9913785220697
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1349.9911825793895
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1379.990986636709
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1409.9907906940289
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1439.9905947513487
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0049.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1469.9903988086685
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0050.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1499.9902028659883
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0051.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1529.990006923308
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0052.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1559.9898109806277
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0053.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1589.9896150379475
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0054.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1619.9894190952673
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0055.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1649.989223152587
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0056.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1679.989027209907
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0057.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1709.9888312672265
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0058.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1739.9886353245463
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0059.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1769.988439381866
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0060.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1799.988243439186
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0061.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1829.9880474965057
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0062.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1859.9878515538255
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0063.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1889.987655611145
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0064.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1919.987459668465
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0065.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1949.9872637257847
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0066.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 1979.9870677831045
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0067.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2009.9868718404243
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0068.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2039.986675897744
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0069.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2069.9864799550637
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0070.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2099.9862840123837
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0071.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2129.9860880697033
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0072.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2159.985892127023
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0073.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2189.985696184343
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0074.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2219.9855002416625
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0075.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2249.9853042989826
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0076.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2279.985108356302
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0077.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2309.9849124136217
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0078.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2339.9847164709417
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0079.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2369.9845205282613
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0080.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2399.9843245855814
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0081.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2429.984128642901
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0082.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2459.9839327002205
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0083.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2489.9837367575406
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0084.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2519.98354081486
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0085.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2549.98334487218
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0086.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2579.9831489294997
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0087.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2609.9829529868193
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0088.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2639.9827570441394
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0089.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2669.982561101459
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0090.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2699.982365158779
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0091.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2729.9821692160986
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0092.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2759.981973273418
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0093.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2789.981777330738
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0094.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2819.9815813880577
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0095.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2849.981385445378
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0096.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2879.9811895026974
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0097.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2909.9809935600174
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0098.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2939.980797617337
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0099.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2969.9806016746566
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0100.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 2999.9804057319766
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0101.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3029.980209789296
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0102.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3059.980013846616
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0103.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3089.979817903936
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0104.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3119.9796219612554
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0105.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3149.9794260185754
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0106.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3179.979230075895
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0107.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3209.979034133215
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0108.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3239.9788381905346
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0109.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3269.978642247854
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0110.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3299.978446305174
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0111.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3329.978250362494
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0112.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3359.978054419814
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0113.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3389.9778584771334
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0114.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3419.977662534453
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0115.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3449.977466591773
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0116.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3479.9772706490926
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0117.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3509.9770747064126
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0118.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3539.976878763732
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0119.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3569.976682821052
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0120.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3599.976486878372
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0121.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3629.9762909356914
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0122.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3659.9760949930114
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0123.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3689.975899050331
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0124.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3719.975703107651
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0125.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3749.9755071649706
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0126.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3779.97531122229
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0127.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3809.9751152796102
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0128.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3839.97491933693
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0129.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3869.97472339425
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0130.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3899.9745274515694
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0131.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3929.974331508889
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0132.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3959.974135566209
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0133.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 3989.9739396235286
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0134.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4019.9737436808487
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0135.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4049.9735477381682
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0136.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4079.973351795488
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0137.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4109.973155852807
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0138.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4139.972959910127
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0139.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4169.9727639674475
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0140.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4199.9725680247675
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0141.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4229.972372082087
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0142.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4259.972176139407
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0143.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4289.971980196727
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0144.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4319.971784254046
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0145.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4349.971588311366
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0146.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4379.971392368686
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0147.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4409.971196426005
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0148.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4439.971000483325
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0149.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4469.970804540645
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0150.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4499.970608597965
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0151.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4529.970412655284
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0152.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4559.970216712604
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0153.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4589.970020769924
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0154.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4619.969824827243
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0155.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4649.9696288845635
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0156.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4679.9694329418835
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0157.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4709.969236999203
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0158.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4739.969041056523
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0159.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4769.968845113843
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0160.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4799.968649171163
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0161.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4829.968453228482
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0162.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4859.968257285802
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0163.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4889.968061343122
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0164.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4919.967865400441
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0165.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4949.967669457761
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0166.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 4979.967473515081
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0167.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5009.967277572401
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0168.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5039.96708162972
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0169.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5069.96688568704
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0170.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5099.96668974436
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0171.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5129.9664938016795
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0172.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5159.9662978589995
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0173.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5189.9661019163195
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0174.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5219.965905973639
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0175.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5249.965710030959
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0176.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5279.965514088279
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0177.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5309.965318145599
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0178.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5339.965122202918
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0179.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5369.964926260238
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0180.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5399.964730317558
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0181.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5429.964534374877
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0182.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5459.964338432197
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0183.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5489.964142489517
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0184.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5519.963946546836
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0185.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5549.963750604156
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0186.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5579.963554661476
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0187.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5609.963358718796
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0188.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5639.9631627761155
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0189.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5669.9629668334355
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0190.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5699.962770890756
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0191.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5729.962574948075
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0192.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5759.962379005395
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0193.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5789.962183062715
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0194.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5819.961987120035
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0195.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5849.961791177354
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0196.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5879.961595234674
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0197.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5909.961399291994
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0198.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5939.961203349313
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0199.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5969.961007406633
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0200.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 5999.960811463953
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0201.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6029.960615521272
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0202.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6059.960419578592
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0203.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6089.960223635912
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0204.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6119.960027693232
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0205.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6149.9598317505515
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0206.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6179.959635807872
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0207.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6209.959439865192
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0208.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6239.959243922511
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0209.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6269.959047979831
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0210.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6299.958852037151
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0211.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6329.95865609447
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0212.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6359.95846015179
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0213.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6389.95826420911
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0214.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6419.95806826643
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0215.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6449.957872323749
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0216.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6479.957676381069
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0217.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6509.957480438389
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0218.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6539.957284495708
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0219.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6569.957088553028
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0220.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6599.956892610348
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0221.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6629.956696667668
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0222.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6659.956500724988
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0223.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6689.956304782308
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0224.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6719.956108839628
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0225.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6749.955912896947
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0226.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6779.955716954267
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0227.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6809.955521011587
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0228.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6839.955325068906
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0229.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6869.955129126226
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0230.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6899.954933183546
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0231.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6929.954737240866
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0232.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6959.954541298185
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0233.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 6989.954345355505
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0234.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7019.954149412825
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0235.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7049.953953470144
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0236.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7079.953757527464
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0237.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7109.953561584784
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0238.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7139.953365642104
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0239.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7169.953169699424
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0240.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7199.952973756744
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0241.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7229.952777814064
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0242.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7259.952581871383
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0243.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7289.952385928703
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0244.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7319.952189986023
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0245.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7349.951994043342
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0246.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7379.951798100662
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0247.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7409.951602157982
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0248.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7439.951406215302
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0249.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7469.951210272621
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0250.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7499.951014329941
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0251.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7529.950818387261
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0252.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7559.95062244458
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0253.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7589.9504265019
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0254.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7619.9502305592205
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0255.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7649.95003461654
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/01_0256.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828上午/20260828上午测试录屏.mp4",
+        "seconds": 7655.200000326571
+      }
+    ]
+  },
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+    "duration_seconds": 2420.45,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 29.999380293327825
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 59.99876058665565
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 89.99814087998347
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 119.9975211733113
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 149.99690146663912
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 179.99628175996693
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 209.99566205329478
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 239.9950423466226
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 269.9944226399504
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 299.99380293327823
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 329.99318322660605
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 359.99256351993387
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 389.9919438132617
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 419.99132410658956
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 449.9907043999174
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 479.9900846932452
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 509.989464986573
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 539.9888452799008
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 569.9882255732286
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 599.9876058665565
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 629.9869861598843
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 659.9863664532121
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 689.9857467465399
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 719.9851270398677
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 749.9845073331956
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 779.9838876265234
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 809.9832679198513
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 839.9826482131791
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 869.9820285065069
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 899.9814087998348
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 929.9807890931626
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 959.9801693864904
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 989.9795496798182
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1019.978929973146
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1049.9783102664737
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1079.9776905598017
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1109.9770708531296
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1139.9764511464573
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1169.9758314397852
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1199.975211733113
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1229.9745920264409
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1259.9739723197686
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1289.9733526130965
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1319.9727329064242
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1349.9721131997521
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1379.9714934930798
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1409.9708737864078
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1439.9702540797355
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0049.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1469.9696343730634
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0050.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1499.969014666391
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0051.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1529.968394959719
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0052.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1559.9677752530467
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0053.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1589.9671555463747
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0054.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1619.9665358397026
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0055.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1649.9659161330303
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0056.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1679.9652964263582
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0057.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1709.964676719686
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0058.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1739.9640570130139
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0059.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1769.9634373063416
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0060.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1799.9628175996695
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0061.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1829.9621978929972
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0062.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1859.9615781863251
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0063.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1889.9609584796528
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0064.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1919.9603387729808
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0065.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1949.9597190663085
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0066.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 1979.9590993596364
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0067.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2009.9584796529641
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0068.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2039.957859946292
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0069.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2069.9572402396198
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0070.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2099.9566205329475
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0071.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2129.9560008262756
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0072.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2159.9553811196033
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0073.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2189.954761412931
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0074.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2219.954141706259
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0075.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2249.953521999587
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0076.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2279.9529022929146
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0077.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2309.9522825862423
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0078.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2339.9516628795704
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0079.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2369.951043172898
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0080.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2399.950423466226
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/02_0081.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第一轮.mp4",
+        "seconds": 2420.4000010328446
+      }
+    ]
+  },
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+    "duration_seconds": 1664.0000000000002,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 29.999098584778103
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 59.99819716955621
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 89.99729575433432
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 119.99639433911241
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 149.9954929238905
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 179.99459150866863
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 209.99369009344673
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 239.99278867822483
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 269.9918872630029
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 299.990985847781
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 329.9900844325592
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 359.98918301733727
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 389.98828160211536
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 419.98738018689346
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 449.98647877167156
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 479.98557735644965
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 509.98467594122775
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 539.9837745260058
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 569.982873110784
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 599.981971695562
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 629.9810702803402
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 659.9801688651183
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 689.9792674498964
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 719.9783660346745
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 749.9774646194526
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 779.9765632042307
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 809.9756617890088
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 839.9747603737869
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 869.9738589585651
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 899.9729575433431
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 929.9720561281213
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 959.9711547128993
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 989.9702532976775
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1019.9693518824555
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1049.9684504672337
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1079.9675490520117
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1109.96664763679
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1139.965746221568
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1169.964844806346
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1199.963943391124
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1229.9630419759023
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1259.9621405606804
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1289.9612391454584
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1319.9603377302367
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1349.9594363150147
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1379.9585348997928
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1409.9576334845708
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1439.956732069349
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0049.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1469.955830654127
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0050.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1499.9549292389052
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0051.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1529.9540278236834
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0052.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1559.9531264084615
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0053.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1589.9522249932395
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0054.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1619.9513235780175
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0055.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1649.9504221627958
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/03_0056.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第三轮.mp4",
+        "seconds": 1663.9500015023589
+      }
+    ]
+  },
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+    "duration_seconds": 2141.8500000000004,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 29.999299687193616
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 59.99859937438723
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 89.99789906158085
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 119.99719874877447
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 149.99649843596808
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 179.9957981231617
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 209.9950978103553
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 239.99439749754893
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 269.99369718474253
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 299.99299687193616
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 329.9922965591298
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 359.9915962463234
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 389.990895933517
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 419.9901956207106
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 449.98949530790424
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 479.98879499509786
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 509.9880946822915
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 539.9873943694851
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 569.9866940566787
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 599.9859937438723
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 629.9852934310659
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 659.9845931182596
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 689.9838928054531
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 719.9831924926468
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 749.9824921798404
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 779.981791867034
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 809.9810915542276
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 839.9803912414212
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 869.9796909286149
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 899.9789906158085
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 929.978290303002
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 959.9775899901957
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 989.9768896773893
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1019.976189364583
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1049.9754890517765
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1079.9747887389701
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1109.9740884261637
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1139.9733881133575
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1169.972687800551
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1199.9719874877446
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1229.9712871749382
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1259.9705868621318
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1289.9698865493256
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1319.9691862365191
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1349.9684859237127
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1379.9677856109063
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1409.9670852980998
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1439.9663849852936
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0049.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1469.9656846724872
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0050.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1499.9649843596808
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0051.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1529.9642840468744
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0052.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1559.963583734068
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0053.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1589.9628834212617
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0054.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1619.9621831084553
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0055.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1649.9614827956489
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0056.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1679.9607824828424
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0057.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1709.960082170036
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0058.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1739.9593818572298
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0059.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1769.9586815444234
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0060.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1799.957981231617
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0061.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1829.9572809188105
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0062.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1859.956580606004
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0063.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1889.9558802931979
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0064.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1919.9551799803914
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0065.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1949.954479667585
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0066.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 1979.9537793547786
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0067.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 2009.9530790419722
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0068.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 2039.952378729166
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0069.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 2069.9516784163593
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0070.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 2099.950978103553
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0071.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 2129.950277790747
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/04_0072.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0828下午/20260828下午测试第二轮.mp4",
+        "seconds": 2141.8000011671884
+      }
+    ]
+  },
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+    "duration_seconds": 1442.6000000000001,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 29.9989602467681
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 59.9979204935362
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 89.9968807403043
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 119.9958409870724
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 149.99480123384052
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 179.9937614806086
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 209.9927217273767
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 239.9916819741448
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 269.9906422209129
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 299.98960246768104
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 329.98856271444913
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 359.9875229612172
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 389.9864832079853
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 419.9854434547534
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 449.9844037015215
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 479.9833639482896
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 509.98232419505774
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 539.9812844418258
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 569.9802446885939
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 599.9792049353621
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 629.9781651821302
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 659.9771254288983
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 689.9760856756664
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 719.9750459224344
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 749.9740061692025
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 779.9729664159706
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 809.9719266627387
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 839.9708869095068
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 869.9698471562749
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 899.968807403043
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 929.9677676498111
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 959.9667278965792
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 989.9656881433474
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1019.9646483901155
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1049.9636086368835
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1079.9625688836516
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1109.9615291304196
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1139.9604893771877
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1169.959449623956
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1199.9584098707242
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1229.9573701174922
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1259.9563303642603
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1289.9552906110284
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1319.9542508577965
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1349.9532111045646
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1379.9521713513327
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1409.9511315981008
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1439.950091844869
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/05_0049.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第三轮.mp4",
+        "seconds": 1442.550001732922
+      }
+    ]
+  },
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+    "duration_seconds": 1544.0,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 29.999028528868884
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 59.99805705773777
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 89.99708558660666
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 119.99611411547554
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 149.9951426443444
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 179.99417117321332
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 209.9931997020822
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 239.99222823095107
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 269.99125675982
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 299.9902852886888
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 329.98931381755773
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 359.98834234642663
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 389.9873708752955
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 419.9863994041644
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 449.9854279330333
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 479.98445646190214
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 509.98348499077105
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 539.98251351964
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 569.9815420485088
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 599.9805705773776
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 629.9795991062466
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 659.9786276351155
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 689.9776561639843
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 719.9766846928533
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 749.9757132217221
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 779.974741750591
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 809.9737702794599
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 839.9727988083288
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 869.9718273371976
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 899.9708558660666
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 929.9698843949354
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 959.9689129238043
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 989.9679414526731
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1019.9669699815421
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1049.965998510411
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1079.96502703928
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1109.9640555681488
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1139.9630840970176
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1169.9621126258864
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1199.9611411547553
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1229.9601696836244
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1259.9591982124932
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1289.958226741362
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1319.957255270231
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1349.9562837990998
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1379.9553123279686
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1409.9543408568375
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1439.9533693857065
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0049.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1469.9523979145754
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0050.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1499.9514264434442
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0051.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1529.950454972313
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/06_0052.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20260829上午测试第二轮.mp4",
+        "seconds": 1543.9500016191187
+      }
+    ]
+  },
+  {
+    "path": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+    "duration_seconds": 1411.5,
+    "frames": [
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0000.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 0.0
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0001.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 29.99893733838688
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0002.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 59.99787467677376
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0003.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 89.99681201516064
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0004.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 119.99574935354752
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0005.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 149.99468669193442
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0006.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 179.99362403032129
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0007.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 209.99256136870818
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0008.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 239.99149870709505
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0009.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 269.99043604548194
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0010.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 299.98937338386884
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0011.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 329.9883107222557
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0012.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 359.98724806064257
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0013.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 389.98618539902947
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0014.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 419.98512273741636
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0015.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 449.98406007580326
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0016.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 479.9829974141901
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0017.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 509.981934752577
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0018.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 539.9808720909639
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0019.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 569.9798094293508
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0020.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 599.9787467677377
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0021.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 629.9776841061246
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0022.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 659.9766214445114
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0023.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 689.9755587828982
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0024.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 719.9744961212851
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0025.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 749.973433459672
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0026.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 779.9723707980589
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0027.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 809.9713081364458
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0028.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 839.9702454748327
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0029.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 869.9691828132196
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0030.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 899.9681201516065
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0031.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 929.9670574899933
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0032.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 959.9659948283802
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0033.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 989.9649321667671
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0034.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1019.963869505154
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0035.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1049.9628068435409
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0036.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1079.9617441819278
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0037.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1109.9606815203147
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0038.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1139.9596188587016
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0039.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1169.9585561970885
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0040.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1199.9574935354754
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0041.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1229.9564308738622
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0042.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1259.9553682122491
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0043.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1289.954305550636
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0044.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1319.9532428890227
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0045.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1349.9521802274096
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0046.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1379.9511175657965
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0047.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1409.9500549041834
+      },
+      {
+        "file": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/数据审计/场强核查/视频帧/07_0048.jpg",
+        "source": "/Volumes/T7 Shield/随州电磁态势实验数据/数据源3/0829上午/随州测试数据/20280829上午测试第一轮.mp4",
+        "seconds": 1411.4500017711027
+      }
+    ]
+  }
+]

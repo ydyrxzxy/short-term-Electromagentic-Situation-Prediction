@@ -43,3 +43,9 @@ results/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Frozen legacy baseline package (explicitly keep its small caches, weights and run results)
+!baseline/*.npz
+!baseline/weights/*.pt
+!baseline/results/
+!baseline/results/**

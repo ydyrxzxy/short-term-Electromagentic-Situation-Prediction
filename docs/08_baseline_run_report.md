@@ -2,7 +2,7 @@
 
 > 目的：实际运行已交付的第三题基线代码，确认哪些能力可复现、哪些指标不能复现，为“方案为主、基线保底”提供可验证依据。
 >
-> 代码位置：`D:\git工作文档\emc_code`（指向桌面交付目录的 junction）
+> 代码位置：已冻结到本仓库 `baseline/`；运行时的原始交付目录 `D:\git工作文档\emc_code` 仍作为来源记录保留。
 >
 > 结论先行：**场强与轨迹的离线指标已复现；占用度因缺少原始 T7 数据只能做接口冒烟，不能复现原精度；三套模型均未达到白皮书完整验收口径。**
 
@@ -29,7 +29,7 @@
 ### 运行命令
 
 ```powershell
-cd D:\git工作文档\emc_code
+cd D:\电磁态势预测\baseline
 D:\python3\python.exe test.py `
   --checkpoint weights\field_20261119_100909_458043_receiver_delta.pt `
   --data data_field_delta.npz `
@@ -74,15 +74,15 @@ D:\python3\python.exe test.py `
 
 产物：
 
-- [独立测试报告](../baseline_results/field_test_20261220.txt)
-- [测试热力图](../baseline_results/field_heatmap_20261220.png)
+- [独立测试报告](../baseline/results/field_test_20261220.txt)
+- [测试热力图](../baseline/results/field_heatmap_20261220.png)
 
 ## 3. 轨迹基线
 
 ### 运行命令
 
 ```powershell
-cd D:\git工作文档\emc_code
+cd D:\电磁态势预测\baseline
 D:\python3\python.exe test.py `
   --checkpoint weights\trajectory_20261119_100859_465397_v2.pt `
   --data data_trajectory.npz `
@@ -108,7 +108,7 @@ D:\python3\python.exe test.py `
 
 产物：
 
-- [独立测试报告](../baseline_results/trajectory_test_20261220.txt)
+- [独立测试报告](../baseline/results/trajectory_test_20261220.txt)
 
 ## 4. 占用度基线
 
@@ -142,7 +142,7 @@ D:\python3\python.exe test.py `
 运行：
 
 ```powershell
-cd D:\git工作文档\emc_code
+cd D:\电磁态势预测\baseline
 $env:PYTHONUTF8 = "1"
 D:\python3\python.exe verify_whitepaper.py
 ```
@@ -173,9 +173,9 @@ D:\python3\python.exe verify_whitepaper.py
 
 ## 7. 本轮新增/复制产物
 
-- `baseline_results/field_test_20261220.txt`
-- `baseline_results/field_heatmap_20261220.png`
-- `baseline_results/trajectory_test_20261220.txt`
+- `baseline/results/field_test_20261220.txt`
+- `baseline/results/field_heatmap_20261220.png`
+- `baseline/results/trajectory_test_20261220.txt`
 - 本文档
 
 ## 8. 后续必须补齐的条件

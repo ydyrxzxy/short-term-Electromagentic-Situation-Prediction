@@ -1,0 +1,7 @@
+# 第三题 legacy baseline 运行依赖（冻结环境参考）
+# 原交付环境：Python 3.10.20，PyTorch 2.8，macOS。
+# 本仓库 2026-12-20 复现环境：Python 3.14.10，PyTorch 2.15.0+cpu，Windows，CPU。
+numpy
+torch
+scipy
+matplotlib

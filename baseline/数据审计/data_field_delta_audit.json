@@ -1,0 +1,54 @@
+{
+  "output": "/Users/shireen/Desktop/电磁态势数据智能处理竞赛/data_field_delta.npz",
+  "sequences": 1261,
+  "step_seconds": 5,
+  "files": {
+    "sources": [
+      {
+        "archive": "20260827_20260828_测向设备_测向定位数据.rar",
+        "sha256": "958de186188103104ae0e32c7c4d01ec3dd536c61ed4d405c97286ef36672644",
+        "member": "20260827_20260828_测向设备_测向定位数据/20260827-测向设备-测向定位数据/data_20260827.zip"
+      },
+      {
+        "archive": "20260827_20260828_测向设备_测向定位数据.rar",
+        "sha256": "958de186188103104ae0e32c7c4d01ec3dd536c61ed4d405c97286ef36672644",
+        "member": "20260827_20260828_测向设备_测向定位数据/20260828-测向设备-测向定位数据/data_20260828.zip"
+      },
+      {
+        "archive": "20260829_测向设备_测向定位数据.zip",
+        "sha256": "e87dc3148edd2ce1e59c456f1f0f075f264309db88ae55a6c5c939a17aa2f8fa",
+        "member": "20260829_▓Γ╧≥╔Φ▒╕_▓Γ╧≥╢¿╬╗╩²╛▌/data_20260829.zip"
+      }
+    ],
+    "counts": {
+      "frames": 49454,
+      "outside_area_frames": 1146,
+      "used_signal_rows": 178479
+    },
+    "timestamp_offset_counts": {
+      "28800.0": 49454
+    },
+    "origin_lon_lat": [
+      113.503,
+      31.848
+    ],
+    "grid_size_m": 10,
+    "frequency_band_hz": [
+      87500000,
+      108000000
+    ],
+    "label": "同测点、同设备、同报告频率及带宽的桶内电平中位数",
+    "rounds": {
+      "0827_pm": "train",
+      "0827_evening": "train",
+      "0828_am1": "train",
+      "0828_am2": "train",
+      "0828_pm1": "train",
+      "0828_pm2": "val",
+      "0828_pm3": "val",
+      "0829_am1": "test",
+      "0829_am2": "test",
+      "0829_am3": "test"
+    }
+  }
+}
