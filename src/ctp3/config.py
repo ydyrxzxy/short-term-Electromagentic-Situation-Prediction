@@ -42,6 +42,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "step_s": 5,
         "horizon_s": 300,
         "lookback_s": 120,
+        "max_age_s": 300.0,
         "max_history_points": 60,
         "max_speed_mps": 50.0,
         "max_turn_rate_radps": 0.08,
@@ -49,18 +50,35 @@ DEFAULT_CONFIG: dict[str, Any] = {
         "turn_rate_prior_radps": 0.05,
         "damping_tau_s": 600.0,
         "model_path": "",
+        # Adaptive AR position model.  It is only used when a held-out tail
+        # inside the track's own history validates better than persistence.
+        "ar_enabled": True,
+        "ar_order": 10,
+        # Optional multi-order ensemble.  Empty keeps the single-order
+        # behaviour; configured lists are validation-gated per order.
+        "ar_orders": [],
+        "ar_ensemble_top_k": 3,
+        "ar_max_history_points": 120,
+        "ar_min_history": 36,
+        "ar_validation_steps": 24,
+        "ar_max_root": 1.02,
+        "ar_ridge": 0.0001,
+        "ar_min_coverage": 0.8,
     },
     "service": {
         "grid_step_m": 10,
         "target_cells": [],
         "output_timezone": "UTC",
         "default_target_count": 5,
+        "official_field_unit": "dBV/m",
     },
     "submission": {
         "profile": "generic",
         "timezone": "UTC",
         "expected_field_cells": 5,
         "expected_horizon_minutes": 5,
+        "official_dir_name": "official",
+        "reconstruction_dir": "",
     },
     "grid": {
         "origin_east_m": 0.0,
@@ -145,9 +163,33 @@ class Config:
             raise ValueError("track limits must be positive")
         if t["step_s"] <= 0 or t["horizon_s"] <= 0:
             raise ValueError("track step/horizon must be positive")
+        if t.get("max_age_s", 0.0) <= 0:
+            raise ValueError("track.max_age_s must be positive")
+        if int(t.get("ar_order", 10)) < 2:
+            raise ValueError("track.ar_order must be at least 2")
+        orders = t.get("ar_orders", [])
+        if not isinstance(orders, (list, tuple)):
+            raise ValueError("track.ar_orders must be a list of integer orders")
+        if any(int(order) < 2 for order in orders):
+            raise ValueError("track.ar_orders entries must be at least 2")
+        max_order = max([int(order) for order in orders] or [int(t.get("ar_order", 10))])
+        if int(t.get("ar_ensemble_top_k", 3)) < 1:
+            raise ValueError("track.ar_ensemble_top_k must be positive")
+        if int(t.get("ar_max_history_points", 120)) < int(t.get("ar_min_history", 36)):
+            raise ValueError("track.ar_max_history_points must cover track.ar_min_history")
+        if int(t.get("ar_min_history", 36)) <= max_order + 2:
+            raise ValueError("track.ar_min_history must exceed the largest AR order + 2")
+        if int(t.get("ar_validation_steps", 24)) < 1:
+            raise ValueError("track.ar_validation_steps must be positive")
+        if not (1.0 <= float(t.get("ar_max_root", 1.02)) <= 1.2):
+            raise ValueError("track.ar_max_root must be in [1.0, 1.2]")
+        if float(t.get("ar_ridge", 0.0001)) < 0:
+            raise ValueError("track.ar_ridge must be non-negative")
+        if not (0.5 <= float(t.get("ar_min_coverage", 0.8)) <= 1.0):
+            raise ValueError("track.ar_min_coverage must be in [0.5, 1.0]")
         sub = self.section("submission")
-        if sub["profile"] != "generic":
-            raise ValueError("submission.profile must be 'generic'")
+        if sub["profile"] not in ("generic", "official"):
+            raise ValueError("submission.profile must be 'generic' or 'official'")
         try:
             from zoneinfo import ZoneInfo
             ZoneInfo(str(sub["timezone"]))

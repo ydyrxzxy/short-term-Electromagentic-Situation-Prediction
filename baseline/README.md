@@ -44,15 +44,15 @@ baseline/
 在 `baseline/` 目录执行。Windows 下建议先设置 UTF-8，避免中文报告读取被 GBK 解码。
 
 ```powershell
-cd D:\电磁态势预测\baseline
+cd E:\短时电磁预测\baseline
 $env:PYTHONUTF8 = "1"
-D:\python3\python.exe verify_whitepaper.py
+C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe verify_whitepaper.py
 ```
 
 ### 3.1 场强基线复现
 
 ```powershell
-D:\python3\python.exe test.py `
+C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe test.py `
   --checkpoint weights\field_20261119_100909_458043_receiver_delta.pt `
   --data data_field_delta.npz `
   --device cpu
@@ -63,7 +63,7 @@ D:\python3\python.exe test.py `
 ### 3.2 轨迹基线复现
 
 ```powershell
-D:\python3\python.exe test.py `
+C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe test.py `
   --checkpoint weights\trajectory_20261119_100859_465397_v2.pt `
   --data data_trajectory.npz `
   --device cpu
@@ -85,7 +85,7 @@ D:\python3\python.exe test.py `
 ### 3.4 契约测试
 
 ```powershell
-D:\python3\python.exe verify_whitepaper.py
+C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe verify_whitepaper.py
 ```
 
 在已安装 SciPy、设置 `PYTHONUTF8=1` 的本机环境下：18 项全部通过。该测试检查接口/口径边界，不产生比赛精度结论。

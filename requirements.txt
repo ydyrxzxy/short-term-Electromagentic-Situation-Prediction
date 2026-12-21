@@ -1,5 +1,5 @@
 # Runtime dependencies for the third-task implementation.
-# The repository uses the pre-installed Python 3.14 environment on the target host.
+# Install these into the project Python environment before running training/smoke tests.
 torch>=2.0
 numpy>=1.26
 scipy>=1.10

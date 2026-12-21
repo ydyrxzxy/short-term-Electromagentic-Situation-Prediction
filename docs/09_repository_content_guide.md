@@ -44,7 +44,7 @@
 ├─ configs/                          # 配置样例；模型路径由本地/外部数据盘提供
 ├─ data/                             # 数据说明；原始数据不提交
 ├─ models/                           # 新方案模型说明；新权重不提交
-├─ scripts/                          # 合成数据、smoke、训练/评测脚本
+├─ scripts/                          # 合成数据、真实历史构建、smoke、训练/评测脚本
 ├─ src/ctp3/                         # 适配器、三任务引擎、模型、训练、服务、CLI
 └─ tests/                            # 单元测试与接口契约测试
 ```
@@ -61,19 +61,20 @@
 6. [首次基线运行报告](08_baseline_run_report.md)：实际复现结果。
 7. [基线包说明](../baseline/README.md)：基线文件清单与运行方式。
 8. [实现状态与运行说明](10_implementation_status.md)：当前实现范围、命令、合成验收结果和剩余缺口。
+9. [真实数据首轮运行报告](12_real_data_run_report.md)：基于 `F:\随州电磁态势实验数据` 的规范化、重训、验证和预测结果。
 
-说明：`docs/` 中的方案已实现为 `src/ctp3/` 中的代码，并在人工合成数据上完成训练、预测、评分闭环；但**官方数据尚未上传**，当前没有基于竞赛真实数据的训练结果、官方成绩或最终提交包。`scripts/smoke_pipeline.py` 可在无官方数据时复现合成闭环。
+说明：`docs/` 中的方案已实现为 `src/ctp3/` 中的代码，并在人工合成数据上完成训练、预测、评分闭环；真实采集数据已完成首轮接入（`scripts/build_real_history.py`、`configs/real_pipeline.json`、`scripts/evaluate_real_models.py`），但官方 5 个评分网格、场强绝对标定、逐源占用标签和官方提交模板仍缺失，不能把当前结果当作官方成绩。`scripts/smoke_pipeline.py` 可复现合成闭环。
 
 ## 4. 基线包入口与运行
 
 详见 [baseline/README.md](../baseline/README.md)。最小复现命令：
 
 ```powershell
-cd D:\电磁态势预测\baseline
+cd E:\短时电磁预测\baseline
 $env:PYTHONUTF8 = "1"
-D:\python3\python.exe test.py --checkpoint weights\field_20261119_100909_458043_receiver_delta.pt --data data_field_delta.npz --device cpu
-D:\python3\python.exe test.py --checkpoint weights\trajectory_20261119_100859_465397_v2.pt --data data_trajectory.npz --device cpu
-D:\python3\python.exe verify_whitepaper.py
+C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe test.py --checkpoint weights\field_20261119_100909_458043_receiver_delta.pt --data data_field_delta.npz --device cpu
+C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe test.py --checkpoint weights\trajectory_20261119_100859_465397_v2.pt --data data_trajectory.npz --device cpu
+C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe verify_whitepaper.py
 ```
 
 已复现指标：

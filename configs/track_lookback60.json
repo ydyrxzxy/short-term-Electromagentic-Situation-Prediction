@@ -1,0 +1,17 @@
+{
+  "field": {
+    "model_path": "models/field_real.pt"
+  },
+  "occupancy": {
+    "model_path": "models/occupancy_real.pt"
+  },
+  "track": {
+    "model_path": "models/track_real_l60.pt",
+    "model_lookback": 60,
+    "max_age_s": 300
+  },
+  "service": {
+    "grid_step_m": 10,
+    "target_cells": []
+  }
+}

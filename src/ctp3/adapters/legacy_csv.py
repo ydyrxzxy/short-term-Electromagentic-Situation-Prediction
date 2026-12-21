@@ -219,6 +219,10 @@ def _canonical_field(raw: float, raw_unit: str, receiver, freq,
         if calibrator is not None:
             return calibrator.apply(raw, None if receiver in (None, "") else str(receiver), freq), "dBV/m"
         return raw, "dBm"
+    if raw_unit == "dBμV":
+        # Receiver input level is not an electric field strength. Keep it as an
+        # explicitly uncalibrated legacy unit; never fabricate a dBV/m value.
+        return raw, "dBμV"
     converted = field_to_dbv_m(raw, raw_unit)
     if converted is None:
         raise ValueError(f"unsupported field unit: {raw_unit}")

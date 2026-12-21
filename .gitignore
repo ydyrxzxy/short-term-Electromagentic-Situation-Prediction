@@ -1,4 +1,8 @@
 # Python
+.tmp/
+.deps/
+.deps-test/
+.pip-temp/
 __pycache__/
 *.py[cod]
 *.pyo
@@ -15,6 +19,10 @@ env/
 .env
 .env.*
 *.local
+
+# External competition material extracted locally (white paper formatting and sample JSON)
+review_inputs/
+.dsh-office-*/
 
 # Data and model artifacts
 data/**

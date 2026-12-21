@@ -11,14 +11,16 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+import shutil
 from typing import Any
 from zoneinfo import ZoneInfo
 
 from .config import Config
 from .io import sha256_file, write_csv, write_json
+from .timeutil import parse_time
 
 
-SUPPORTED_PROFILES = ("generic",)
+SUPPORTED_PROFILES = ("generic", "official")
 
 
 def _timezone(name: str) -> ZoneInfo:
@@ -151,16 +153,6 @@ def export_submission(
         raise ValueError("predictions must be a JSON object")
     if not predictions.get("field") or not predictions.get("occupancy") or not predictions.get("track"):
         raise ValueError("submission requires non-empty field, occupancy and track sections")
-    if predictions.get("field_unit") != "dBV/m":
-        raise ValueError(
-            "submission field predictions must be in dBV/m; "
-            f"got {predictions.get('field_unit')!r}; calibrate or convert the field first"
-        )
-    if predictions.get("unit_status") not in (None, "calibrated"):
-        raise ValueError(
-            "submission field unit status must be calibrated; "
-            f"got {predictions.get('unit_status')!r}"
-        )
 
     cfg = config
     tz_name = (
@@ -171,6 +163,27 @@ def export_submission(
     )
     tz = _timezone(str(tz_name))
     profile = str(profile)
+    if profile == "official":
+        return _export_official(
+            predictions,
+            output_dir,
+            cfg=cfg,
+            tz=tz,
+            tz_name=str(tz_name),
+            evaluation_id=evaluation_id,
+            source_manifest=source_manifest,
+            source_diagnostics=source_diagnostics,
+        )
+    if predictions.get("field_unit") != "dBV/m":
+        raise ValueError(
+            "submission field predictions must be in dBV/m; "
+            f"got {predictions.get('field_unit')!r}; calibrate or convert the field first"
+        )
+    if predictions.get("unit_status") not in (None, "calibrated"):
+        raise ValueError(
+            "submission field unit status must be calibrated; "
+            f"got {predictions.get('unit_status')!r}"
+        )
 
     field_rows = _field_rows(predictions, tz)
     occupancy_rows = _occupancy_rows(predictions, tz)
@@ -342,4 +355,157 @@ def export_submission(
             "predictions": predictions,
         },
     )
+    return manifest
+
+
+# --------------------------------------------------------------------------
+# Organiser JSON profile
+# --------------------------------------------------------------------------
+def _style(predictions: dict[str, Any]) -> dict[str, Any]:
+    style = predictions.get("input_style")
+    return style if isinstance(style, dict) else {}
+
+
+def _official_time(value: str, style: dict[str, Any], tz: ZoneInfo) -> Any:
+    dt = parse_time(value)
+    if str(style.get("time_mode", "iso")) == "numeric":
+        base_text = style.get("numeric_base_utc") or "2026-01-01T00:00:00+00:00"
+        base = parse_time(base_text)
+        return round((dt - base).total_seconds(), 6)
+    local = dt.astimezone(tz)
+    if style.get("iso_naive"):
+        local = dt.astimezone(ZoneInfo(str(style.get("timezone") or tz.key)))
+        return local.replace(tzinfo=None).isoformat(timespec="seconds")
+    return local.isoformat(timespec="seconds")
+
+
+def _official_point(point: dict[str, Any], style: dict[str, Any], tz: ZoneInfo) -> dict[str, Any]:
+    out: dict[str, Any] = {"t": _official_time(str(point["t_utc"]), style, tz)}
+    geo = style.get("geo_origin")
+    if style.get("coord_mode") == "lonlat" and isinstance(geo, dict):
+        lon0 = float(geo["lon"])
+        lat0 = float(geo["lat"])
+        lon, lat = _local_to_lonlat(
+            float(point["east_m"]), float(point["north_m"]), lon0, lat0
+        )
+        out["lon"] = round(lon, 7)
+        out["lat"] = round(lat, 7)
+        out["alt"] = round(float(point.get("up_m") or 0.0), 3)
+    else:
+        out["x"] = round(float(point["east_m"]), 3)
+        out["y"] = round(float(point["north_m"]), 3)
+        out["z"] = round(float(point.get("up_m") or 0.0), 3)
+    return out
+
+
+def _local_to_lonlat(east: float, north: float, lon0: float, lat0: float) -> tuple[float, float]:
+    from math import cos, radians
+    lon = lon0 + east / (111320.0 * cos(radians(lat0)))
+    lat = lat0 + north / 111320.0
+    return lon, lat
+
+
+def _export_official(
+    predictions: dict[str, Any],
+    output_dir: str | Path,
+    *,
+    cfg: Config | None,
+    tz: ZoneInfo,
+    tz_name: str,
+    evaluation_id: str | None,
+    source_manifest: dict[str, Any] | None,
+    source_diagnostics: dict[str, Any] | None,
+) -> dict[str, Any]:
+    output = Path(output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    style = _style(predictions)
+
+    # Field: one list per grid, values ordered by minute.
+    field_values: dict[str, list[tuple[int, float]]] = {}
+    for index, block in enumerate(predictions.get("field", []) or []):
+        minute = int(block.get("t_minutes", index + 1))
+        for cell in block.get("cells", []) or []:
+            cid = str(cell.get("cell_id", ""))
+            field_values.setdefault(cid, []).append((minute, float(cell["p50"])))
+    grids = [
+        {
+            "grid_id": cid,
+            "values": [round(value, 6) for _, value in sorted(items)],
+        }
+        for cid, items in field_values.items()
+    ]
+    write_json(output / "pred_field.json", {"grids": grids})
+
+    # Occupancy: the format expects a single 5-minute value per source.
+    occ_values: dict[str, list[float]] = {}
+    for block in predictions.get("occupancy", []) or []:
+        for source in block.get("sources", []) or []:
+            sid = str(source.get("source", ""))
+            occ_values.setdefault(sid, []).append(float(source["pct"]))
+    channels = [
+        {
+            "source_id": sid,
+            "occupancy": round(sum(values) / max(1, len(values)), 6),
+        }
+        for sid, values in occ_values.items()
+    ]
+    write_json(output / "pred_occupancy.json", {"channel": channels})
+
+    # Track: preserve the input coordinate/time convention.  Include the last
+    # observed point so the output is contiguous with the history, as in the
+    # sample package; the scorer ignores points outside the forecast window.
+    tracks: list[dict[str, Any]] = []
+    for track in predictions.get("track", []) or []:
+        points: list[dict[str, Any]] = []
+        last_obs = track.get("last_observed")
+        if isinstance(last_obs, dict) and last_obs.get("t_utc"):
+            points.append(_official_point(last_obs, style, tz))
+        for point in track.get("points", []) or []:
+            if point.get("t_utc"):
+                points.append(_official_point(point, style, tz))
+        sid = track.get("source_id") or track.get("trajectory_id")
+        item: dict[str, Any] = {"points": points}
+        if sid not in (None, ""):
+            item["source_id"] = str(sid)
+        tracks.append(item)
+    write_json(output / "pred_track.json", {"tracks": tracks})
+
+    files = ["pred_field.json", "pred_occupancy.json", "pred_track.json"]
+    # Optionally merge reconstruction outputs from another task's result dir.
+    recon_dir = str(cfg.get("submission.reconstruction_dir") or "") if cfg is not None else ""
+    if recon_dir:
+        recon = Path(recon_dir)
+        for name in ("occupancy.json", "field.json", "track.json", "signals.json"):
+            if (recon / name).is_file():
+                shutil.copy2(recon / name, output / name)
+                files.append(name)
+
+    warnings = list(predictions.get("warnings", []) or [])
+    manifest = {
+        "schema_version": 1,
+        "profile": "official",
+        "evaluation_id": evaluation_id,
+        "engine_version": predictions.get("engine_version"),
+        "origin_utc": predictions.get("origin_utc"),
+        "timezone": tz_name,
+        "horizon_minutes": predictions.get("horizon_minutes"),
+        "field_unit": predictions.get("field_unit"),
+        "unit_status": predictions.get("unit_status"),
+        "files": files,
+        "sha256": {name: sha256_file(output / name) for name in files},
+        "counts": {
+            "grids": len(grids),
+            "occupancy_sources": len(channels),
+            "tracks": len(tracks),
+        },
+        "warnings": warnings,
+        "source_manifest": source_manifest,
+        "source_diagnostics": source_diagnostics,
+        "notes": (
+            "Task-3 predictions follow the organiser JSON schema. "
+            "The three pred_* files are self-contained; reconstruction files "
+            "are copied only when submission.reconstruction_dir is configured."
+        ),
+    }
+    write_json(output / "submission_manifest.json", manifest)
     return manifest

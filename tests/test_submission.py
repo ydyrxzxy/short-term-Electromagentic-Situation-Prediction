@@ -135,6 +135,52 @@ class SubmissionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "calibrated"):
                 export_submission(predictions, tmp)
 
+    def test_export_official_writes_three_pred_files(self):
+        predictions = _tiny_predictions()
+        predictions["input_style"] = {
+            "time_mode": "iso",
+            "coord_mode": "lonlat",
+            "geo_origin": {"lon": 113.5, "lat": 31.8},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = export_submission(
+                predictions, tmp, config=Config(), profile="official"
+            )
+            root = Path(tmp)
+            self.assertEqual(manifest["profile"], "official")
+            self.assertEqual(manifest["counts"]["grids"], 2)
+            self.assertEqual(manifest["counts"]["occupancy_sources"], 1)
+            self.assertEqual(manifest["counts"]["tracks"], 1)
+            self.assertEqual(set(manifest["files"]), {
+                "pred_field.json", "pred_occupancy.json", "pred_track.json"
+            })
+            field = json.loads((root / "pred_field.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(field["grids"]), 2)
+            self.assertEqual(field["grids"][0]["grid_id"], "T1")
+            self.assertEqual(len(field["grids"][0]["values"]), 1)
+            occ = json.loads((root / "pred_occupancy.json").read_text(encoding="utf-8"))
+            self.assertEqual(occ["channel"][0]["source_id"], "S1")
+            track = json.loads((root / "pred_track.json").read_text(encoding="utf-8"))
+            self.assertEqual(track["tracks"][0]["source_id"], "SRC1")
+            self.assertEqual(len(track["tracks"][0]["points"]), 1)
+            self.assertIn("lat", track["tracks"][0]["points"][0])
+
+    def test_export_official_preserves_numeric_time_style(self):
+        predictions = _tiny_predictions()
+        predictions["input_style"] = {
+            "time_mode": "numeric",
+            "numeric_base_utc": "2026-08-28T10:11:00+00:00",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            export_submission(
+                predictions, tmp, config=Config(), profile="official",
+                timezone_name="Asia/Shanghai",
+            )
+            track = json.loads(
+                (Path(tmp) / "pred_track.json").read_text(encoding="utf-8")
+            )
+            self.assertAlmostEqual(track["tracks"][0]["points"][0]["t"], 5.0)
+
 
 if __name__ == "__main__":
     unittest.main()

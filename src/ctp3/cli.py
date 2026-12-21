@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .config import load_config
+from .official_scoring import TASKS, score_official_directory
 from .scoring import score
 from .service import EngineError, run_predict
 from .submission import SUPPORTED_PROFILES, export_submission
@@ -43,6 +44,18 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--predictions", required=True)
     s.add_argument("--truth", required=True)
     s.add_argument("--output", default=None)
+    o = sub.add_parser(
+        "score-official",
+        help="score organiser-schema pred_*.json files against truth JSON files",
+    )
+    o.add_argument("--task", choices=("all",) + TASKS, default="all")
+    o.add_argument("--predictions", required=True, help="directory containing pred_*.json")
+    o.add_argument("--truth", required=True, help="directory containing truth JSON files")
+    o.add_argument("--start", default=None, help="optional truth track window start")
+    o.add_argument("--end", default=None, help="optional truth track window end")
+    o.add_argument("--allow-last", action="store_true",
+                   help="align a longer truth vector to the prediction's last values")
+    o.add_argument("--output", default=None)
     t = sub.add_parser("train", help="train an optional compact residual checkpoint")
     t.add_argument("--task", required=True, choices=("field", "occupancy", "track"))
     t.add_argument("--history", required=True)
@@ -115,6 +128,27 @@ def main(argv: list[str] | None = None) -> int:
             with open(args.truth, "r", encoding="utf-8-sig") as f:
                 truth = json.load(f)
             result = score(args.task, predictions, truth)
+            text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
+            if args.output:
+                Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+                Path(args.output).write_text(text + "\n", encoding="utf-8")
+            else:
+                print(text)
+        except (ValueError, FileNotFoundError, json.JSONDecodeError) as exc:
+            print(f"错误: {exc}", file=sys.stderr)
+            return 2
+        return 0
+    if args.command == "score-official":
+        try:
+            tasks = TASKS if args.task == "all" else (args.task,)
+            result = score_official_directory(
+                args.predictions,
+                args.truth,
+                tasks=tasks,
+                start=args.start,
+                end=args.end,
+                allow_last=args.allow_last,
+            )
             text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False)
             if args.output:
                 Path(args.output).parent.mkdir(parents=True, exist_ok=True)

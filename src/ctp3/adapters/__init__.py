@@ -7,6 +7,7 @@ from ..config import Config
 from ..schema import CanonicalDataset, TargetCell
 from .legacy_csv import LegacyCsvAdapter
 from .official import OfficialAdapter
+from .official_json import OfficialJsonAdapter, looks_like_official_json
 
 
 def load_dataset(root: str | Path, config: Config) -> CanonicalDataset:
@@ -17,6 +18,8 @@ def load_dataset(root: str | Path, config: Config) -> CanonicalDataset:
         raise ValueError("history input must be a directory")
     if (root / "manifest.json").exists():
         ds = OfficialAdapter(root, config).load()
+    elif looks_like_official_json(root):
+        ds = OfficialJsonAdapter(root, config).load()
     else:
         ds = LegacyCsvAdapter(root, config).load()
     ds.target_cells = ds.target_cells or target_cells_from_config(config)

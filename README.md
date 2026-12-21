@@ -2,9 +2,9 @@
 
 > 电磁态势数据智能处理竞赛 · 第三题
 >
-> **当前阶段：无官方数据条件下能做的工程与算法工作已完成到可验证版本，官方数据尚未接入。** 已冻结 legacy baseline，完成统一适配器、三任务评分器、场强/占用度/轨迹三个轻量学习模型与回退引擎、时间分段验证、模型验证门控、统一 CLI/文件契约、通用提交包导出和自动化 smoke；下一步用官方数据重训、复评并接入官方提交模板。
+> **当前阶段：真实数据首轮闭环、官方 7-JSON 输入/输出适配和竞赛总软件接入均已完成；真实隐藏真值、场强绝对校准与逐源占用度口径仍需确认。** 已冻结 legacy baseline，完成统一适配器、三任务评分器、场强/占用度/轨迹三个轻量学习模型与回退引擎、时间分段验证、模型验证门控、统一 CLI/文件契约、官方 `pred_field.json`/`pred_occupancy.json`/`pred_track.json` 导出、官方口径本地评分器，以及 `t3.predict` / `t3.predict_official` 总软件接口。
 
-- 本地工作目录：`D:\电磁态势预测`
+- 本地工作目录：`E:\短时电磁预测`
 - Git 仓库：<https://github.com/ydyrxzxy/short-term-Electromagentic-Situation-Prediction>
 - 远程分支：`origin/main`
 
@@ -38,15 +38,23 @@
 - [x] 增加按时间顺序的训练/验证切分，避免随机切分造成相邻窗口泄漏
 - [x] 修复轨迹在零间隔时被错误限速的问题，并增加恒加速度运动基元
 - [x] 实现通用提交包导出（CSV/JSON/manifest/校验和）及 dBV/m 校准门禁
-- [x] 完成合成数据全流程 smoke 和提交包生成；当前 28 项单元测试全部通过
+- [x] 新增官方 7-JSON 输入适配（无 manifest 的案例目录）与 `official` 提交导出（`pred_field.json`、`pred_occupancy.json`、`pred_track.json`），保留输入时间/坐标风格
+- [x] 新增官方口径本地评分器 `score-official`：场强 3/6 dB、占用度 3/5/10%、轨迹 100/300 m，支持 source_id 匹配和无 source_id 一对一匹配
+- [x] 新增轨迹自适应 AR 分支：按每条轨迹的近期 hold-out 与持续化比较，稳定根+速度限幅后择优
+- [x] 完成竞赛总软件 `t3.predict` 与 `t3.predict_official` 接口对接
+- [x] 完成合成数据全流程 smoke 和提交包生成；当前 41 项单元测试全部通过
 
-## 尚未开始
+## 尚未完成
 
-- [ ] 确定官方提交格式、5 网格/逐源口径与评分细节
-- [ ] 接入 202 GB 原始数据和第三题真值，实际训练并验证模型
-- [ ] 用官方数据重跑场强/占用度/轨迹训练与模型选择
-- [ ] 确认官方提交模板并接入平台（当前只保证通用提交包，不冒充官方模板）
-- [ ] B/S 集成与现场答辩材料
+- [ ] 获取官方隐藏预测真值并做最终口径验证（当前本地评分使用案例 `pred_*` 参考，不能替代官方评分）
+- [ ] 场强校准到 `dBV/m`，并补齐 5 个网格的场强真值
+- [ ] 占用度改为逐辐射源口径（当前真实数据为接收机信道平均）
+- [ ] 将最终 7-JSON 包提交到比赛平台并完成验签
+- [ ] 现场答辩材料
+
+已完成的关键接入：
+- [x] 用 202 GB 随州原始数据重建三任务历史表并完成首轮训练、验证和预测
+- [x] 与竞赛总软件完成第三题运行调度接口对接（`engine/launch.py` + `/api/run` 的 `t3.predict`）
 
 ## 仓库结构
 
@@ -55,11 +63,12 @@
 ├─ README.md
 ├─ .gitignore
 ├─ baseline/         # 冻结的 legacy baseline：代码、权重、缓存、日志、审计、结果
-├─ configs/          # 配置样例；模型路径由本地/外部数据盘提供
+├─ configs/          # 真实数据、官方 JSON 与轨迹增强配置
 ├─ data/             # 数据说明；原始数据不提交
 ├─ docs/             # 赛题、方案、接口、审计、基线报告与仓库说明
+├─ engine/           # 竞赛总软件调用的第三题 launcher
 ├─ models/           # 模型说明；权重不提交
-├─ scripts/          # 合成数据、smoke 与训练/评测脚本
+├─ scripts/          # 合成数据、真实历史构建、评测与 smoke 脚本
 ├─ src/ctp3/         # 适配器、引擎、模型、训练、服务、CLI 与评分器
 └─ tests/            # 单元测试与接口契约测试
 ```
@@ -74,32 +83,35 @@
 
 ## 本机环境摘要
 
-- Python：`D:\python3\python.exe`，版本 `3.14.10`
-- PyTorch：`2.15.0+cpu`，当前不可用 CUDA
-- SciPy：`1.18.1`（本轮为轨迹官方评分测试安装）
-- GPU：NVIDIA GeForce RTX 4060 Laptop GPU，8 GB 显存
-- 磁盘：D 盘剩余约 48.3 GB，C 盘剩余约 59.1 GB
-- Git 身份已配置，远端仓库已绑定
+- 工作目录：`E:\短时电磁预测`
+- Python：`C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe`，版本 `3.12.14`
+- 训练依赖：仓库 `.deps/` 中已安装 CPU PyTorch `2.6.0+cpu`、SciPy `1.18.1`、NumPy `2.5.5`；运行前需把 `.deps` 加入 `PYTHONPATH`
+- pandas：基础环境 `3.0.1`；matplotlib / scikit-learn / lightgbm 未安装
+- CUDA：当前不可用（使用 CPU PyTorch）
+- GPU：NVIDIA GeForce RTX 5060，8 GB 显存
+- 磁盘：E 盘剩余约 370 GB
+- Git：`origin` 已绑定；本机尚未配置 `user.name` / `user.email`
 
-> 开发正式开始时，需要确认可用的 CUDA PyTorch 版本及必要的训练依赖。202 GB 原始数据无法放入当前 D 盘剩余空间，应提前准备外置硬盘或网络数据盘。
+> 202 GB 原始数据位于 `F:\随州电磁态势实验数据`，不进入仓库。当前使用 CPU PyTorch；较新版本的 torch DLL 会被本机 Smart App Control 拦截，因此保留已验证可用的 `2.6.0+cpu`，不要直接覆盖升级。
 > 运行旧基线评测时，如遇 Windows 默认 GBK 解码问题，设置 `PYTHONUTF8=1`；交付代码未做修改。
 
 ## 快速运行与验证
 
-当前实现只依赖 Python、NumPy、PyTorch 和 SciPy；不引入新的重型依赖。以下命令在仓库根目录执行。
+当前实现只依赖 Python、NumPy、PyTorch 和 SciPy；不引入新的重型依赖。本机依赖已安装到仓库 `.deps/`，以下命令把 `.deps` 和 `src` 一起加入 `PYTHONPATH`；不要覆盖升级 torch。以下命令在仓库根目录执行。
 
 ```powershell
-$env:PYTHONPATH = "D:\电磁态势预测\src"
+$env:PYTHONPATH = "E:\短时电磁预测\.deps;E:\短时电磁预测\src"
 $env:PYTHONUTF8 = "1"
+$py = "C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe"
 
 # 1. 合成数据：生成 -> 训练三个模型 -> 预测 -> 本地评分
-& "D:\python3\python.exe" scripts\smoke_pipeline.py --root data\smoke_pipeline --fresh
+& "C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe" scripts\smoke_pipeline.py --root data\smoke_pipeline --fresh
 
 # 2. 单元测试
-& "D:\python3\python.exe" -m unittest discover -s tests -v
+& "C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe" -m unittest discover -s tests -v
 
 # 3. 单独运行预测（示例输入为 smoke 生成的数据）
-& "D:\python3\python.exe" -m ctp3.cli predict `
+& "C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe" -m ctp3.cli predict `
   --history data\smoke_pipeline\history `
   --output data\manual_run `
   --config data\smoke_pipeline\config.json `
@@ -107,20 +119,47 @@ $env:PYTHONUTF8 = "1"
   --evaluation-id manual-001
 
 # 4. 对预测结果做本地评分
-& "D:\python3\python.exe" -m ctp3.cli score `
+& "C:\Users\ss\.dsh\dsh-runtimes\dsh-plugin-desktop-primary-runtime\dependencies\python\python.exe" -m ctp3.cli score `
   --task field `
   --predictions data\manual_run\predictions.json `
   --truth data\smoke_pipeline\history\truth.json
+
+# 5. 真实数据闭环：重建规范化历史（读取 F: 原始数据）、验证模型、重跑预测
+& $py -X utf8 scripts\build_real_history.py --data-root "F:\随州电磁态势实验数据" --out data\history_real
+& $py -X utf8 scripts\evaluate_real_models.py --history data\history_real --config configs\real_pipeline.json --output outputs\real_eval.json
+& $py -X utf8 -m ctp3 predict --history data\history_real --output outputs\real_pred_20260829_0205_v3 --origin 2026-08-29T02:05:00Z --config configs\real_pipeline.json
+
+# 6. 官方案例 JSON：读取案例 -> 预测 -> 自动导出 official；再对样例参考做本地评分
+& $py -X utf8 -m ctp3 predict --history review_inputs\案例_zip\案例 --output outputs\official_sample --config configs\official_pipeline.json
+& $py -X utf8 -m ctp3 score-official --predictions outputs\official_sample\official --truth review_inputs\案例_zip\案例 --output outputs\official_sample\score.json
 ```
 
-当前实现的验收结果（仅代表合成数据闭环，不代表官方成绩）：
+## 真实数据首轮结果（非官方成绩）
 
-- 单元测试：28/28 通过；
+- 已接入 `F:\随州电磁态势实验数据`（约 202 GB）；`data/history_real/` 包含 83,006 行场强代理、1,485 行源级占用度、8,953 行轨迹；
+- 三个模型均已重训并通过 Huber 验证门控；验证指标和限制见 [真实数据首轮运行报告](docs/12_real_data_run_report.md)；
+- 预测原点 `2026-08-29T02:05:00Z` 的结果在 `outputs/real_pred_20260829_0205_v3/`：2 个场强网格 × 5 时距、4 个占用度源 × 5 时距、4 条活跃轨迹 × 60 点；
+- 官方样例包已用 `configs/official_pipeline.json` 跑通，自动生成 `official/pred_field.json`（5 网格 × 5 值）、`pred_occupancy.json`（12 源）和 `pred_track.json`（4 条）；加入 AR 多阶集成后，把样例 `pred_*` 仅当参考时，本地检查为 field 9.2/10、occupancy 3.5/5、track 4.85/5、total 17.55/20，**这不是官方成绩**；
+- 轨迹增加按轨迹近期 hold-out 选择的 AR 分支：样例上 AR 通过验证并优于持续化；真实 RTK 上 AR 多数不通过，自动回到 GRU/运动基元。当前真实轨迹仍受长期静止后突然机动、RTK 跳变影响，约 250 m 的 ADE 说明 5 分钟 100 m 阈值尚未在真实数据上稳定达到；
+- 当前真实场强仍是未校准 `dBμV`（不是官方 `dBV/m`），只覆盖 2 个网格；占用度是接收机信道平均，不是逐辐射源；轨迹已过滤 35 条过期目标。
+
+## 竞赛软件接口
+
+竞赛总软件位于 `E:\竞赛软件`，第三题以配置项 `t3_package` 指向本目录；其「运行调度」通过
+`engine\launch.py` 调用本项目的 `ctp3.service.run_predict`，接口名 `t3.predict`；官方 JSON 输入使用
+`t3_official_package` / `t3_official_config`，接口名 `t3.predict_official`，每次运行生成独立的预测目录。
+本地验证命令：`python -X utf8 -I -B engine\launch.py --history data\history_real --config configs\real_pipeline.json --output outputs\...`。
+官方模块的真实历史仍来自随州数据时，场强 manifest 会明确标记 `uncalibrated`；官方 JSON 输入没有单位字段时，
+export 会按配置单位 `dBV/m` 原样保留数值并写警告，不自动做 −120 dB 换算。
+
+当前实现的验收结果（合成闭环/官方案例，不代表官方成绩）：
+
+- 单元测试：41/41 通过；
 - 合成 smoke：模型门控按任务独立判断；最新一次运行中场强模型启用，占用度与轨迹模型被门控禁用并分别回退到逐源统计和运动基元；三个任务回退/模型组合分别得分 10/10、5/5、约 4.998/5；固定训练种子后两次 smoke 的模型损失和门控结果一致；
 - 模型和回退路径均可审计：每个输出点带 `basis`，manifest 记录模型哈希、门控状态、禁用原因和警告；
 - 输入中没有模型权重时，引擎仍可走 L0/L1 回退；配置了权重但权重文件不存在时，服务以退出码 4 明确失败，避免静默降级；
-- 官方场强提交要求 `dBV/m`；提交导出器拒绝非 `dBV/m` 或未校准的场强，`--require-calibrated` 会在推理阶段提前拒绝；
-- 提交包默认是通用 `generic` profile；组委会最终模板尚未拿到，不能把通用文件结构当作最终官方格式。
+- 通用提交导出仍强制 `dBV/m` 且 `calibrated`；`--require-calibrated` 会在推理阶段提前拒绝未校准场强；
+- 提交支持 `generic` 与 `official` 两种 profile：`generic` 输出 CSV/JSON/manifest；`official` 输出组委会 7-JSON 中的三个 `pred_*` 文件（并可按 `submission.reconstruction_dir` 合并重建文件）；官方 profile 对没有单位字段的案例不强制标定门禁，但会保留并报告单位假设。
 
 ## 相关文档
 
@@ -134,13 +173,14 @@ $env:PYTHONUTF8 = "1"
 - [首次基线运行报告](docs/08_baseline_run_report.md)
 - [仓库内容说明（新方案与基线）](docs/09_repository_content_guide.md)
 - [基线包说明与运行方式](baseline/README.md)
+- [真实数据首轮运行报告](docs/12_real_data_run_report.md)
 - [第三题实现状态与运行说明](docs/10_implementation_status.md)
 - [提交适配器与导出契约](docs/11_submission_adapter.md)
 
 ## 下一步
 
-1. 将 202 GB 原始数据接入外置/网络数据盘，并在 `configs` 中配置数据根目录；
-2. 用官方数据按轮次重新训练三个模型，记录数据版本、种子和官方口径指标；
-3. 向组委会和队友确认 5 个评分网格、未知辐射源数量 `S`、`L_pred`、提交模板、评分公式、单位口径和提交次数规则；
-4. 根据官方模板扩展提交适配器并做平台前最终验签；
+1. 用比赛平台提供的隐藏真值/评分反馈验证 `pred_field.json`、`pred_occupancy.json`、`pred_track.json`，确认 `S`、`L_pred` 和字段细节；
+2. 在真实数据上持续改进轨迹对“长期静止后突然机动”和 RTK 跳变的鲁棒性，并评估逐轨迹自适应选择；
+3. 获取场强绝对校准因子/5 个评分网格，视需要统一真实数据与官方 dBV/m 口径；
+4. 补齐逐源占用度标签，替换当前接收机信道代理；
 5. 将同一套接口接入 B/S 系统，补齐现场答辩与可复现实验记录。

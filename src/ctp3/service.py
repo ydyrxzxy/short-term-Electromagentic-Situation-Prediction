@@ -12,6 +12,7 @@ from .engines import FieldEngine, OccupancyEngine, TrackEngine
 from .io import input_fingerprint, sha256_file, write_csv, write_json
 from .models import load_model
 from .schema import CanonicalDataset, TargetCell
+from .submission import export_submission
 from .timeutil import parse_time, to_iso
 
 
@@ -197,7 +198,9 @@ def run_predict(
     tracks = track_result.get("tracks", [])
     snapshots = len({r.t_utc for r in ds.field}) if ds.field else 0
     source_ids = sorted({r.source_id for r in ds.occupancy})
-    track_ids = sorted({r.trajectory_id for r in ds.tracks if r.is_target})
+    track_ids = sorted({str(t.get("trajectory_id")) for t in tracks if t.get("trajectory_id")})
+    if not track_ids:
+        track_ids = sorted({r.trajectory_id for r in ds.tracks if r.is_target})
     predictions: dict[str, Any] = {
         "schema_version": 1,
         "engine_version": cfg.get("engine_version", "ctp3"),
@@ -222,6 +225,7 @@ def run_predict(
         "field": field_blocks,
         "occupancy": occ_blocks,
         "track": tracks,
+        "input_style": ds.metadata.get("input_style", {}),
         "warnings": sorted(set(warnings)),
     }
 
@@ -272,7 +276,24 @@ def run_predict(
     }
 
     _write_outputs(output_dir, predictions, manifest, diagnostics)
-    return {"predictions": predictions, "manifest": manifest, "diagnostics": diagnostics}
+    official_manifest = None
+    if ds.metadata.get("official_json") or cfg.get("submission.profile") == "official":
+        official_dir = output_dir / str(cfg.get("submission.official_dir_name", "official"))
+        official_manifest = export_submission(
+            predictions,
+            official_dir,
+            config=cfg,
+            profile="official",
+            timezone_name=str(cfg.get("submission.timezone", "UTC")),
+            source_manifest=manifest,
+            source_diagnostics=diagnostics,
+        )
+    return {
+        "predictions": predictions,
+        "manifest": manifest,
+        "diagnostics": diagnostics,
+        "official_submission": official_manifest,
+    }
 
 
 def _write_outputs(output_dir: Path, predictions: dict[str, Any], manifest: dict[str, Any],

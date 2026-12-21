@@ -18,7 +18,7 @@ class FieldRecord:
     east_m: float
     north_m: float
     value: float                 # in dataset field unit; see unit below
-    unit: str                    # dBV/m | dBm | unknown
+    unit: str                    # dBV/m | dBm | dBμV | unknown
     value_original: float
     unit_original: str
     receiver_id: str | None = None
@@ -102,7 +102,7 @@ class CanonicalDataset:
                 raise ValueError("field timestamp is naive")
             if not all(isfinite(v) for v in (r.east_m, r.north_m, r.value)):
                 raise ValueError("field record has non-finite value")
-            if r.unit not in ("dBV/m", "dBm", "unknown"):
+            if r.unit not in ("dBV/m", "dBm", "dBμV", "unknown"):
                 raise ValueError(f"field unit not canonical: {r.unit}")
         for r in self.occupancy:
             if r.t_utc.tzinfo is None:
@@ -120,7 +120,7 @@ class CanonicalDataset:
                 raise ValueError("track position is non-finite")
             if r.up_m is not None and not isfinite(r.up_m):
                 raise ValueError("track altitude is non-finite")
-        if self.field_unit not in ("dBV/m", "dBm", "unknown"):
+        if self.field_unit not in ("dBV/m", "dBm", "dBμV", "unknown"):
             raise ValueError(f"dataset field_unit not canonical: {self.field_unit}")
         return self
 
@@ -158,6 +158,8 @@ def normalise_field_unit(unit: str | None) -> str:
         return "dBV/m"
     if raw in ("dbm", "power_dbm"):
         return "dBm"
+    if raw in ("dbuv", "dbμv", "dbµv", "receiver_level_dbuv"):
+        return "dBμV"
     if raw in ("dbuv/m", "dbμv/m", "dbµv/m"):
         return "dBμV/m"
     if raw in ("v/m", "vpm"):

@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import csv
 import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,6 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from make_synthetic import make  # noqa: E402
 
+from ctp3.config import Config  # noqa: E402
 from ctp3.service import EngineError, run_predict  # noqa: E402
 
 
@@ -46,6 +49,58 @@ class ServiceTests(unittest.TestCase):
     def test_field_targets_are_explicit_in_manifest(self):
         result = run_predict(self.history, self.out)
         self.assertTrue(all("cell_id" in t for t in result["manifest"]["target_cells"]))
+
+    def test_stale_tracks_are_not_forecast(self):
+        make(self.history)
+        origin = datetime(2026, 8, 28, 10, 11, tzinfo=timezone.utc)
+        with (self.history / "track_history.csv").open(
+            "a", encoding="utf-8", newline=""
+        ) as handle:
+            writer = csv.writer(handle)
+            writer.writerow([
+                "TR3", "SRC3", (origin - timedelta(minutes=10)).isoformat(),
+                50.0, 50.0, 0.0, 10.0, 1,
+            ])
+        result = run_predict(self.history, self.out)
+        self.assertEqual(result["manifest"]["track_ids"], ["TR1", "TR2"])
+        self.assertEqual(
+            [t["trajectory_id"] for t in result["predictions"]["track"]],
+            ["TR1", "TR2"],
+        )
+
+    def test_adaptive_ar_is_used_for_predictable_tracks(self):
+        make(self.history, track_points=70)
+        result = run_predict(self.history, self.out)
+        bases = [t["basis"] for t in result["predictions"]["track"]]
+        self.assertEqual(bases, ["adaptive_ar_10", "adaptive_ar_10"])
+        self.assertEqual(
+            [len(t["points"]) for t in result["predictions"]["track"]],
+            [60, 60],
+        )
+        self.assertGreater(result["diagnostics"]["track"]["ar_tracks"], 0)
+
+    def test_ar_order_ensemble_is_validation_gated(self):
+        make(self.history, track_points=70)
+        result = run_predict(
+            self.history,
+            self.out,
+            config=Config({
+                "track": {
+                    "ar_orders": [8, 10, 12],
+                    "ar_ensemble_top_k": 3,
+                },
+            }),
+        )
+        tracks = result["predictions"]["track"]
+        self.assertEqual(len(tracks), 2)
+        self.assertTrue(
+            all(t["basis"].startswith("adaptive_ar_ensemble_") for t in tracks),
+            [t["basis"] for t in tracks],
+        )
+        self.assertEqual([len(t["points"]) for t in tracks], [60, 60])
+        self.assertEqual(result["diagnostics"]["track"]["ar_tracks"], 2)
+        for track in tracks:
+            self.assertGreaterEqual(len(track["ar_validation"]["orders"]), 2)
 
     def test_existing_output_is_not_overwritten(self):
         self.out.mkdir()
