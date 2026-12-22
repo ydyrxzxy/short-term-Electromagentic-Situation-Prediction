@@ -13,7 +13,7 @@ def bundle(output, sample=None, metrics=None):
              "configs/real_neural.json", "baseline/source4.py",
              "scripts/suizhou_samples.py", "scripts/replay_trials.py",
              "scripts/bundle_task3.py", "scripts/make_synthetic.py",
-             "scripts/smoke_pipeline.py"]
+             "scripts/smoke_pipeline.py", "scripts/rolling_check.py"]
     for folder in ["src/ctp3", "tests"]:
         paths += sorted(p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob("*.py"))
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as z:

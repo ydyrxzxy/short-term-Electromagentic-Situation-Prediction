@@ -50,6 +50,30 @@ class ForecastTests(TestCase):
         with self.assertRaises(ValueError):
             motion_forecast([1], [[0,0]], [5])
 
+    def test_inbound_leg(self):
+        t = np.arange(-180,1,5)
+        xy = np.column_stack([-abs(t+35)*5,t*0])
+        path, mode = motion_forecast(t,xy,[5,60,120])
+        self.assertEqual(mode,"corridor_reversal")
+        np.testing.assert_allclose(path[:,0],[-200,-475,-725])
+
+    def test_local_orbit_after_transition(self):
+        t = np.arange(-600,1,5)
+        xy = np.column_stack([170*np.cos(t*2*np.pi/150),120*np.sin(t*2*np.pi/150)])
+        xy[t < -350] += 800
+        path, mode = motion_forecast(t, xy, [5,150,300])
+        self.assertEqual(mode,"recent_harmonic")
+        self.assertLess(np.linalg.norm(path[-1]-xy[-1]), 30)
+
+    def test_repeated_spikes_before_downsampling(self):
+        t = np.arange(-600,1)
+        xy = np.zeros((len(t),2))
+        xy[::5] = 500
+        path, mode = motion_forecast(t,xy,[5,10,60])
+        self.assertEqual(mode,"residence_filter")
+        np.testing.assert_allclose(path[-1],0.)
+        self.assertLessEqual(np.linalg.norm(path[0]-xy[-1]),250.01)
+
     def test_three_dimensions_and_id_authority(self):
         def track(sid, z):
             return {"tracks":[{"source_id":sid, "points":[{"t":30,"x":0,"y":0,"z":z}]}]}

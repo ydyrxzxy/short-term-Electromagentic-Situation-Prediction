@@ -26,6 +26,10 @@ def field_forecast(values, steps=5):
         for lag in range(2, len(y) // 2 + 1):
             if noise > 0.8 and np.mean(abs(y[lag:] - y[:-lag])) < 0.25 * noise:
                 return y[-lag:][(h - 1) % lag], noise, "repeated_cycle"
+    if noise < 1.5 and len(y) >= 6 and np.max(abs(y-center)) <= 5*noise:
+        # Stabilise narrow-band levels without smoothing a sustained step.
+        if abs(np.median(y[-3:])-center) < noise:
+            level = 0.5 * (level + np.mean(np.clip(y, center-2*noise, center+2*noise)))
     return np.full(steps, level), noise, "robust_level"
 
 
@@ -75,6 +79,9 @@ def duty_forecast(values, steps=5, prior=None, times=None):
         level = 0.5 * (med + y.mean())
     elif len(y) >= 5:
         level = 0.7 * level + 0.3 * np.mean(y[-3:])
+    if (len(y) >= 5 and med >= 90 and y[-1] >= med and y[-2] >= 90
+            and len(upper) >= 0.6*len(y) and np.max(y) >= 99):
+        level = 0.5 * (level + np.mean(upper))
     return np.full(steps, level), sigma, "robust_duty"
 
 
@@ -120,18 +127,80 @@ def _mode(xy, radius=85.):
     return np.median(xy[best], axis=0), best.mean()
 
 
+def _recent_reversal(t, xy, h):
+    """Fit a return leg only if both sides of the turn follow the same corridor."""
+    if len(t) < 20:
+        return None
+    velocity = (xy[-1] - xy[-5]) / (t[-1] - t[-5])
+    speed = np.linalg.norm(velocity)
+    if not 2 <= speed <= 25:
+        return None
+    direction = velocity / speed
+    along = (xy - xy[-1]) @ direction
+    peak = len(t) - 16 + np.argmin(along[-16:])
+    if peak < 10 or peak > len(t)-4 or along[peak] > -55:
+        return None
+    # Walk back along the outbound leg until it stops or turns.
+    start = peak
+    while start > 0 and t[start]-t[start-1] <= 12:
+        step = np.linalg.norm(xy[start]-xy[start-1])
+        if step > 100 or along[start-1] < along[start]-10 or (peak-start > 8 and step < 3):
+            break
+        start -= 1
+    route = xy[start:peak+1][::-1]
+    if len(route) < 10 or along[start] < 120:
+        return None
+    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(route,axis=0),axis=1))]
+    if arc[-1] > 1.25 * (along[start]-along[peak]):
+        return None
+    near = np.argmin(np.linalg.norm(route - xy[-1],axis=1))
+    if np.linalg.norm(route[near]-xy[-1]) > 65:
+        return None
+    distance = arc[near] + (h-t[-1])*speed
+    return np.column_stack([np.interp(distance, arc, col) for col in route.T])
+
+
 def motion_forecast(times, positions, future, max_speed=50., hub=None):
     """Predict at requested seconds using exclusively observations at t <= 0."""
     t, xy, h = np.asarray(times, float), np.asarray(positions, float), np.asarray(future, float)
     if (len(t) == 0 or xy.shape != (len(t), 2) or t[-1] > 0 or np.any(np.diff(t) <= 0)
             or np.any(h <= 0) or np.any(np.diff(h) <= 0) or max_speed <= 0):
         raise ValueError("motion requires sorted, unique history and positive horizons")
+    # Estimate residence before decimation. Alternating fixes can otherwise
+    # lock to the 5 s sample phase and make a transient location look stable.
+    fix = None
+    if len(t) >= 100:
+        speed = np.linalg.norm(np.diff(xy, axis=0), axis=1) / np.diff(t)
+        if np.mean(speed[-100:] > max_speed) >= 0.15:
+            sample = xy[-600:]
+            # Count neighbours of candidate fixes in bounded memory.
+            candidates = sample[::max(1,len(sample)//80)]
+            near = np.linalg.norm(candidates[:,None] - sample[None,:],axis=2) < 85
+            cluster = near[near.sum(axis=1).argmax()]
+            if cluster.mean() >= 0.35 and cluster[-100:].mean() >= 0.25:
+                fix = np.median(sample[cluster],axis=0)
     # Downsample high-rate receivers without mixing future samples into history.
     idx = np.unique(np.r_[np.searchsorted(t, np.arange(t[0], t[-1], 5)), len(t)-1])
     t, xy = t[idx][-121:], xy[idx][-121:]
     last = xy[-1]
     path = _periodic(t, xy, h)
     basis = "harmonic_holdout"
+    if path is None and len(t) >= 60:
+        for length in (70, 54, 42):
+            if length >= len(t):
+                continue
+            tail = xy[-length:]
+            if np.max(np.linalg.norm(np.diff(tail,axis=0),axis=1)) > 150:
+                continue
+            # Near-collinear oscillations may be a single reversal. A local
+            # orbit must exhibit measurable extent along two independent axes.
+            major, minor = np.linalg.svd(tail-tail.mean(0), compute_uv=False)
+            if minor < 0.12 * major:
+                continue
+            path = _periodic(t[-length:], tail, h)
+            if path is not None:
+                basis = "recent_harmonic"
+                break
     if path is None:
         recent = xy[t >= t[-1] - 100]
         local, support = _mode(recent)
@@ -148,20 +217,12 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
         radius = np.percentile(np.linalg.norm(patrol - center, axis=1), 75)
         # Detect a turnaround on a corridor. Replay past positions in reverse
         # order at the observed inbound speed instead of joining endpoints.
-        reverse = None
-        if len(xy) >= 25 and distance > 300:
-            excursion = np.linalg.norm(xy - xy[0], axis=1)
-            peak = int(np.argmax(excursion))
-            if 4 <= len(xy)-peak <= 16 and peak >= 12 and excursion[peak]-distance > 70:
-                route = xy[:peak+1][::-1]
-                segments = np.linalg.norm(np.diff(route, axis=0), axis=1)
-                arc = np.r_[0., np.cumsum(segments)]
-                progress = np.argmin(np.linalg.norm(route - last, axis=1))
-                if (arc[-1] < 1.35 * excursion[peak] and np.max(segments) < 150
-                        and np.linalg.norm(route[progress]-last) < 90):
-                    v = arc[progress] / max(t[-1] - t[peak], 1.)
-                    positions = arc[progress] + (h - t[-1]) * v
-                    reverse = np.column_stack([np.interp(positions, arc, col) for col in route.T])
+        reverse = _recent_reversal(t, xy, h)
+        if reverse is not None and hub is not None:
+            # Do not turn an outbound excursion into a long trip away from
+            # a shared dwell site solely because of a short change in heading.
+            if np.linalg.norm(reverse[-1]-hub) > np.linalg.norm(last-hub) + 100:
+                reverse = None
         if reverse is not None:
             path, basis = reverse, "corridor_reversal"
         elif straight and distance > 25:
@@ -210,6 +271,8 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
             else:
                 goal, duration, basis = last + np.clip(vel, -5, 5) * 15., 30., "damped_velocity"
             path = last + np.minimum(1., (h - t[-1]) / duration)[:, None] * (goal - last)
+    if fix is not None:
+        path, basis = np.tile(fix, (len(h),1)), "residence_filter"
     # Limit each step, including the transition from the final observation.
     prev = last
     for i, duration in enumerate(np.diff(np.r_[t[-1], h])):
