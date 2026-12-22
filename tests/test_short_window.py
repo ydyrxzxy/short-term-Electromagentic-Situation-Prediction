@@ -65,6 +65,29 @@ class ForecastTests(TestCase):
         self.assertEqual(mode,"recent_harmonic")
         self.assertLess(np.linalg.norm(path[-1]-xy[-1]), 30)
 
+    def test_short_loop_after_transition(self):
+        t = np.arange(-600, 1, 5)
+        h = np.arange(5, 301, 5)
+        def orbit(s):
+            return 120*np.column_stack([np.cos(s*np.pi/50), np.sin(s*np.pi/50)])
+        xy = orbit(t)
+        xy[t < -170] += 900
+        path, mode = motion_forecast(t, xy, h)
+        self.assertEqual(mode, "phase_replay")
+        self.assertLess(np.max(np.linalg.norm(path-orbit(h), axis=1)), 10)
+
+    def test_pause_before_return_requires_continuous_fixes(self):
+        t = np.arange(-200, 1, 5)
+        xy = np.column_stack([np.minimum(t+200, 180)*8, t*0])
+        h = [5, 30, 180, 300]
+        path, mode = motion_forecast(t, xy, h, hub=np.zeros(2))
+        self.assertEqual(mode, "paused_return")
+        np.testing.assert_allclose(path[:2, 0], 1440)
+        self.assertLess(np.linalg.norm(path[-1]), 1)
+        keep = (t <= -20) | (t == 0)
+        self.assertNotEqual(motion_forecast(t[keep], xy[keep], h, hub=np.zeros(2))[1],
+                            "paused_return")
+
     def test_repeated_spikes_before_downsampling(self):
         t = np.arange(-600,1)
         xy = np.zeros((len(t),2))

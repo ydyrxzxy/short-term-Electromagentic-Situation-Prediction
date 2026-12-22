@@ -160,6 +160,52 @@ def _recent_reversal(t, xy, h):
     return np.column_stack([np.interp(distance, arc, col) for col in route.T])
 
 
+def _closed_loop(t, xy, h):
+    """Match recent arcs to a previous lap, allowing a change in lap speed."""
+    if len(t) < 21:
+        return None
+    dt = np.diff(t)
+    speed = np.linalg.norm(np.diff(xy, axis=0), axis=1) / dt
+    gaps = np.flatnonzero((dt > 10) | (speed > 30))
+    start = gaps[-1] + 1 if len(gaps) else 0
+    span = t[-1] - t[start]
+    lags = np.arange(60., min(240., span / 1.5) + 0.1, 2.)
+    if not len(lags):
+        return None
+    def sample(offset):
+        return np.stack([np.interp(t[-1]+offset, t, col) for col in xy.T], axis=-1)
+    lag, rate = np.meshgrid(lags, np.arange(.65, 1.36, .05))
+    # Compare equal fractions of a lap, including tangent continuity at closure.
+    offsets = -lag[..., None] * np.linspace(0., .55, 15)
+    earlier = offsets * rate[..., None] - lag[..., None]
+    error = np.linalg.norm(sample(offsets) - sample(earlier), axis=-1)
+    loss = error.mean(-1) + .4 * error[..., 0] + 15 * abs(rate-1)
+    loss[earlier[..., -1] < -span] = np.inf
+    best = np.unravel_index(loss.argmin(), loss.shape)
+    period = lag[best]
+    lap = sample(np.linspace(-period, 0., 41))
+    center = lap[:-1].mean(0)
+    major, minor = np.linalg.svd(lap[:-1]-center, compute_uv=False) / np.sqrt(40)
+    if (major < 40 or minor < .18 * major or loss[best] > min(60, .5 * major)
+            or np.max(error[best]) > .65 * major):
+        return None
+    # Correct a small seam mismatch and damp accumulated phase uncertainty.
+    elapsed = h - t[-1]
+    lap += np.linspace(1, 0, len(lap))[:, None]*(xy[-1]-lap[0])
+    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(lap,axis=0),axis=1))]
+    window = min(30., period/3)
+    recent = sample(np.linspace(-window, 0, 7))
+    cruise = np.linalg.norm(np.diff(recent,axis=0),axis=1).sum()/window
+    nominal = arc[-1] / period
+    if not .45 * nominal <= cruise <= 1.8 * nominal:
+        return None
+    pace = .5 * (cruise + nominal * rate[best])
+    phase = (elapsed * pace) % arc[-1]
+    path = np.column_stack([np.interp(phase, arc, col) for col in lap.T])
+    confidence = np.exp(-loss[best]/major * (elapsed/period)**2 * .4)
+    return center + confidence[:, None]*(path-center)
+
+
 def motion_forecast(times, positions, future, max_speed=50., hub=None):
     """Predict at requested seconds using exclusively observations at t <= 0."""
     t, xy, h = np.asarray(times, float), np.asarray(positions, float), np.asarray(future, float)
@@ -201,6 +247,10 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
             if path is not None:
                 basis = "recent_harmonic"
                 break
+    if path is None:
+        loop = _closed_loop(t, xy, h)
+        if loop is not None:
+            path, basis = loop, "phase_replay"
     if path is None:
         recent = xy[t >= t[-1] - 100]
         local, support = _mode(recent)
@@ -265,14 +315,45 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
                         np.dot(vel, goal - last) > 0 and extent < 600):
                     projected = last + vel * 65
                     if np.linalg.norm(projected - goal) > 250:
+                        # For a re-accelerating approach, blend in the newest
+                        # reliable heading and reach the projected site sooner.
+                        fast = (last - xy[-3]) / (t[-1] - t[-3])
+                        ratio = np.linalg.norm(fast) / np.linalg.norm(vel)
+                        if (1.2 < ratio < 3 and np.linalg.norm(fast) <= max_speed
+                                and fast @ vel > .9 * np.linalg.norm(fast) * np.linalg.norm(vel)):
+                            projected = last + 25 * (fast + vel)
+                            duration = 50.
+                        else:
+                            duration = 65.
                         goal = projected
-                        duration = 65.
                 basis = "return_to_dwell"
             else:
                 goal, duration, basis = last + np.clip(vel, -5, 5) * 15., 30., "damped_velocity"
-            path = last + np.minimum(1., (h - t[-1]) / duration)[:, None] * (goal - last)
+            elapsed = h - t[-1]
+            if basis == "return_to_dwell" and extent > 200:
+                # A stop away from base is evidence against instant departure.
+                stopped = np.flatnonzero(np.linalg.norm(xy-last, axis=1) > 12)
+                if len(stopped):
+                    pause = t[-1] - t[stopped[-1]+1]
+                    if pause >= 10 and np.max(np.diff(t[stopped[-1]:])) <= 10:
+                        wait = np.clip(2 * pause, 40., 60.)
+                        elapsed = np.maximum(0., elapsed - wait)
+                        duration = max(duration, extent / 7.)
+                        basis = "paused_return"
+            path = last + np.minimum(1., elapsed / duration)[:, None] * (goal - last)
     if fix is not None:
         path, basis = np.tile(fix, (len(h),1)), "residence_filter"
+    elif basis in {"patrol_center", "dwell_cluster", "return_to_dwell", "damped_velocity"} and len(t) >= 5:
+        # Retain a sustained local course until the longer-term model takes over.
+        dt = np.diff(t[-5:])
+        v = np.diff(xy[-5:],axis=0) / dt[:,None]
+        drift = np.median(v,axis=0)
+        speed = np.linalg.norm(drift)
+        if (np.max(dt) <= 10 and 1 < speed <= max_speed and
+                np.max(np.linalg.norm(v-drift,axis=1)) < .5 * speed):
+            elapsed = h - t[-1]
+            weight = np.exp(-(elapsed / 35.)**2)[:,None]
+            path += weight * (last + elapsed[:,None]*drift - path)
     # Limit each step, including the transition from the final observation.
     prev = last
     for i, duration in enumerate(np.diff(np.r_[t[-1], h])):
