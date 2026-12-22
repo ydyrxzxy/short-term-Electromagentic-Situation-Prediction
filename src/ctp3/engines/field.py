@@ -13,7 +13,6 @@ from datetime import datetime
 from typing import Any
 
 import numpy as np
-import torch
 
 from ..config import Config
 from ..features import gp_predict, linear_fit, robust_sigma, weighted_average
@@ -107,12 +106,18 @@ class FieldEngine:
         cell_anchor: dict[str, tuple[float, float, float, str, str]] = {}
         cell_neural: dict[str, tuple[float, np.ndarray, np.ndarray]] = {}
 
+        short = {}
         for target in targets:
             s = cells.get(target.cell_id)
+            if cfg.get("short_window") and s and s.values:
+                from .short_window import field_forecast
+                short[target.cell_id] = field_forecast(s.values, horizon_steps)
+                continue
             if model is not None:
                 neural = _neural_input(s, int(getattr(model, "history_steps", history)))
                 if neural is not None:
                     x, anchor = neural
+                    import torch
                     with torch.inference_mode():
                         mean, log_scale = model(
                             torch.from_numpy(x.T[None].astype(np.float32))
@@ -179,10 +184,16 @@ class FieldEngine:
             cell_anchor[target.cell_id] = (anchor, slope, sigma0, basis, quality)
 
         for k in range(1, horizon_steps + 1):
-            t = origin.timestamp() + k * step_s
+            # Official grid values are snapshots at minute starts.
+            offset = k - 1 if self.ds.metadata.get("official_json") and cfg.get("short_window") else k
+            t = origin.timestamp() + offset * step_s
             cells_out: list[dict[str, Any]] = []
             for target in targets:
-                if target.cell_id in cell_neural:
+                if target.cell_id in short:
+                    path, sigma, basis = short[target.cell_id]
+                    p50 = float(np.clip(path[k - 1], *cfg["bounds"]))
+                    quality = "ok"
+                elif target.cell_id in cell_neural:
                     anchor, mean, log_scale = cell_neural[target.cell_id]
                     change = float(mean[k - 1])
                     change = float(np.clip(change, -float(cfg["max_change_db"]), float(cfg["max_change_db"])))

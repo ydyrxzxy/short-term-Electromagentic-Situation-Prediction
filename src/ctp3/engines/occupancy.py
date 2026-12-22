@@ -7,7 +7,6 @@ from datetime import datetime
 from typing import Any
 
 import numpy as np
-import torch
 
 from ..config import Config
 from ..features import clip_percent, linear_fit, robust_sigma
@@ -59,12 +58,20 @@ class OccupancyEngine:
 
         forecast: dict[str, tuple[float, float, float, str, str]] = {}
         neural: dict[str, tuple[float, np.ndarray, np.ndarray]] = {}
+        short = {}
+        snapshots = [v[0][1] for v in series.values() if len(v) == 1]
+        prior = float(np.median(snapshots)) if len(snapshots) >= 5 else None
         for source, points in series.items():
             tvals = np.asarray([p[0] for p in points], dtype=np.float64)
             vals = np.asarray([p[1] for p in points], dtype=np.float64)
+            if cfg.get("short_window"):
+                from .short_window import duty_forecast
+                short[source] = duty_forecast(vals, horizon_steps, prior, times=tvals)
+                continue
             if model is not None:
                 x = _neural_input(points, int(getattr(model, "history_steps", history)))
                 if x is not None:
+                    import torch
                     with torch.inference_mode():
                         mean, log_scale = model(
                             torch.from_numpy(x.T[None].astype(np.float32))
@@ -107,8 +114,12 @@ class OccupancyEngine:
             # Damped cumulative trend: the first minute is the full slope,
             # later minutes decay.
             cumulative = sum(0.7 ** j for j in range(1, k + 1))
-            for source in sorted(set(forecast) | set(neural)):
-                if source in neural:
+            for source in sorted(set(forecast) | set(neural) | set(short)):
+                if source in short:
+                    path, sigma, basis = short[source]
+                    pct = float(path[k - 1])
+                    quality = "aggregate" if len(series[source]) == 1 else "ok"
+                elif source in neural:
                     anchor, mean, log_scale = neural[source]
                     pct = clip_percent(anchor + float(mean[k - 1]))
                     sigma = max(0.5, float(np.exp(log_scale[k - 1]))) * math.sqrt(k)
@@ -137,7 +148,8 @@ class OccupancyEngine:
         return {
             "blocks": blocks,
             "origin_utc": to_iso(origin),
-            "method": "model_residual+fallback_source_ewma_trend" if neural else "fallback_source_ewma_trend",
+            "method": ("+".join(sorted({s[2] for s in short.values()})) if short else
+                       "model_residual+fallback_source_ewma_trend" if neural else "fallback_source_ewma_trend"),
             "warnings": warnings,
             "diagnostics": {
                 "occupancy_rows_used": len(records),

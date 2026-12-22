@@ -1,0 +1,146 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from zipfile import ZipFile
+
+import numpy as np
+
+from ctp3.adapters.legacy_csv import _canonical_field
+from ctp3.calibration import FieldCalibrator
+from ctp3.config import load_config
+from ctp3.engines.short_window import duty_forecast, field_forecast, motion_forecast
+from ctp3.io import read_json, write_json
+from ctp3.official_scoring import score_official_track, score_official_occupancy
+from ctp3.service import run_predict, EngineError
+from ctp3.timeutil import parse_time
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class ForecastTests(TestCase):
+    def test_trend_cycle_and_impulse(self):
+        np.testing.assert_allclose(field_forecast(np.arange(10))[0], np.arange(10,15))
+        np.testing.assert_allclose(field_forecast([4,12]*5)[0], [4,12,4,12,4])
+        np.testing.assert_allclose(field_forecast([50]*9+[90])[0], 50)
+
+    def test_chain_and_gap(self):
+        y = [0,100]*5
+        path, _, method = duty_forecast(y)
+        self.assertEqual(method, "markov_duty")
+        self.assertLess(path[0], path[1])
+        self.assertTrue(np.all((path>=0)&(path<=100)))
+        self.assertNotEqual(duty_forecast(y, times=np.arange(-10,0))[2], method)
+        for v in (0,100):
+            np.testing.assert_allclose(duty_forecast([v], prior=50)[0], v)
+
+    def test_periodic_holdout(self):
+        t = np.arange(-600, 1, 5)
+        future = np.arange(5, 301, 5)
+        def curve(x):
+            return np.column_stack([160*np.sin(x/180*2*np.pi), 190*np.cos(x/230*2*np.pi)])
+        pred, method = motion_forecast(t, curve(t), future)
+        self.assertEqual(method, "harmonic_holdout")
+        self.assertLess(np.max(np.linalg.norm(pred-curve(future),axis=1)), 30)
+
+    def test_straight_and_speed_limit(self):
+        t = np.arange(-300, 1, 5)
+        path, _ = motion_forecast(t, np.column_stack([t*10,t*0]), [5,10,15], max_speed=5)
+        np.testing.assert_allclose(path[:,0], [25,50,75])
+        with self.assertRaises(ValueError):
+            motion_forecast([1], [[0,0]], [5])
+
+    def test_three_dimensions_and_id_authority(self):
+        def track(sid, z):
+            return {"tracks":[{"source_id":sid, "points":[{"t":30,"x":0,"y":0,"z":z}]}]}
+        self.assertEqual(score_official_track(track("a",0),track("b",0))["normalized_5"], 0)
+        self.assertEqual(score_official_track(track("a",0),track("a",200))["normalized_5"], 2.5)
+
+    def test_strict_boundaries(self):
+        def channels(offsets):
+            return {"channel":[{"source_id":str(i),"occupancy":10.1+v} for i,v in enumerate(offsets)]}
+        self.assertAlmostEqual(score_official_occupancy(channels([3,5,10]),channels([0]*3))["total_points"],0.4)
+
+    def test_calibration_requires_unit_match(self):
+        for unit in ("dBm", "dBμV"):
+            cal = FieldCalibrator.fit_linear([10,20,30], [-70,-60,-50], input_unit=unit)
+            value, out = _canonical_field(20, "dBμV", "rx", 100e6, cal)
+            self.assertEqual(out, "dBV/m" if unit=="dBμV" else "dBμV")
+            self.assertAlmostEqual(value, -60 if unit=="dBμV" else 20)
+
+
+class DeliveryTests(TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.h = self.root/"history"
+        self.config = load_config(ROOT/"configs/official_pipeline.json")
+        write_json(self.h/"field.json", {"grids":[{"grid_id":str(i), "values":list(range(10))}
+                                                for i in range(5)]})
+        write_json(self.h/"occupancy.json", {"channel":[{"source_id":"a","occupancy":50}]})
+        write_json(self.h/"track.json", {"tracks":[{"points":[{"t":t,"x":t,"y":0,"z":15}
+                                                             for t in range(0,600,5)]}]})
+        write_json(self.h/"signals.json", {"signals":[]})
+
+    def predict(self, dest="run", **kw):
+        return run_predict(self.h, self.root/dest, config=self.config, **kw)
+
+    def test_strict_package_and_no_reference_dependency(self):
+        self.predict()
+        for name in ("field","occupancy","track"):
+            (self.h/f"pred_{name}.json").write_text("invalid future label")
+        self.predict("again")
+        with ZipFile(self.root/"run"/"task3.zip") as a, ZipFile(self.root/"again"/"task3.zip") as b:
+            self.assertEqual(len(a.namelist()),3)
+            for name in a.namelist():
+                self.assertEqual(a.read(name), b.read(name))
+            t = json.loads(a.read("pred_track.json"))["tracks"][0]
+            self.assertNotIn("source_id", t)
+            self.assertEqual([t["points"][i]["t"] for i in (0,-1)], [600,900])
+            self.assertEqual(json.loads(a.read("pred_field.json"))["grids"][0]["values"],list(range(10,15)))
+        with ZipFile(self.root/"run"/"combined.zip") as z:
+            self.assertEqual(len(z.namelist()),7)
+        self.assertFalse((self.root/"run"/"field_map.html").exists())
+
+    def test_strict_bad_package(self):
+        with self.assertRaises(EngineError):
+            self.predict(minutes=4)
+        with self.assertRaises(EngineError):
+            self.predict(require_calibrated=True)
+        raw = read_json(self.h/"field.json")
+        raw["grids"][1]["grid_id"]="0"
+        write_json(self.h/"field.json", raw)
+        with self.assertRaises(EngineError):
+            self.predict()
+
+    def test_source_series_and_map(self):
+        self.config.set("service.target_cells", [{"cell_id":str(i),"east_m":i*100+5,"north_m":125}
+                                                for i in range(5)])
+        write_json(self.h/"occupancy_minutes.json", {"sources":{"a":[0,100]*5}})
+        result = self.predict()
+        self.assertEqual(result["predictions"]["method"]["occupancy"],"markov_duty")
+        self.assertTrue((self.root/"run"/"field_map.html").exists())
+
+    def test_channel_threshold_and_missing_coverage(self):
+        from ctp3.channel import minute_duty
+        path = self.h/"channel_samples.csv"
+        header = "source_id,start_s,end_s,freq_hz,channel_hz,signal_db,noise_db\n"
+        path.write_text(header + "a,0,30,100000000,25000,-67,-70\n"
+                        "a,30,125,100000000,25000,-66,-70\n")
+        self.assertEqual(minute_duty(path, {"a"})["a"][:3],[50,100,None])
+        result = self.predict()
+        self.assertEqual(result["predictions"]["sufficiency"]["occupancy_rows"],2)
+        path.write_text(header + "a,599,601,100000000,25000,-66,-70\n")
+        with self.assertRaises(ValueError):
+            minute_duty(path, {"a"})
+
+    def test_iso_explicit_cutoff(self):
+        write_json(self.h/"track.json", {"tracks":[{"source_id":"a","points":[
+            {"t":"2026-08-29T10:04:55+08:00","lon":113.5,"lat":31.8,"alt":60}]}]})
+        self.predict(origin=parse_time("2026-08-29T02:05:00Z"))
+        track = read_json(self.root/"run"/"official"/"pred_track.json")["tracks"][0]
+        self.assertEqual(track["points"][0]["t"],"2026-08-29T10:05:00+08:00")
+        self.assertEqual(track["points"][-1]["t"],"2026-08-29T10:10:00+08:00")
+        with self.assertRaises(EngineError):
+            self.predict("past",origin=parse_time("2026-08-29T02:00:00Z"))

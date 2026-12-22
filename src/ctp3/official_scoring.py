@@ -78,6 +78,8 @@ def _grid_map(obj: dict[str, Any], label: str) -> dict[str, list[float]]:
         values = grid.get("values")
         if not isinstance(values, list):
             raise OfficialScoreError(f"{label}: grid {grid_id} is missing values")
+        if str(grid_id) in out or not values:
+            raise OfficialScoreError(f"{label}: duplicate or empty grid {grid_id}")
         out[str(grid_id)] = [_num(v, f"{label} grid {grid_id}") for v in values]
     if not out:
         raise OfficialScoreError(f"{label}: no field grids")
@@ -176,7 +178,10 @@ def _channel_map(obj: dict[str, Any], label: str) -> dict[str, float]:
             raise OfficialScoreError(f"{label}: channel is missing source_id")
         if "occupancy" not in item:
             raise OfficialScoreError(f"{label}: channel {source_id} is missing occupancy")
-        out[str(source_id)] = _num(item["occupancy"], f"{label} channel {source_id}")
+        value = _num(item["occupancy"], f"{label} channel {source_id}")
+        if str(source_id) in out or not 0 <= value <= 100:
+            raise OfficialScoreError(f"{label}: duplicate source or invalid percentage {source_id}")
+        out[str(source_id)] = value
     if not out:
         raise OfficialScoreError(f"{label}: no occupancy channels")
     return out
@@ -275,7 +280,7 @@ def _parse_track_file(obj: dict[str, Any], label: str) -> dict[str, Any]:
     out: list[dict[str, Any]] = []
     for track in tracks:
         source_id = track.get("source_id", track.get("trajectory_id", track.get("id")))
-        points: list[tuple[float, float, float]] = []
+        points = []
         for point in _raw_track_points(track):
             if not isinstance(point, dict):
                 raise OfficialScoreError(f"{label}: track point must be an object")
@@ -293,8 +298,13 @@ def _parse_track_file(obj: dict[str, Any], label: str) -> dict[str, Any]:
                     raise OfficialScoreError(f"{label}: point is missing x/y")
                 x = _num(point["x"], f"{label} x")
                 y = _num(point["y"], f"{label} y")
-            points.append((stamp, x, y))
+            z = point.get("alt" if coord_mode == "lonlat" else "z")
+            points.append((stamp, x, y, _num(z, "altitude") if z is not None else None))
         points.sort(key=lambda item: item[0])
+        if not points or any(a[0] == b[0] for a,b in zip(points,points[1:])):
+            raise OfficialScoreError(f"{label}: empty track or duplicate timestamp")
+        if source_id not in (None, "") and any(r["source_id"] == str(source_id) for r in out):
+            raise OfficialScoreError(f"{label}: duplicate source_id {source_id}")
         out.append({
             "source_id": str(source_id) if source_id not in (None, "") else None,
             "points": points,
@@ -302,28 +312,33 @@ def _parse_track_file(obj: dict[str, Any], label: str) -> dict[str, Any]:
     return {"time_mode": time_mode, "coord_mode": coord_mode, "tracks": out}
 
 
-def _project_lonlat(points: list[tuple[float, float, float]],
-                    lon0: float, lat0: float) -> list[tuple[float, float, float]]:
+def _project_lonlat(points, lon0: float, lat0: float):
     scale_x = 111320.0 * math.cos(math.radians(lat0))
-    return [(t, (x - lon0) * scale_x, (y - lat0) * 111320.0) for t, x, y in points]
+    return [(t, (x - lon0) * scale_x, (y - lat0) * 111320.0, z) for t, x, y, z in points]
 
 
-def _interp(points: list[tuple[float, float, float]], t: float) -> tuple[float, float] | None:
+def _interp(points, t: float):
     if not points:
         return None
-    for i, (pt, x, y) in enumerate(points):
+    for i, (pt, x, y, z) in enumerate(points):
         if abs(pt - t) <= 1e-6:
-            return x, y
+            return x, y, z
         if pt > t:
             if i == 0:
                 return None
-            pt0, x0, y0 = points[i - 1]
+            pt0, x0, y0, z0 = points[i - 1]
             span = pt - pt0
             if span <= 0:
                 return None
             f = (t - pt0) / span
-            return x0 + f * (x - x0), y0 + f * (y - y0)
+            height = None if z0 is None or z is None else z0 + f * (z - z0)
+            return x0 + f * (x - x0), y0 + f * (y - y0), height
     return None
+
+
+def _distance(pos, x, y, z):
+    dz = 0. if z is None or pos[2] is None else pos[2] - z
+    return math.hypot(pos[0] - x, pos[1] - y, dz)
 
 
 def _odd_point_score(distance: float) -> float:
@@ -358,28 +373,24 @@ def _assign(
     for ti in remaining_truth:
         row = []
         for pj in remaining_pred:
+            if truth[ti]["source_id"] and pred[pj]["source_id"]:
+                row.append(1e15)
+                continue
             ds = []
-            for stamp, x, y in truth[ti]["points"]:
+            for stamp, x, y, z in truth[ti]["points"]:
                 pos = _interp(pred[pj]["points"], stamp)
-                ds.append(1e12 if pos is None else math.hypot(pos[0] - x, pos[1] - y))
+                ds.append(1e12 if pos is None else _distance(pos, x, y, z))
             row.append(sum(ds) / len(ds) if ds else 1e12)
         cost.append(row)
-    pairs: list[tuple[int, int]] = []
     try:
-        from scipy.optimize import linear_sum_assignment  # type: ignore
-        rows, cols = linear_sum_assignment(cost)
-        pairs = list(zip(rows.tolist(), cols.tolist()))
-    except Exception:
-        used: set[int] = set()
-        for i, row in enumerate(cost):
-            available = [j for j in range(len(row)) if j not in used]
-            if not available:
-                break
-            best = min(available, key=lambda j: row[j])
-            used.add(best)
-            pairs.append((i, best))
+        from scipy.optimize import linear_sum_assignment
+    except ImportError as exc:
+        raise OfficialScoreError("install SciPy for optimal anonymous trajectory matching") from exc
+    rows, cols = linear_sum_assignment(cost)
+    pairs = list(zip(rows.tolist(), cols.tolist()))
     for i, j in pairs:
-        matched[remaining_truth[i]] = remaining_pred[j]
+        if cost[i][j] < 1e15:
+            matched[remaining_truth[i]] = remaining_pred[j]
     return matched
 
 
@@ -450,18 +461,18 @@ def score_official_track(
         details: list[dict[str, Any]] = []
         normalized_values: list[float] = []
         missing = 0
-        for stamp, x, y in track["points"]:
+        for stamp, x, y, z in track["points"]:
             pos = _interp(points, stamp)
             if pos is None:
                 distance = None
                 point_score = 0.0
                 missing += 1
             else:
-                distance = math.hypot(pos[0] - x, pos[1] - y)
+                distance = _distance(pos, x, y, z)
                 point_score = _odd_point_score(distance)
             normalized_values.append(point_score)
             details.append({
-                "t": stamp, "truth_east_m": x, "truth_north_m": y,
+                "t": stamp, "truth_east_m": x, "truth_north_m": y, "truth_up_m": z,
                 "prediction": list(pos) if pos is not None else None,
                 "distance_m": distance, "point_score": point_score,
             })
@@ -474,6 +485,7 @@ def score_official_track(
             "n_points": len(track["points"]),
             "missing_points": missing,
             "normalized": normalized,
+            "rounded_normalized": round(normalized, 2),
             "points": points_score,
             "details": details,
         }
@@ -482,6 +494,7 @@ def score_official_track(
     return {
         "task": "track",
         "n_tracks": n,
+        "rounded_literal_points": min(5., sum(0.5 * r["rounded_normalized"] for r in per_track.values())),
         "total_points": total,
         "max_literal_points": max_native,
         "normalized_5": (total / max_native * 5.0) if max_native else 0.0,
@@ -546,8 +559,23 @@ def score_official_directory(
         for task in report["sections"]
     }
     report["normalized_by_task"] = normalized
+    if "track" in report["sections"]:
+        section = report["sections"]["track"]
+        spans = []
+        for tr in section["per_track"].values():
+            times = [pt["t"] for pt in tr["details"]]
+            spans.append(max(times) - min(times))
+        section["truth_span_seconds"] = spans
+        if min(spans) < 295:
+            report.setdefault("warnings", []).append(
+                "reference tracks span less than five minutes; score covers supplied timestamps only")
     report["normalized_total"] = sum(normalized.values())
-    report["normalized_max"] = 20.0 if len(normalized) == 3 else 5.0 * len(normalized)
+    report["normalized_max"] = sum(10. if task == "field" else 5. for task in normalized)
+    report["literal_by_task"] = {
+        k: round(v["native_point_score"] if k == "field" else
+                 v["rounded_literal_points"] if k == "track" else min(v["total_points"], 5.), 6)
+        for k, v in report["sections"].items()
+    }
     return report
 
 

@@ -3,11 +3,10 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 import numpy as np
-import torch
 
 from ..config import Config
 from ..features import linear_fit
@@ -66,11 +65,24 @@ class TrackEngine:
         ar_ridge = float(cfg.get("ar_ridge", 0.0001))
         ar_min_coverage = float(cfg.get("ar_min_coverage", 0.8))
         n_steps = max(1, int(math.ceil(horizon_s / step_s)))
+        if cfg.get("short_window"):
+            from .short_window import shared_dwell
+            active = []
+            for rows in by_id.values():
+                pts = sorted((r for r in rows if (origin - r.t_utc).total_seconds() <= 600),
+                             key=lambda r: r.t_utc)
+                if pts and (origin - pts[-1].t_utc).total_seconds() <= max_age:
+                    active.append([(r.east_m, r.north_m) for r in pts])
+            hub = shared_dwell(active)
         for tid in sorted(by_id):
             history_pts = sorted(by_id[tid], key=lambda r: r.t_utc)
             pts = list(history_pts)
             if (origin - pts[-1].t_utc).total_seconds() > max_age:
                 stale_ids.append(tid)
+                continue
+            if cfg.get("short_window"):
+                output.append(_short_track(tid, pts, origin, step_s, horizon_s,
+                                           float(cfg["max_speed_mps"]), hub))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -131,11 +143,15 @@ class TrackEngine:
                 warnings.append(f"trajectory {tid} has no usable position")
 
         method_parts = []
+        if cfg.get("short_window"):
+            ar_enabled = False
+            method_parts = sorted({t["basis"] for t in output})
         if ar_enabled:
             method_parts.append("adaptive_ar")
         if model is not None:
             method_parts.append("model_gru_trajectory")
-        method_parts.append("fallback_imm_five_primitives")
+        if not cfg.get("short_window"):
+            method_parts.append("fallback_imm_five_primitives")
         return {
             "tracks": output,
             "origin_utc": to_iso(origin),
@@ -156,6 +172,30 @@ class TrackEngine:
                 "stale_track_ids": stale_ids,
             },
         }
+
+
+def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub):
+    from .short_window import motion_forecast
+    records = {p.t_utc: p for p in pts if (origin - p.t_utc).total_seconds() <= 600}
+    pts = list(records.values()) or pts[-1:]
+    last = pts[-1]
+    times = [(p.t_utc - origin).total_seconds() for p in pts]
+    xy = [(p.east_m, p.north_m) for p in pts]
+    offsets = list(range(step_s, horizon_s, step_s)) + [horizon_s]
+    path, basis = motion_forecast(times, xy, offsets, max_speed, hub)
+    confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
+    heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
+    altitude = float(np.median(heights)) if heights else None
+    def point(stamp, x, y):
+        return {"t_utc": to_iso(stamp), "east_m": round(float(x), 6),
+                "north_m": round(float(y), 6), "up_m": last.up_m if stamp == last.t_utc else altitude, "conf": confidence}
+    return {
+        "trajectory_id": tid, "source_id": last.source_id,
+        "basis": basis, "confidence": confidence,
+        "last_observed": point(last.t_utc, *xy[-1]),
+        "points": [point(origin + timedelta(seconds=s), *p) for s, p in zip(offsets, path)],
+        "quality": "ok" if len(pts) > 4 else "low_history",
+    }
 
 
 def _predict_ar(
@@ -468,6 +508,7 @@ def _predict_model(
     x[:, 0] = (hx - anchor_x) / scale_m
     x[:, 1] = (hy - anchor_y) / scale_m
     x[:, 2] = hist_mask.astype(np.float32)
+    import torch
     with torch.inference_mode():
         pred = model(torch.from_numpy(x[None])).cpu().numpy()[0]
     pred = pred[:horizon]

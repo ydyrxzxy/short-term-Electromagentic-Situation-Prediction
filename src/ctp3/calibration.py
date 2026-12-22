@@ -26,6 +26,7 @@ class CalibrationEntry:
     freq_max_hz: float | None = None
     residual_std_db: float | None = None
     n: int | None = None
+    input_unit: str = "dBm"
 
     def matches(self, receiver_id: str | None, freq_hz: float | None) -> bool:
         if self.receiver_id not in (None, "", "*") and str(self.receiver_id) != str(receiver_id):
@@ -65,6 +66,7 @@ class FieldCalibrator:
             if not isinstance(item, dict):
                 raise CalibrationError("calibration entry must be an object")
             entries.append(CalibrationEntry(
+                input_unit=str(item.get("input_unit", "dBm")),
                 slope=float(item["slope"]),
                 offset=float(item["offset"]),
                 receiver_id=item.get("receiver_id"),
@@ -78,8 +80,9 @@ class FieldCalibrator:
     def to_dict(self) -> dict[str, Any]:
         return {"version": self.version, "entries": [asdict(e) for e in self.entries]}
 
-    def select(self, receiver_id: str | None, freq_hz: float | None) -> CalibrationEntry:
-        candidates = [e for e in self.entries if e.matches(receiver_id, freq_hz)]
+    def select(self, receiver_id: str | None, freq_hz: float | None,
+               input_unit: str = "dBm") -> CalibrationEntry:
+        candidates = [e for e in self.entries if e.input_unit == input_unit and e.matches(receiver_id, freq_hz)]
         if not candidates:
             raise CalibrationError(f"no calibration for receiver={receiver_id!r}, freq_hz={freq_hz!r}")
         # Prefer the most specific entry: receiver/band over global.
@@ -99,7 +102,8 @@ class FieldCalibrator:
                    *, version: str = "manual",
                    receiver_id: str | None = None,
                    freq_min_hz: float | None = None,
-                   freq_max_hz: float | None = None) -> "FieldCalibrator":
+                   freq_max_hz: float | None = None,
+                   input_unit: str = "dBm") -> "FieldCalibrator":
         x = np.asarray(list(values_dbm), dtype=np.float64)
         y = np.asarray(list(truth_dbv_m), dtype=np.float64)
         if x.ndim != 1 or x.shape != y.shape or x.size < 2:
@@ -114,7 +118,7 @@ class FieldCalibrator:
         entry = CalibrationEntry(
             slope=float(slope), offset=float(offset), receiver_id=receiver_id,
             freq_min_hz=freq_min_hz, freq_max_hz=freq_max_hz,
-            residual_std_db=residual, n=int(x.size),
+            residual_std_db=residual, n=int(x.size), input_unit=input_unit,
         )
         return cls([entry], version=version)
 

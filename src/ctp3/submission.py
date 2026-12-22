@@ -376,6 +376,11 @@ def _official_time(value: str, style: dict[str, Any], tz: ZoneInfo) -> Any:
     if style.get("iso_naive"):
         local = dt.astimezone(ZoneInfo(str(style.get("timezone") or tz.key)))
         return local.replace(tzinfo=None).isoformat(timespec="seconds")
+    example = style.get("iso_example")
+    if example:
+        original = datetime.fromisoformat(example)
+        if original.tzinfo:
+            local = dt.astimezone(original.tzinfo)
     return local.isoformat(timespec="seconds")
 
 
@@ -459,13 +464,17 @@ def _export_official(
         points: list[dict[str, Any]] = []
         last_obs = track.get("last_observed")
         if isinstance(last_obs, dict) and last_obs.get("t_utc"):
-            points.append(_official_point(last_obs, style, tz))
+            boundary = last_obs
+            if cfg and cfg.get("submission.strict") and predictions.get("origin_utc"):
+                # A stale observation is the persistence estimate at the cutoff.
+                boundary = {**last_obs, "t_utc": predictions["origin_utc"]}
+            points.append(_official_point(boundary, style, tz))
         for point in track.get("points", []) or []:
             if point.get("t_utc"):
                 points.append(_official_point(point, style, tz))
         sid = track.get("source_id") or track.get("trajectory_id")
         item: dict[str, Any] = {"points": points}
-        if sid not in (None, ""):
+        if sid not in (None, "") and track.get("trajectory_id") not in style.get("anonymous", []):
             item["source_id"] = str(sid)
         tracks.append(item)
     write_json(output / "pred_track.json", {"tracks": tracks})
