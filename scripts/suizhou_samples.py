@@ -30,8 +30,8 @@ TRIALS = {
 STARTS = {k: datetime.strptime("202608" + k, "%Y%m%d_%H%M") for k in TRIALS}
 
 
-def trial_at(t):
-    for key, start in STARTS.items():
+def trial_at(t, starts=None):
+    for key, start in (STARTS if starts is None else starts).items():
         offset = int((t - start).total_seconds())
         if 0 <= offset < 900:
             return key, offset
@@ -73,7 +73,9 @@ def extract_radio(root, dest):
                     w.writerow([*key, m, power / n, int(n), occ / valid if valid else "", int(valid)])
 
 
-def extract_rtk(root, dest):
+def extract_rtk(root, dest, starts=None, *, include_history_conflicts=False, devices=None):
+    if devices is None:
+        devices = {"33", "42", "43", "52", "54"}
     files = list((root / "数据源3" / "0829上午").rglob("*.csv"))
     if len(files) != 1:
         raise ValueError("Expected one consolidated RTK CSV")
@@ -81,9 +83,9 @@ def extract_rtk(root, dest):
     with files[0].open(encoding="utf-8-sig", newline="") as f:
         for r in csv.DictReader(f):
             device = r["device_code"]
-            if device not in {"33", "42", "43", "52", "54"}:
+            if device not in devices:
                 continue
-            trial, sec = trial_at(datetime.strptime(r["report_time"], "%d/%m/%Y %H:%M:%S"))
+            trial, sec = trial_at(datetime.strptime(r["report_time"], "%d/%m/%Y %H:%M:%S"), starts)
             if trial is None:
                 continue
             lon, lat = float(r["longitude"]), float(r["latitude"])
@@ -94,10 +96,10 @@ def extract_rtk(root, dest):
         w = csv.writer(f)
         w.writerow(["trial", "device", "second", "x", "y"])
         for key, positions in sorted(samples.items()):
-            if len(positions) == 1:
-                lon, lat = next(iter(positions))
-                w.writerow([*key, (lon - 113.507) * 111320 * np.cos(np.deg2rad(31.849)),
-                            (lat - 31.849) * 111320])
+            if len(positions) == 1 or (include_history_conflicts and key[2] < 600):
+                for lon, lat in sorted(positions):
+                    w.writerow([*key, (lon - 113.507) * 111320 * np.cos(np.deg2rad(31.849)),
+                                (lat - 31.849) * 111320])
 
 
 if __name__ == "__main__":

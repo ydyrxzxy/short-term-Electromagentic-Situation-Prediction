@@ -2,8 +2,12 @@
 import argparse
 from pathlib import Path
 import numpy as np
-from replay_trials import samples, metrics, ROOT, TRIALS, write_json, write_csv
-from ctp3.engines.short_window import motion_forecast, shared_dwell, field_forecast, duty_forecast
+from datetime import timedelta, timezone
+from replay_trials import samples, metrics, ROOT, STARTS, TRIALS, write_json, write_csv, track_errors
+from ctp3.engines.short_window import field_forecast, duty_forecast
+from ctp3.config import load_config
+from ctp3.engines.track import TrackEngine
+from ctp3.schema import CanonicalDataset, TrackRecord
 
 
 def evaluate(data, minute, offset=0):
@@ -22,30 +26,27 @@ def evaluate(data, minute, offset=0):
         if len(ix) and np.isfinite(y[minute:minute+5]).all():
             pred = duty_forecast(y[ix], times=ix+1-minute)[0].mean()
             rows.append([key,"occupancy",src,0,abs(y[minute:minute+5].mean()-pred)])
+    config = load_config(ROOT / "configs" / "official_pipeline.json")
     for key in TRIALS:
-        obs, targets = {}, {}
+        targets = {}
         cutoff = minute * 60 + offset
+        start = STARTS[key].replace(tzinfo=timezone(timedelta(hours=8)))
+        origin = start + timedelta(seconds=cutoff)
+        history = CanonicalDataset(origin_utc=origin)
         for (trial,src), seq in tracks.items():
             if trial != key:
                 continue
             a = np.array(seq)
             hist = a[a[:,0]<cutoff]
-            if len(hist) and hist[-1,0]>=cutoff-300:
-                obs[src] = hist
+            history.tracks.extend(TrackRecord(src, start + timedelta(seconds=float(sec)), x, y,
+                                              source_id=src) for sec, x, y in hist)
             targets[src] = a[(a[:,0]>=cutoff)&(a[:,0]<cutoff+300)]
-        hub = shared_dwell([v[:,1:] for v in obs.values()])
+        result = TrackEngine(history, config).predict(origin)
+        predictions = {track["trajectory_id"]: track for track in result["tracks"]}
         for src,y in targets.items():
             if not len(y):
                 continue
-            dist = np.full(len(y),np.inf)
-            if src in obs:
-                a = obs[src]
-                h = np.arange(5,301,5)
-                path, _ = motion_forecast(a[:,0]-cutoff,a[:,1:],h,hub=hub)
-                t = np.r_[a[-1,0]-cutoff,h]
-                pred = np.column_stack([np.interp(y[:,0]-cutoff,t,col) for col in
-                                        np.vstack([a[-1,1:],path]).T])
-                dist = np.linalg.norm(y[:,1:]-pred,axis=1)
+            dist = track_errors(predictions.get(src), origin, y, cutoff)
             rows.extend([key,"track",src,int(sec-cutoff),d] for sec,d in zip(y[:,0],dist))
     return rows
 

@@ -122,6 +122,10 @@ class OfficialJsonAdapter:
 
         field_records, targets = self._field(raw_field, origin, ds)
         occ_records = self._occupancy(raw_occ, origin, ds)
+        auxiliary = self.root / "track_candidates.json"
+        if auxiliary.is_file() and self.config.get("track.short_window"):
+            raw_track = self._merge_candidates(raw_track, read_json(auxiliary), time_info)
+            ds.metadata["input_files"].append(str(auxiliary))
         track_records = self._tracks(raw_track, time_info, ds)
         style = ds.metadata.get("input_style")
         if isinstance(style, dict):
@@ -169,6 +173,33 @@ class OfficialJsonAdapter:
         self.stats.kept["track"] = len(ds.tracks)
         ds.diagnostics["parse"] = self.stats.as_dict()
         return ds
+
+    @staticmethod
+    def _merge_candidates(primary, extra, time_info):
+        """Accept additional fixes only for explicit, known source IDs."""
+        from ..official_scoring import _parse_track_file
+        if (not isinstance(primary, dict) or not isinstance(extra, dict)
+                or "tracks" not in primary or "tracks" not in extra):
+            raise ValueError("track_candidates.json requires a track package")
+        original = _parse_track_file(primary, "history")
+        candidates = _parse_track_file(extra, "track candidates")
+        if any(original[k] != candidates[k] for k in ("time_mode", "coord_mode")):
+            raise ValueError("track candidate coordinate or time format mismatch")
+        style = time_info["style"]
+        origin = time_info["origin_utc"]
+        known = {str(row["source_id"]) for row in primary["tracks"]
+                 if row.get("source_id") not in (None, "")}
+        for row in extra["tracks"]:
+            source = row.get("source_id")
+            if source in (None, "") or str(source) not in known:
+                raise ValueError("track candidate needs a known source_id")
+            for point in row["points"]:
+                stamp = _point_time(point["t"], time_mode=style["time_mode"],
+                                    base=_NUMERIC_TZ_BASE, default_tz=style["timezone"])
+                if not 0 <= (origin - stamp).total_seconds() <= 600:
+                    raise ValueError("track candidate outside observation window")
+        # Keep the primary points first to retain the same geographic origin.
+        return {"tracks": primary["tracks"] + extra["tracks"]}
 
     @staticmethod
     def _check_package(field, occ, tracks):

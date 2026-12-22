@@ -98,6 +98,17 @@ def split(key, data, history):
     return truth, baseline
 
 
+def track_errors(track, origin, future, cutoff):
+    """Interpolate the replay path at every reference second, including missing tracks."""
+    if not track:
+        return np.full(len(future), np.inf)
+    points = [track["last_observed"], *track["points"]]
+    times = [(parse_time(pt["t_utc"]) - origin).total_seconds() for pt in points]
+    xy = np.column_stack([np.interp(future[:, 0] - cutoff, times, [pt[c] for pt in points])
+                          for c in ("east_m", "north_m")])
+    return np.linalg.norm(future[:, 1:] - xy, axis=1)
+
+
 def evaluate(key, truth, base, p):
     levels, occ = defaultdict(list), defaultdict(list)
     for block in p["field"]:
@@ -121,15 +132,7 @@ def evaluate(key, truth, base, p):
     origin = parse_time(p["origin_utc"])
     tracks = {t["trajectory_id"]: t for t in p["track"]}
     for device, future in truth["track"].items():
-        pred = tracks.get(device)
-        if pred:
-            pts = [pred["last_observed"], *pred["points"]]
-            ts = [(parse_time(pt["t_utc"]) - origin).total_seconds() for pt in pts]
-            xy = np.column_stack([np.interp(future[:,0]-600, ts, [pt[c] for pt in pts])
-                                  for c in ("east_m", "north_m")])
-            dist = np.linalg.norm(future[:,1:] - xy, axis=1)
-        else:
-            dist = np.full(len(future), np.inf)
+        dist = track_errors(tracks.get(device), origin, future, 600)
         before = np.linalg.norm(future[:,1:] - base["track"].get(device, np.inf), axis=1)
         for sec, d, b in zip(future[:,0]-600, dist, before):
             row.append([key,"track",device,int(sec),d,b])
@@ -158,6 +161,16 @@ def metrics(rows, task, column):
             "full_rate": round(float(np.mean(score==1)),5), "score_fraction": round(float(ratio),5)}
 
 
+def proxy_scores(rows):
+    """Return local 10/5/5 estimates only for windows with all three proxies."""
+    result = {}
+    for task, weight in (("field", 10), ("occupancy", 5), ("track", 5)):
+        stats = metrics(rows, task, 4)
+        result[task] = round(weight * stats["score_fraction"], 5) if stats else None
+    result["total"] = round(sum(result.values()), 5) if None not in result.values() else None
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT/"data"/"trials")
@@ -182,6 +195,17 @@ def main():
                                         for task in ("field","occupancy","track")}
     report["planned_carriers"] = sum(len(v) for v in TRIALS.values())
     report["complete_carriers"] = len([r for r in rows if r[1]=="occupancy"])
+    by_trial = {key: proxy_scores([row for row in rows if row[0] == key]) for key in TRIALS}
+    totals = [s["total"] for s in by_trial.values() if s["total"] is not None]
+    report["local_proxy"] = {
+        "scheduled_pooled": proxy_scores([row for row in rows if row[0] != "27_1900"]),
+        "all_pooled": proxy_scores(rows),
+        "by_trial": by_trial,
+        "complete_trials": len(totals),
+        "at_least_19": sum(s >= 19 for s in totals),
+        "mean_complete": round(float(np.mean(totals)), 5) if totals else None,
+        "lowest_complete": min(totals, default=None),
+    }
     write_csv(args.out/"errors.csv", ["trial","task","series","offset","error","persistence"], rows)
     write_json(args.out/"metrics.json", report)
     print(report)

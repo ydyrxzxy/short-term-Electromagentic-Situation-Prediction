@@ -9,6 +9,7 @@ import numpy as np
 from ctp3.adapters.legacy_csv import _canonical_field
 from ctp3.calibration import FieldCalibrator
 from ctp3.config import load_config
+from ctp3.engines.motion_selection import choose_course
 from ctp3.engines.short_window import duty_forecast, field_forecast, motion_forecast
 from ctp3.io import read_json, write_json
 from ctp3.official_scoring import score_official_track, score_official_occupancy
@@ -19,6 +20,42 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ForecastTests(TestCase):
+    def test_new_site_requires_continuous_confirmation(self):
+        t = np.arange(-600, 1, 5)
+        xy = np.zeros((len(t), 2))
+        xy[-5:,0] = 400
+        path, method = motion_forecast(t, xy, [5, 300])
+        self.assertEqual(method, "confirmed_stop")
+        np.testing.assert_allclose(path[:,0], 400.)
+        xy[-3,0] = 0
+        self.assertNotEqual(motion_forecast(t, xy, [5, 300])[1], "confirmed_stop")
+
+    def test_duration_cycle_respects_gaps_and_phase(self):
+        y = [10, 10, 90, 90, 10, 10, 90, 90, 10]
+        path, _, method = duty_forecast(y)
+        self.assertEqual(method, "duration_cycle")
+        np.testing.assert_allclose(path, [10, 90, 90, 10, 10])
+        self.assertNotEqual(duty_forecast(y, times=[-9,-8,-7,-6,-4,-3,-2,-1,0])[2], method)
+
+    def test_validated_turn_and_stale_fallback(self):
+        t = np.arange(-600, 1, 5)
+        h = np.array([5, 35, 140, 300])
+        def orbit(times):
+            return 200 * np.column_stack([np.cos(.05*times), np.sin(.05*times)])
+        fallback = np.zeros((len(h), 2))
+        path, method = choose_course(t, orbit(t), h, fallback)
+        self.assertEqual(method, "turn")
+        np.testing.assert_allclose(path, orbit(h), atol=2)
+        self.assertIsNone(choose_course(t-120, orbit(t), h, fallback)[1])
+
+    def test_sparse_horizon_keeps_validated_straight_course(self):
+        t = np.arange(-600, 1, 5)
+        h = np.array([200, 290])
+        xy = np.column_stack([10*t, 0*t])
+        path, name = choose_course(t, xy, h, np.zeros((2, 2)))
+        self.assertEqual(name, "linear")
+        np.testing.assert_allclose(path[:, 0], 10*h)
+
     def test_trend_cycle_and_impulse(self):
         np.testing.assert_allclose(field_forecast(np.arange(10))[0], np.arange(10,15))
         np.testing.assert_allclose(field_forecast([4,12]*5)[0], [4,12,4,12,4])
@@ -132,6 +169,61 @@ class DeliveryTests(TestCase):
 
     def predict(self, dest="run", **kw):
         return run_predict(self.h, self.root/dest, config=self.config, **kw)
+
+    def test_duplicate_fixes_do_not_depend_on_input_order(self):
+        points = [{"t":t, "x":t, "y":0} for t in range(0, 601, 5)]
+        spikes = [{"t":t, "x":2500, "y":2000} for t in [590, 595, 600]]
+        for name, rows, extra in [("before", points[:-3]+spikes, points[-3:]),
+                                  ("after", points, spikes)]:
+            write_json(self.h/"track.json", {"tracks":[{"source_id":"a","points":rows}]})
+            write_json(self.h/"track_candidates.json", {"tracks":[{"source_id":"a","points":extra}]})
+            self.predict(name)
+            pred = read_json(self.root/name/"official"/"pred_track.json")["tracks"][0]
+            self.assertAlmostEqual(pred["points"][-1]["x"], 900)
+            with ZipFile(self.root/name/"combined.zip") as z:
+                self.assertNotIn("track_candidates.json", z.namelist())
+                self.assertEqual(json.loads(z.read("track.json"))["tracks"][0]["points"], rows)
+
+    def test_reject_unknown_and_future_candidates(self):
+        write_json(self.h/"track.json", {"tracks":[{"source_id":"a","points":[{"t":595,"x":0,"y":0}]}]})
+        for source, stamp in [("b", 595), ("a", 601), ("a", -1)]:
+            write_json(self.h/"track_candidates.json", {"tracks":[
+                {"source_id":source,"points":[{"t":stamp,"x":0,"y":0}]}]})
+            with self.assertRaises(EngineError):
+                self.predict()
+
+    def test_isolated_auxiliary_spike_does_not_break_straight_path(self):
+        write_json(self.h/"track_candidates.json", {"tracks":[
+            {"source_id":"a","points":[{"t":592,"x":3000,"y":1500}]}]})
+        write_json(self.h/"track.json", {"tracks":[{"source_id":"a","points":[
+            {"t":t,"x":t,"y":0} for t in range(0,601,5)]}]})
+        result = self.predict()
+        self.assertEqual(result["predictions"]["track"][0]["basis"], "confirmed_velocity")
+
+    def test_simultaneous_site_change_needs_two_sided_support(self):
+        def track(source, start, end):
+            return {"source_id":source, "points":[
+                {"t":t, "x":start if t < 599 else end, "y":0} for t in range(500,601)]}
+        a = track("a", 0, 500)
+        b = track("b", 500, 1000)
+        c = track("c", 1000, 0)
+        write_json(self.h/"track.json", {"tracks":[a,b]})
+        partial = self.predict("partial")["predictions"]["track"]
+        self.assertNotIn("confirmed_site_change", [tr["basis"] for tr in partial])
+        write_json(self.h/"track.json", {"tracks":[a,b,c]})
+        complete = self.predict("complete")["predictions"]["track"]
+        self.assertEqual({tr["basis"] for tr in complete}, {"confirmed_site_change"})
+        self.assertEqual({tr["source_id"]:tr["points"][-1]["east_m"] for tr in complete},
+                         {"a":500, "b":1000, "c":0})
+
+    def test_joint_grid_correction_on_shared_cycle(self):
+        grids = [{"grid_id":str(i), "values":[0,6]*5} for i in range(5)]
+        grids[0]["values"][5:7] = [16, 10]
+        write_json(self.h/"field.json", {"grids":grids})
+        result = self.predict()
+        self.assertEqual(result["predictions"]["method"]["field"], "shared_grid_change")
+        values = read_json(self.root/"run"/"official"/"pred_field.json")["grids"][0]["values"]
+        self.assertEqual(values, [0,6,0,6,0])
 
     def test_strict_package_and_no_reference_dependency(self):
         self.predict()

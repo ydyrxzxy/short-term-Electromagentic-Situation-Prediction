@@ -60,7 +60,18 @@ class OccupancyEngine:
         neural: dict[str, tuple[float, np.ndarray, np.ndarray]] = {}
         short = {}
         snapshots = [v[0][1] for v in series.values() if len(v) == 1]
-        prior = float(np.median(snapshots)) if len(snapshots) >= 5 else None
+        prior = None
+        if len(snapshots) >= 5:
+            ordered = np.sort(snapshots)
+            gaps = np.diff(ordered)
+            split = int(np.argmax(gaps)) + 1
+            # Use the lower activity cluster as background only when both
+            # sides are well populated and separated by a distinct gap.
+            if (min(split, len(ordered)-split) >= len(ordered)/3
+                    and gaps.max() > max(5., 2*np.median(gaps))):
+                prior = float(np.median(ordered[:split]))
+            else:
+                prior = float(np.mean(ordered[1:-1]))
         for source, points in series.items():
             tvals = np.asarray([p[0] for p in points], dtype=np.float64)
             vals = np.asarray([p[1] for p in points], dtype=np.float64)

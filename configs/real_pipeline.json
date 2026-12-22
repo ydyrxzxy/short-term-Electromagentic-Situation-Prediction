@@ -1,5 +1,5 @@
 {
-  "engine_version": "ctp3-0.6.0",
+  "engine_version": "ctp3-0.8.1",
   "field": {
     "short_window": true
   },
@@ -8,6 +8,6 @@
   },
   "track": {
     "short_window": true,
-    "max_age_s": 300
+    "max_age_s": 600
   }
 }

@@ -183,6 +183,15 @@ class FieldEngine:
                 warnings.append(f"no field observation for target {target.cell_id}")
             cell_anchor[target.cell_id] = (anchor, slope, sigma0, basis, quality)
 
+        if self.ds.metadata.get("official_json") and len(short) == 5:
+            from .short_window import shared_field_forecast
+            stamps = cells[next(iter(short))].times
+            if all(cells[cid].times == stamps for cid in short) and np.all(np.diff(stamps) == 1):
+                joint = shared_field_forecast([cells[cid].values for cid in short], horizon_steps)
+                if joint is not None:
+                    for cid, path in zip(short, joint):
+                        short[cid] = path, short[cid][1], "shared_grid_change"
+
         for k in range(1, horizon_steps + 1):
             # Official grid values are snapshots at minute starts.
             offset = k - 1 if self.ds.metadata.get("official_json") and cfg.get("short_window") else k

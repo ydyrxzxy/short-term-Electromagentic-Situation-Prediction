@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .motion_selection import choose_course, recent_stop, residence_center
+
 
 def field_forecast(values, steps=5):
     """Robust level, with a separate path for coherent drift and cycles."""
@@ -30,7 +32,48 @@ def field_forecast(values, steps=5):
         # Stabilise narrow-band levels without smoothing a sustained step.
         if abs(np.median(y[-3:])-center) < noise:
             level = 0.5 * (level + np.mean(np.clip(y, center-2*noise, center+2*noise)))
+    # Compare two complete five-minute blocks. Avoid replaying narrow spikes
+    # or treating a shift in the block average as seasonality.
+    if len(y) >= 10 and noise >= 1.:
+        previous, latest = y[-10:-5], y[-5:]
+        if (np.min([previous.std(), latest.std()]) > .5
+                and abs(previous.mean() - latest.mean()) < 1.
+                and np.corrcoef(previous, latest)[0, 1] > .4):
+            phase = (previous + latest) / 2
+            if phase.max() - center > 3 * noise:
+                if np.all(latest[-2:] < center) and abs(np.diff(latest[-2:])[0]) < noise:
+                    level = latest[-2:].mean()
+            else:
+                correction = np.clip(phase - level, -4., 4.)
+                return level + .5 * correction[(h-1) % 5], noise, "damped_cycle"
     return np.full(steps, level), noise, "robust_level"
+
+
+def shared_field_forecast(values, steps=5):
+    """Pool synchronized grids only if the common change wins on held-out minutes."""
+    y = np.asarray(values, float)
+    if len(y) < 3 or y.shape[1] < 9:
+        return None
+    differences = np.diff(y, axis=1)
+    common = np.median(differences, axis=0)
+    if np.std(common) < .5 or np.median(abs(differences-common)) > .5 * np.std(common):
+        return None
+
+    def pooled(history, count):
+        signal = np.median(history-history[:, :1], axis=0)
+        offsets = np.median(history-signal, axis=1)
+        return offsets[:, None] + field_forecast(signal, count)[0]
+
+    validation = y[:, :-3]
+    independent = np.array([field_forecast(row, 3)[0] for row in validation])
+    def score(path):
+        error = abs(y[:, -3:]-path)
+        return np.sum(error <= 3) + np.sum(error <= 6)
+
+    candidate = pooled(validation, 3)
+    if score(candidate) <= score(independent):
+        return None
+    return pooled(y, steps)
 
 
 def duty_forecast(values, steps=5, prior=None, times=None):
@@ -38,11 +81,10 @@ def duty_forecast(values, steps=5, prior=None, times=None):
     y = np.asarray(values, float)
     if len(y) == 1:
         level = y[0]
-        if prior is not None:
-            # One pseudo-minute against ten observed minutes. Near the endpoints
-            # shrinkage fades to zero to preserve silent and continuous signals.
-            weight = min(1., level / 15., (100. - level) / 15.) / 11.
-            level += np.clip(prior - level, -30., 30.) * weight
+        if prior is not None and abs(prior - level) > 3.:
+            # Limit cross-channel influence to two percentage points.
+            weight = min(1., level / 15., (100. - level) / 15.)
+            level += np.clip((prior - level) / 6., -2., 2.) * weight
         return np.full(steps, level), 3., "snapshot_shrinkage" if prior is not None else "snapshot"
     med = np.median(y)
     sigma = max(0.5, 1.4826 * np.median(abs(y - med)))
@@ -52,6 +94,17 @@ def duty_forecast(values, steps=5, prior=None, times=None):
     gap = np.argmax(np.diff(cuts))
     state = (y > cuts[gap]).astype(int)
     consecutive = times is None or (times[-1] == 0 and np.all(np.diff(times) == 1))
+    if consecutive and len(y) >= 8:
+        # A repeating run of several ON/OFF minutes carries phase information
+        # that a memoryless two-state chain cannot preserve.
+        for period in range(3, len(y)//2+1):
+            cycle = y[-period:]
+            repeating = np.array_equal(state[period:], state[:-period])
+            if (repeating and np.diff(cuts)[gap] >= 10
+                    and np.any(np.diff(state[-period:]) == 0)
+                    and np.bincount(state, minlength=2).min() >= 2):
+                typical = [np.median(y[index::period]) for index in range(period)]
+                return np.take(typical, (len(y)+np.arange(steps)) % period), sigma, "duration_cycle"
     if (consecutive and len(y) >= 6 and np.diff(cuts)[gap] >= 20 and
             np.bincount(state, minlength=2).min() >= 2 and
             np.count_nonzero(np.diff(state)) >= 3):
@@ -82,6 +135,14 @@ def duty_forecast(values, steps=5, prior=None, times=None):
     if (len(y) >= 5 and med >= 90 and y[-1] >= med and y[-2] >= 90
             and len(upper) >= 0.6*len(y) and np.max(y) >= 99):
         level = 0.5 * (level + np.mean(upper))
+    if consecutive and len(y) >= 8 and med < 40 and np.max(y) < 50:
+        # For intermittent traffic prefer the latest local baseline. After a
+        # sustained recovery, use a damped increment to avoid overshooting.
+        change = np.diff(y[-4:])
+        if np.all(change > 0) and y[-1] > med and y[-4] < med:
+            level = min(y.max() + sigma, y[-1] + .5 * np.median(change))
+        else:
+            level = .5 * (level + np.median(y[-3:]))
     return np.full(steps, level), sigma, "robust_duty"
 
 
@@ -127,7 +188,7 @@ def _mode(xy, radius=85.):
     return np.median(xy[best], axis=0), best.mean()
 
 
-def _recent_reversal(t, xy, h):
+def _recent_reversal(t, xy, h, hub=None):
     """Fit a return leg only if both sides of the turn follow the same corridor."""
     if len(t) < 20:
         return None
@@ -156,8 +217,27 @@ def _recent_reversal(t, xy, h):
     near = np.argmin(np.linalg.norm(route - xy[-1],axis=1))
     if np.linalg.norm(route[near]-xy[-1]) > 65:
         return None
-    distance = arc[near] + (h-t[-1])*speed
-    return np.column_stack([np.interp(distance, arc, col) for col in route.T])
+    elapsed = h - t[-1]
+    distance = arc[near] + elapsed*speed
+    path = np.column_stack([np.interp(distance, arc, col) for col in route.T])
+    if hub is None:
+        return path
+    # When the logged route ends short of the base, allow a slower final
+    # approach. Longer unobserved legs need stronger evidence of direction.
+    remaining = hub - route[-1]
+    gap = np.linalg.norm(remaining)
+    covered = np.linalg.norm(route[-1] - xy[-1])
+    if 100 < gap < 2 * covered and remaining @ direction > .75 * gap:
+        arrival = (arc[-1] - arc[near]) / speed
+        if gap > covered:
+            arrival += gap / speed
+        else:
+            distance = arc[near] + elapsed * speed * .9
+            path = np.column_stack([np.interp(distance, arc, col) for col in route.T])
+            arrival /= .9
+        progress = np.clip((elapsed-arrival) * .75 * speed / gap, 0, 1)
+        path += progress[:, None] * remaining
+    return path
 
 
 def _closed_loop(t, xy, h):
@@ -209,13 +289,16 @@ def _closed_loop(t, xy, h):
 def motion_forecast(times, positions, future, max_speed=50., hub=None):
     """Predict at requested seconds using exclusively observations at t <= 0."""
     t, xy, h = np.asarray(times, float), np.asarray(positions, float), np.asarray(future, float)
-    if (len(t) == 0 or xy.shape != (len(t), 2) or t[-1] > 0 or np.any(np.diff(t) <= 0)
+    if (t.ndim != 1 or h.ndim != 1 or not len(t) or not len(h) or xy.shape != (len(t), 2)
+            or not all(np.isfinite(v).all() for v in (t, xy, h, max_speed))
+            or t[-1] > 0 or np.any(np.diff(t) <= 0)
             or np.any(h <= 0) or np.any(np.diff(h) <= 0) or max_speed <= 0):
         raise ValueError("motion requires sorted, unique history and positive horizons")
     # Estimate residence before decimation. Alternating fixes can otherwise
     # lock to the 5 s sample phase and make a transient location look stable.
-    fix = None
-    if len(t) >= 100:
+    fix = recent_stop(t, xy, max_speed)
+    fix_method = "confirmed_stop"
+    if fix is None and len(t) >= 100:
         speed = np.linalg.norm(np.diff(xy, axis=0), axis=1) / np.diff(t)
         if np.mean(speed[-100:] > max_speed) >= 0.15:
             sample = xy[-600:]
@@ -224,7 +307,8 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
             near = np.linalg.norm(candidates[:,None] - sample[None,:],axis=2) < 85
             cluster = near[near.sum(axis=1).argmax()]
             if cluster.mean() >= 0.35 and cluster[-100:].mean() >= 0.25:
-                fix = np.median(sample[cluster],axis=0)
+                fix = residence_center(sample, np.median(sample[cluster],axis=0))
+                fix_method = "residence_filter"
     # Downsample high-rate receivers without mixing future samples into history.
     idx = np.unique(np.r_[np.searchsorted(t, np.arange(t[0], t[-1], 5)), len(t)-1])
     t, xy = t[idx][-121:], xy[idx][-121:]
@@ -267,7 +351,7 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
         radius = np.percentile(np.linalg.norm(patrol - center, axis=1), 75)
         # Detect a turnaround on a corridor. Replay past positions in reverse
         # order at the observed inbound speed instead of joining endpoints.
-        reverse = _recent_reversal(t, xy, h)
+        reverse = _recent_reversal(t, xy, h, hub)
         if reverse is not None and hub is not None:
             # Do not turn an outbound excursion into a long trip away from
             # a shared dwell site solely because of a short change in heading.
@@ -283,6 +367,13 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
             anchor = local if np.linalg.norm(local - last) > 200 else 0.7 * last + 0.3 * local
             if radius < 25:
                 anchor = center
+                # A stale fix in a compact area can cover several previously
+                # visited sites if their bounding box fits inside a 100 m ball.
+                if t[-1] < -60 and np.linalg.norm(np.ptp(xy, axis=0)) <= 200:
+                    anchor = (xy.min(axis=0) + xy.max(axis=0)) / 2
+            elif hub is not None and np.linalg.norm(hub-last) < 150 and vel @ (hub-last) > 0:
+                if np.mean(np.linalg.norm(xy-hub, axis=1) < 100) >= .25:
+                    anchor = .5 * (anchor + hub)
             path = np.tile(anchor, (len(h), 1))
             basis = "dwell_cluster"
         else:
@@ -296,6 +387,13 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
             elif radius < 230 and len(patrol) > 12:
                 core = patrol[np.linalg.norm(patrol-center, axis=1) <= 2 * radius]
                 goal = (np.mean(core, axis=0) + center) / 2
+                travelled = np.linalg.norm(np.diff(patrol, axis=0), axis=1).sum()
+                outbound = np.linalg.norm(last-patrol[0]) > .4 * travelled
+                if (outbound and t[-1]-t[-3] <= 12
+                        and np.max(np.linalg.norm(xy[-3:]-last, axis=1)) < 10):
+                    goal = last
+                elif hub is not None and np.linalg.norm(last-hub) < 100:
+                    goal = .5 * (goal + hub)
                 duration, basis = 40., "patrol_center"
             elif len(xy) >= 18 and np.ptp(xy, axis=0).max() > 350:
                 # Long excursions: use the first dwell site or a shared launch
@@ -321,8 +419,9 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
                         ratio = np.linalg.norm(fast) / np.linalg.norm(vel)
                         if (1.2 < ratio < 3 and np.linalg.norm(fast) <= max_speed
                                 and fast @ vel > .9 * np.linalg.norm(fast) * np.linalg.norm(vel)):
-                            projected = last + 25 * (fast + vel)
-                            duration = 50.
+                            heading = (fast + vel) / np.linalg.norm(fast + vel)
+                            projected = last + heading * np.linalg.norm(vel) * 70.
+                            duration = np.linalg.norm(projected-last) / np.linalg.norm(fast)
                         else:
                             duration = 65.
                         goal = projected
@@ -342,7 +441,7 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
                         basis = "paused_return"
             path = last + np.minimum(1., elapsed / duration)[:, None] * (goal - last)
     if fix is not None:
-        path, basis = np.tile(fix, (len(h),1)), "residence_filter"
+        path, basis = np.tile(fix, (len(h),1)), fix_method
     elif basis in {"patrol_center", "dwell_cluster", "return_to_dwell", "damped_velocity"} and len(t) >= 5:
         # Retain a sustained local course until the longer-term model takes over.
         dt = np.diff(t[-5:])
@@ -354,6 +453,9 @@ def motion_forecast(times, positions, future, max_speed=50., hub=None):
             elapsed = h - t[-1]
             weight = np.exp(-(elapsed / 35.)**2)[:,None]
             path += weight * (last + elapsed[:,None]*drift - path)
+        path, course = choose_course(t, xy, h, path)
+        if course:
+            basis = "validated_" + course
     # Limit each step, including the transition from the final observation.
     prev = last
     for i, duration in enumerate(np.diff(np.r_[t[-1], h])):
