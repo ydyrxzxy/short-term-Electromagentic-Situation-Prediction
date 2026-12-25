@@ -3,11 +3,10 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Any
 
 import numpy as np
-import torch
 
 from ..config import Config
 from ..features import linear_fit
@@ -66,11 +65,31 @@ class TrackEngine:
         ar_ridge = float(cfg.get("ar_ridge", 0.0001))
         ar_min_coverage = float(cfg.get("ar_min_coverage", 0.8))
         n_steps = max(1, int(math.ceil(horizon_s / step_s)))
+        if cfg.get("short_window"):
+            from .short_window import shared_dwell
+            max_speed = float(cfg["max_speed_mps"])
+            active = []
+            for tid, rows in by_id.items():
+                pts = sorted((r for r in rows if (origin - r.t_utc).total_seconds() <= 600),
+                             key=lambda r: r.t_utc)
+                by_id[tid] = _resolve_fixes(pts, max_speed)
+            # Compare simultaneous changes before filtering individual spikes.
+            handoffs = _confirmed_site_changes(by_id, max_speed)
+            for tid, rows in by_id.items():
+                pts = _remove_isolated_spikes(rows, max_speed)
+                by_id[tid] = pts
+                if pts and (origin - pts[-1].t_utc).total_seconds() <= max_age:
+                    active.append([(r.east_m, r.north_m) for r in pts])
+            hub = shared_dwell(active)
         for tid in sorted(by_id):
             history_pts = sorted(by_id[tid], key=lambda r: r.t_utc)
             pts = list(history_pts)
-            if (origin - pts[-1].t_utc).total_seconds() > max_age:
+            if not pts or (origin - pts[-1].t_utc).total_seconds() > max_age:
                 stale_ids.append(tid)
+                continue
+            if cfg.get("short_window"):
+                output.append(_short_track(tid, pts, origin, step_s, horizon_s,
+                                           max_speed, hub, handoffs.get(tid)))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -131,11 +150,15 @@ class TrackEngine:
                 warnings.append(f"trajectory {tid} has no usable position")
 
         method_parts = []
+        if cfg.get("short_window"):
+            ar_enabled = False
+            method_parts = sorted({t["basis"] for t in output})
         if ar_enabled:
             method_parts.append("adaptive_ar")
         if model is not None:
             method_parts.append("model_gru_trajectory")
-        method_parts.append("fallback_imm_five_primitives")
+        if not cfg.get("short_window"):
+            method_parts.append("fallback_imm_five_primitives")
         return {
             "tracks": output,
             "origin_utc": to_iso(origin),
@@ -156,6 +179,116 @@ class TrackEngine:
                 "stale_track_ids": stale_ids,
             },
         }
+
+
+def _remove_isolated_spikes(points, max_speed):
+    """Reject isolated jumps with a physically consistent bridge on both sides."""
+    if len(points) < 3:
+        return points
+    positions = np.array([(p.east_m, p.north_m) for p in points])
+    dt = np.array([(b.t_utc-a.t_utc).total_seconds() for a,b in zip(points, points[1:])])
+    jump = np.linalg.norm(np.diff(positions, axis=0), axis=1) > max_speed*dt
+    # Frequent switching is handled by the full-rate residence estimator.
+    if not jump.any() or jump.sum() > max(2, .05 * len(jump)):
+        return points
+    bridge = np.linalg.norm(positions[2:] - positions[:-2], axis=1)
+    isolated = jump[1:] & jump[:-1] & (bridge <= max_speed * (dt[1:] + dt[:-1]))
+    keep = np.r_[True, ~isolated, True]
+    return [p for p, valid in zip(points, keep) if valid]
+
+
+def _resolve_fixes(points, max_speed):
+    """Find the least-cost path through conflicting fixes for one source."""
+    if all(a.t_utc != b.t_utc for a, b in zip(points, points[1:])):
+        return points
+    groups = defaultdict(list)
+    for point in points:
+        groups[point.t_utc].append(point)
+    layers = [sorted(group, key=lambda p: (p.east_m, p.north_m))
+              for group in groups.values()]
+    costs = np.zeros(len(layers[0]))
+    parents = []
+    for before, after in zip(layers, layers[1:]):
+        dt = (after[0].t_utc - before[0].t_utc).total_seconds()
+        links, next_costs = [], []
+        for point in after:
+            distances = np.array([math.hypot(prev.east_m-point.east_m, prev.north_m-point.north_m)
+                                  for prev in before])
+            # The extra penalty favours physically reachable transitions.
+            trials = costs + distances + 5 * np.maximum(0., distances-max_speed*dt)
+            parent = int(np.argmin(trials))
+            links.append(parent)
+            next_costs.append(trials[parent])
+        costs = np.asarray(next_costs)
+        parents.append(links)
+    index = int(np.argmin(costs))
+    path = [layers[-1][index]]
+    for layer, links in zip(reversed(layers[:-1]), reversed(parents)):
+        index = links[index]
+        path.append(layer[index])
+    return path[::-1]
+
+
+def _confirmed_site_changes(by_id, max_speed):
+    """Confirm sparse site changes when simultaneous fixes support both endpoints.
+
+    Some receivers switch between stationary sites at the same instant. Keep
+    their reported IDs and require evidence of both a departure and an arrival.
+    """
+    changes = defaultdict(list)
+    for tid, points in by_id.items():
+        for before, after in zip(points, points[1:]):
+            dt = (after.t_utc - before.t_utc).total_seconds()
+            distance = math.hypot(after.east_m-before.east_m, after.north_m-before.north_m)
+            if dt <= 5 and distance > max(100, max_speed*dt):
+                changes[after.t_utc].append((tid, before, after))
+
+    def near(a, b):
+        return math.hypot(a.east_m-b.east_m, a.north_m-b.north_m) <= 10
+
+    confirmed = {}
+    for stamp, moves in changes.items():
+        if len(moves) < 2:
+            continue
+        for tid, before, after in moves:
+            points = by_id[tid]
+            if not 0 < (points[-1].t_utc-stamp).total_seconds() < 20:
+                continue
+            prior = [p for p in points if 0 < (stamp-p.t_utc).total_seconds() <= 20]
+            if len(prior) < 3 or not all(near(p, before) for p in prior):
+                continue
+            if any(not near(p, after) for p in points if p.t_utc >= stamp):
+                continue
+            if (any(other != tid and near(src, after) for other, src, _ in moves)
+                    and any(other != tid and near(dst, before) for other, _, dst in moves)):
+                confirmed[tid] = stamp
+    return confirmed
+
+
+def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at=None):
+    from .short_window import motion_forecast
+    if changed_at is not None:
+        pts = [p for p in pts if p.t_utc >= changed_at]
+    last = pts[-1]
+    times = [(p.t_utc - origin).total_seconds() for p in pts]
+    xy = [(p.east_m, p.north_m) for p in pts]
+    offsets = list(range(step_s, horizon_s, step_s)) + [horizon_s]
+    path, basis = motion_forecast(times, xy, offsets, max_speed, hub)
+    if changed_at is not None:
+        basis = "confirmed_site_change"
+    confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
+    heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
+    altitude = float(np.median(heights)) if heights else None
+    def point(stamp, x, y):
+        return {"t_utc": to_iso(stamp), "east_m": round(float(x), 6),
+                "north_m": round(float(y), 6), "up_m": last.up_m if stamp == last.t_utc else altitude, "conf": confidence}
+    return {
+        "trajectory_id": tid, "source_id": last.source_id,
+        "basis": basis, "confidence": confidence,
+        "last_observed": point(last.t_utc, *xy[-1]),
+        "points": [point(origin + timedelta(seconds=s), *p) for s, p in zip(offsets, path)],
+        "quality": "ok" if len(pts) > 4 else "low_history",
+    }
 
 
 def _predict_ar(
@@ -468,6 +601,7 @@ def _predict_model(
     x[:, 0] = (hx - anchor_x) / scale_m
     x[:, 1] = (hy - anchor_y) / scale_m
     x[:, 2] = hist_mask.astype(np.float32)
+    import torch
     with torch.inference_mode():
         pred = model(torch.from_numpy(x[None])).cpu().numpy()[0]
     pred = pred[:horizon]

@@ -12,7 +12,6 @@ from .scoring import score
 from .service import EngineError, run_predict
 from .submission import SUPPORTED_PROFILES, export_submission
 from .timeutil import parse_time
-from .training import train_task
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -115,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "train":
         try:
+            from .training import train_task
             summary = train_task(args.task, args.history, args.output, args.config)
             print(json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False))
         except (ValueError, FileNotFoundError) as exc:

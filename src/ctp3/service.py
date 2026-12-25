@@ -10,7 +10,6 @@ from .adapters import load_dataset, target_cells_from_config
 from .config import Config, load_config
 from .engines import FieldEngine, OccupancyEngine, TrackEngine
 from .io import input_fingerprint, sha256_file, write_csv, write_json
-from .models import load_model
 from .schema import CanonicalDataset, TargetCell
 from .submission import export_submission
 from .timeutil import parse_time, to_iso
@@ -86,11 +85,14 @@ def run_predict(
 
     cfg = config or load_config(config_path)
     try:
+        if origin is not None and cfg.get("submission.strict"):
+            cfg = Config(cfg.data, source=cfg.source)
+            cfg.set("service.official_origin", to_iso(origin))
         ds = load_dataset(history_dir, cfg)
         ds.validate()
     except FileNotFoundError as exc:
         raise EngineError(str(exc), 3) from exc
-    except ValueError as exc:
+    except (ValueError, KeyError, TypeError, OverflowError) as exc:
         raise EngineError(str(exc), 3) from exc
 
     if not (ds.field or ds.occupancy or ds.tracks):
@@ -104,6 +106,11 @@ def run_predict(
             4,
         )
 
+    if cfg.get("submission.strict"):
+        if not ds.metadata.get("official_json") or minutes != 5 or grid_step != 10:
+            raise EngineError("official mode requires JSON history, 5 minutes, 10 m grid", 2)
+        if ds.diagnostics["parse"]["dropped_rows"]:
+            raise EngineError("invalid official package rows", 3)
     origin_dt = resolve_origin(ds, origin)
     if not ds.target_cells:
         ds.target_cells = target_cells_from_config(cfg)
@@ -121,6 +128,7 @@ def run_predict(
             if not path.is_file():
                 raise EngineError(f"{task} model checkpoint not found: {path}", 4)
             try:
+                from .models import load_model
                 model, saved = load_model(path)
             except (ValueError, RuntimeError) as exc:
                 raise EngineError(f"failed to load {task} model checkpoint {path}: {exc}", 4) from exc
@@ -160,6 +168,10 @@ def run_predict(
     track_result = TrackEngine(ds, cfg, models.get("track"), scale_m=track_scale).predict(
         origin_dt, horizon_steps=int(minutes)
     )
+    if cfg.get("submission.strict"):
+        if (len(track_result["tracks"]) != len({r.trajectory_id for r in ds.tracks})
+                or not occ_result["blocks"] or not field_result["blocks"]):
+            raise EngineError("incomplete predictions, check timestamps and history", 3)
     if not ds.target_cells:
         inferred = field_result.get("diagnostics", {}).get("targets", [])
         ds.target_cells = [
@@ -183,9 +195,17 @@ def run_predict(
         warnings.extend(str(w) for w in result.get("warnings", []))
     if ds.field and ds.field_unit != "dBV/m":
         warnings.append(f"field unit is {ds.field_unit}; output is not an official dBV/m submission")
-    if track_result.get("tracks"):
-        # Track JSON can be large; this is a quality warning, not an error.
-        pass
+    if ds.metadata.get("official_json"):
+        configured = {c.cell_id for c in target_cells_from_config(cfg)}
+        if not {c.cell_id for c in ds.target_cells}.issubset(configured):
+            warnings.append("no grid locations supplied; placeholder CSV coordinates are not physical map locations")
+        span = (origin_dt - min((r.t_utc for r in ds.tracks), default=origin_dt)).total_seconds()
+        if span < 590:
+            warnings.append(f"track history spans {span:g}s; check prediction origin before submission")
+        if ds.occupancy and all(r.state == "official_snapshot" for r in ds.occupancy):
+            warnings.append("only one historical aggregate per source; transitions unavailable")
+    if ds.metadata.get("manifest", {}).get("name") == "suizhou_real_history":
+        warnings.append("legacy receiver-channel averages are not emitter-specific occupancy")
 
     method = {
         "field": field_result.get("method", "fallback"),
@@ -288,6 +308,10 @@ def run_predict(
             source_manifest=manifest,
             source_diagnostics=diagnostics,
         )
+    if cfg.get("submission.strict"):
+        from .competition import pack, field_map
+        field_map(output_dir / "field_map.html", field_blocks, target_cells_from_config(cfg))
+        pack(official_dir, history_dir, len({r.trajectory_id for r in ds.tracks}))
     return {
         "predictions": predictions,
         "manifest": manifest,

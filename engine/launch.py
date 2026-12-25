@@ -65,6 +65,8 @@ def _summary(result: dict, output_dir: Path) -> dict:
         "predictions.json", "manifest.json", "diagnostics.json",
         "场强预测.csv", "占用度预测.csv", "轨迹预测.csv", "运行摘要.json",
     ]
+    artifacts.extend(name for name in ("task3.zip", "combined.zip", "field_map.html")
+                     if (output_dir / name).is_file())
     official_dir = output_dir / "official"
     if official_dir.is_dir():
         for name in (

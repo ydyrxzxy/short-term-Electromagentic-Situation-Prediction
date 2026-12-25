@@ -99,7 +99,7 @@ class OfficialJsonAdapterTests(unittest.TestCase):
 
             self.assertEqual(ds.origin_utc.isoformat(), "2026-12-20T09:05:00+00:00")
             self.assertEqual(ds.field_unit, "dBV/m")
-            self.assertEqual(ds.field_unit_status, "calibrated")
+            self.assertEqual(ds.field_unit_status, "unknown")
             self.assertEqual(ds.metadata["input_style"]["time_mode"], "iso")
             self.assertEqual(ds.metadata["input_style"]["coord_mode"], "lonlat")
             self.assertEqual(ds.metadata["input_style"]["iso_naive"], True)

@@ -20,6 +20,7 @@ Important design choices:
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -76,8 +77,36 @@ class OfficialJsonAdapter:
         raw_track = _load_json(self.root / "track.json")
         raw_signals = _load_json(self.root / "signals.json")
 
+        if self.config.get("submission.strict"):
+            self._check_package(raw_field, raw_occ, raw_track)
         time_info = self._track_time_info(raw_track)
         origin = time_info["origin_utc"]
+        # An explicit cutoff describes the time of the untimestamped field
+        # and duty summaries. Reject a history that extends past it.
+        cutoff = self.config.get("service.official_origin")
+        if cutoff is not None:
+            supplied = _point_time(cutoff, time_mode=time_info["style"]["time_mode"]
+                                   if _looks_like_number(cutoff) else "iso",
+                                   base=_NUMERIC_TZ_BASE, default_tz=time_info["style"]["timezone"])
+            if raw_track and supplied < origin:
+                raise ValueError("history contains samples after the requested cutoff")
+            origin = supplied
+        elif self.config.get("submission.strict") and raw_track:
+            raw_times = [p["t"] for r in raw_track["tracks"] for p in r["points"]]
+            start = min(_point_time(t, time_mode=time_info["style"]["time_mode"],
+                                    base=_NUMERIC_TZ_BASE, default_tz=time_info["style"]["timezone"])
+                        for t in raw_times)
+            if time_info["style"]["time_mode"] == "numeric" and all(0 <= float(v) <= 600 for v in raw_times):
+                origin = _NUMERIC_TZ_BASE + timedelta(seconds=600)
+            elif 590 <= (origin - start).total_seconds() < 600 and start.second == 0:
+                origin = start + timedelta(seconds=600)
+        time_info["origin_utc"] = origin
+        time_info["style"]["anonymous"] = []
+        if isinstance(raw_track, dict) and isinstance(raw_track.get("tracks"), list):
+            time_info["style"]["anonymous"] = [
+                f"T{i+1}" for i, track in enumerate(raw_track["tracks"])
+                if track.get("source_id") in (None, "") and not track.get("id")
+            ]
         ds = CanonicalDataset()
         ds.metadata["adapter"] = "official_json"
         ds.metadata["official_json"] = True
@@ -93,6 +122,10 @@ class OfficialJsonAdapter:
 
         field_records, targets = self._field(raw_field, origin, ds)
         occ_records = self._occupancy(raw_occ, origin, ds)
+        auxiliary = self.root / "track_candidates.json"
+        if auxiliary.is_file() and self.config.get("track.short_window"):
+            raw_track = self._merge_candidates(raw_track, read_json(auxiliary), time_info)
+            ds.metadata["input_files"].append(str(auxiliary))
         track_records = self._tracks(raw_track, time_info, ds)
         style = ds.metadata.get("input_style")
         if isinstance(style, dict):
@@ -100,6 +133,34 @@ class OfficialJsonAdapter:
             style["geo_origin"] = ds.metadata.get("geo_origin")
         ds.field.extend(field_records)
         ds.occupancy.extend(occ_records)
+        # Optional internal handoff, separate from the seven public files.
+        detail = self.root / "occupancy_minutes.json"
+        intervals = self.root / "channel_samples.csv"
+        if (detail.is_file() or intervals.is_file()) and self.config.get("occupancy.short_window"):
+            if intervals.is_file() and detail.is_file():
+                raise ValueError("supply either channel_samples.csv or occupancy_minutes.json")
+            if intervals.is_file():
+                from ..channel import minute_duty
+                ds.metadata["input_files"].append(str(intervals))
+                series = minute_duty(intervals, {row.source_id for row in occ_records})
+            else:
+                ds.metadata["input_files"].append(str(detail))
+                series = read_json(detail)["sources"]
+            for row in occ_records:
+                if row.source_id not in series:
+                    continue
+                values = series[row.source_id]
+                if not isinstance(values, list) or not 1 <= len(values) <= 10:
+                    raise ValueError("expected one to ten historical minutes per source")
+                if sum(v is not None for v in values) < 2:
+                    self.stats.warnings.append(f"{row.source_id}: using aggregate, insufficient minute data")
+                    continue
+                ds.occupancy.remove(row)
+                for i, value in enumerate(values):
+                    if value is not None:
+                        ds.occupancy.append(replace(
+                            row, t_utc=origin - timedelta(minutes=len(values)-1-i),
+                            occupancy_pct=float(value), window_s=60, state="observed"))
         ds.tracks.extend(track_records)
         ds.target_cells = targets
         ds.grid_spec = self._grid_spec(targets)
@@ -112,6 +173,48 @@ class OfficialJsonAdapter:
         self.stats.kept["track"] = len(ds.tracks)
         ds.diagnostics["parse"] = self.stats.as_dict()
         return ds
+
+    @staticmethod
+    def _merge_candidates(primary, extra, time_info):
+        """Accept additional fixes only for explicit, known source IDs."""
+        from ..official_scoring import _parse_track_file
+        if (not isinstance(primary, dict) or not isinstance(extra, dict)
+                or "tracks" not in primary or "tracks" not in extra):
+            raise ValueError("track_candidates.json requires a track package")
+        original = _parse_track_file(primary, "history")
+        candidates = _parse_track_file(extra, "track candidates")
+        if any(original[k] != candidates[k] for k in ("time_mode", "coord_mode")):
+            raise ValueError("track candidate coordinate or time format mismatch")
+        style = time_info["style"]
+        origin = time_info["origin_utc"]
+        known = {str(row["source_id"]) for row in primary["tracks"]
+                 if row.get("source_id") not in (None, "")}
+        for row in extra["tracks"]:
+            source = row.get("source_id")
+            if source in (None, "") or str(source) not in known:
+                raise ValueError("track candidate needs a known source_id")
+            for point in row["points"]:
+                stamp = _point_time(point["t"], time_mode=style["time_mode"],
+                                    base=_NUMERIC_TZ_BASE, default_tz=style["timezone"])
+                if not 0 <= (origin - stamp).total_seconds() <= 600:
+                    raise ValueError("track candidate outside observation window")
+        # Keep the primary points first to retain the same geographic origin.
+        return {"tracks": primary["tracks"] + extra["tracks"]}
+
+    @staticmethod
+    def _check_package(field, occ, tracks):
+        from ..official_scoring import _grid_map, _channel_map, _parse_track_file
+        if not all(isinstance(x, dict) for x in (field, occ, tracks)):
+            raise ValueError("field.json, occupancy.json and track.json are required")
+        grids = _grid_map(field, "history")
+        if len(grids) != 5 or any(len(v) != 10 for v in grids.values()):
+            raise ValueError("expected 5 distinct grids with 10 historical values each")
+        _channel_map(occ, "history")
+        _parse_track_file(tracks, "history")
+        ids = [str(r["source_id"] if r.get("source_id") not in (None, "") else r.get("id") or f"T{i+1}")
+               for i, r in enumerate(tracks["tracks"])]
+        if len(set(ids)) != len(ids) or any(not r["points"] for r in tracks["tracks"]):
+            raise ValueError("empty or duplicate track")
 
     # ------------------------------------------------------------------ time
     def _track_time_info(self, raw_track: Any) -> dict[str, Any]:
@@ -161,6 +264,7 @@ class OfficialJsonAdapter:
                 "time_mode": "iso",
                 "iso_naive": bool(naive),
                 "timezone": default_tz,
+                "iso_example": str(values[0]),
                 "numeric_base_utc": to_iso(_NUMERIC_TZ_BASE),
             },
         }
@@ -191,7 +295,8 @@ class OfficialJsonAdapter:
             targets.append(cell)
             n = len(values)
             for i, value in enumerate(values):
-                t = origin - timedelta(seconds=(n - 1 - i) * step_s)
+                offset = n - i if self.config.get("field.short_window") else n - 1 - i
+                t = origin - timedelta(seconds=offset * step_s)
                 records.append(
                     FieldRecord(
                         t_utc=t,
@@ -221,7 +326,7 @@ class OfficialJsonAdapter:
             if not isinstance(item, dict):
                 self.stats.fail("field", f"invalid grid entry: {item!r}")
                 continue
-            grid_id = item.get("grid_id") or item.get("cell_id") or item.get("id")
+            grid_id = item.get("grid_id", item.get("cell_id", item.get("id")))
             if grid_id in (None, ""):
                 grid_id = f"G{index + 1}"
             values_raw = item.get("values")
@@ -252,7 +357,7 @@ class OfficialJsonAdapter:
             for item in channel:
                 if not isinstance(item, dict):
                     continue
-                source = item.get("source_id") or item.get("source") or item.get("id")
+                source = item.get("source_id", item.get("source", item.get("id")))
                 if source in (None, ""):
                     self.stats.fail("occupancy", f"missing source_id: {item!r}")
                     continue
@@ -272,7 +377,7 @@ class OfficialJsonAdapter:
                         center_hz=float(item.get("center_hz") or 0.0),
                         bandwidth_hz=float(item.get("bandwidth_hz") or 0.0),
                         occupancy_pct=pct,
-                        window_s=int(item.get("window_s") or self.config.get("occupancy.step_s", 60)),
+                        window_s=int(item.get("window_s") or 600),
                         state="official_snapshot",
                         source_class=item.get("signal_type") or item.get("source_class"),
                     )
@@ -326,7 +431,9 @@ class OfficialJsonAdapter:
             points = track.get("points")
             if not isinstance(points, list):
                 continue
-            source = track.get("source_id") or track.get("id") or f"T{t_index + 1}"
+            source = track.get("source_id")
+            if source in (None, ""):
+                source = track.get("id") or f"T{t_index + 1}"
             for p in points:
                 if not isinstance(p, dict):
                     continue
@@ -384,7 +491,7 @@ class OfficialJsonAdapter:
         else:
             ds.field_unit = next(iter(units))
             ds.field_unit_status = (
-                "calibrated" if ds.field_unit == "dBV/m" else "uncalibrated"
+                "unknown" if ds.field_unit == "dBV/m" else "uncalibrated"
             )
         if ds.field_unit == "dBV/m":
             ds.metadata["field_unit_assumed"] = True

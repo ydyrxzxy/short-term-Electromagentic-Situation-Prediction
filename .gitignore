@@ -25,6 +25,7 @@ review_inputs/
 .dsh-office-*/
 
 # Data and model artifacts
+input/
 data/**
 !data/README.md
 models/**
