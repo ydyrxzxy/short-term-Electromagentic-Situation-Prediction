@@ -1,0 +1,8 @@
+{
+  "engine_version": "ctp3-0.8.1",
+  "field": {"short_window": true},
+  "occupancy": {"short_window": true},
+  "track": {"short_window": true, "max_age_s": 600},
+  "service": {"grid_step_m": 10, "official_field_unit": "dBV/m"},
+  "submission": {"profile": "official", "strict": true}
+}

@@ -78,6 +78,10 @@ class OccupancyEngine:
             if cfg.get("short_window"):
                 from .short_window import duty_forecast
                 short[source] = duty_forecast(vals, horizon_steps, prior, times=tvals)
+                if cfg.get("radio_model"):
+                    from .radio import predict_radio
+                    short[source] = predict_radio(
+                        "occupancy",vals,tvals,short[source],cfg["radio_model"],warnings)
                 if cfg.get("selector"):
                     from .selection import adjust_series
                     short[source] = adjust_series("occupancy", vals, short[source], cfg["selector"])

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -214,4 +215,22 @@ def load_config(path: str | Path | None = None) -> Config:
         if not isinstance(data, dict):
             raise ValueError("config root must be a JSON object")
         source = str(p)
+        if "selectors" in data:
+            spec = data["selectors"]
+            try:
+                raw = (p.parent / spec["file"]).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
+                    raise ValueError("weight hash mismatch")
+                weights = json.loads(raw)
+                tasks = spec["tasks"]
+                if not tasks or not set(tasks) <= {"field", "occupancy", "track"}:
+                    raise ValueError("invalid selector tasks")
+                if not all(weights[task]["trees"] for task in tasks):
+                    raise ValueError("empty selector")
+                for task in tasks:
+                    key = "gain_model" if task == "track" else "radio_model"
+                    data.setdefault(task, {})[key] = weights[task]
+                spec["loaded"] = True
+            except (OSError, TypeError, KeyError, ValueError) as exc:
+                data["selectors"] = {"loaded": False, "warning": f"selectors unavailable: {exc}"}
     return Config(data, source=source).validate()

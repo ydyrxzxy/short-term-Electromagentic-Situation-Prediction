@@ -1,0 +1,13 @@
+{
+  "engine_version": "ctp3-1.0.0-experimental",
+  "selectors": {
+    "file": "v1_selectors.json",
+    "sha256": "ea649da6925cecdc1e88ca147b93193c98907ee862a4524e39354115ed41336c",
+    "tasks": ["field", "occupancy", "track"]
+  },
+  "field": {"short_window": true},
+  "occupancy": {"short_window": true},
+  "track": {"short_window": true, "max_age_s": 600, "adaptive": true, "validate_motion": true},
+  "service": {"grid_step_m": 10, "official_field_unit": "dBV/m"},
+  "submission": {"profile": "official", "strict": true}
+}

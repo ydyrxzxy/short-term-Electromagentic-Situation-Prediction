@@ -69,9 +69,12 @@ class TrackEngine:
             from .short_window import shared_dwell
             max_speed = float(cfg["max_speed_mps"])
             active = []
+            unfiltered = {}
             for tid, rows in by_id.items():
                 pts = sorted((r for r in rows if (origin - r.t_utc).total_seconds() <= 600),
                              key=lambda r: r.t_utc)
+                if cfg.get("validate_motion"):
+                    unfiltered[tid] = pts
                 by_id[tid] = _resolve_fixes(pts, max_speed)
             # Compare simultaneous changes before filtering individual spikes.
             handoffs = _confirmed_site_changes(by_id, max_speed)
@@ -90,7 +93,9 @@ class TrackEngine:
             if cfg.get("short_window"):
                 output.append(_short_track(tid, pts, origin, step_s, horizon_s,
                                            max_speed, hub, handoffs.get(tid),
-                                           cfg.get("selector"), candidate_log))
+                                           cfg.get("selector"), candidate_log,
+                                           cfg.get("adaptive", False), cfg.get("gain_model"),
+                                           warnings, unfiltered.get(tid)))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -267,7 +272,8 @@ def _confirmed_site_changes(by_id, max_speed):
 
 
 def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at=None,
-                 selector=None, candidate_log=None):
+                 selector=None, candidate_log=None, adaptive=False, gain_model=None, warnings=None,
+                 unfiltered=None):
     from .short_window import motion_forecast
     if changed_at is not None:
         pts = [p for p in pts if p.t_utc >= changed_at]
@@ -278,7 +284,22 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
     path, basis = motion_forecast(times, xy, offsets, max_speed, hub)
     if changed_at is not None:
         basis = "confirmed_site_change"
-    if (selector or candidate_log is not None) and step_s == 5 and horizon_s == 300:
+    if adaptive and step_s == 5 and horizon_s == 300 and changed_at is None:
+        from .adaptive import forecast
+        try:
+            history = None
+            if unfiltered is not None:
+                history = ([(p.t_utc-origin).total_seconds() for p in unfiltered],
+                           [(p.east_m,p.north_m) for p in unfiltered])
+            candidate, chosen = forecast(times, xy, path, max_speed, gain_model, history=history)
+            if not np.isfinite(candidate).all():
+                raise ValueError("non-finite motion forecast")
+            if chosen != "baseline":
+                path, basis = candidate, chosen
+        except (KeyError, TypeError, ValueError, IndexError, ArithmeticError, np.linalg.LinAlgError) as exc:
+            if warnings is not None:
+                warnings.append(f"{tid}: adaptive motion unavailable ({exc}), using short-window path")
+    elif (selector or candidate_log is not None) and step_s == 5 and horizon_s == 300:
         from .selection import guarded_motion, motion_choices, select
         extended = bool(selector and selector.get("extended"))
         choices = motion_choices(times, xy, offsets, path, max_speed, extended=extended,
@@ -294,14 +315,18 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
     confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
     heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
     altitude = float(np.median(heights)) if heights else None
-    def point(stamp, x, y):
+    altitudes = [altitude]*len(offsets)
+    if adaptive and heights:
+        from .adaptive import vertical
+        altitudes = vertical(times, [p.up_m for p in pts], offsets, altitude)
+    def point(stamp, x, y, z):
         return {"t_utc": to_iso(stamp), "east_m": round(float(x), 6),
-                "north_m": round(float(y), 6), "up_m": last.up_m if stamp == last.t_utc else altitude, "conf": confidence}
+                "north_m": round(float(y), 6), "up_m": z, "conf": confidence}
     return {
         "trajectory_id": tid, "source_id": last.source_id,
         "basis": basis, "confidence": confidence,
-        "last_observed": point(last.t_utc, *xy[-1]),
-        "points": [point(origin + timedelta(seconds=s), *p) for s, p in zip(offsets, path)],
+        "last_observed": point(last.t_utc, *xy[-1], last.up_m),
+        "points": [point(origin + timedelta(seconds=s), *p, z) for s, p, z in zip(offsets, path, altitudes)],
         "quality": "ok" if len(pts) > 4 else "low_history",
     }
 

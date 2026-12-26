@@ -21,8 +21,8 @@ def pack(directory: Path, history: Path, expected_tracks: int):
     if channels.keys() != _channel_map(read_json(history/"occupancy.json"), "history").keys():
         raise ValueError("source list mismatch")
     if len(tracks) != expected_tracks or any(
-        abs(t["points"][-1][0] - t["points"][0][0] - 300.) > 1e-6 for t in tracks
-    ):
+        len(t["points"]) != 61 or any(abs(pt[0]-t["points"][0][0]-5*i)>1.e-6
+                                      for i,pt in enumerate(t["points"])) for t in tracks):
         raise ValueError("missing track or incomplete five-minute forecast")
     root = directory.parent
     with ZipFile(root/"task3.zip", "x", compression=ZIP_DEFLATED) as z:

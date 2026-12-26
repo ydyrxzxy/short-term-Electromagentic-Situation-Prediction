@@ -20,7 +20,7 @@ from ctp3.schema import CanonicalDataset, TrackRecord
 TASKS = ("field", "occupancy", "track")
 DEVICES = {"33", "42", "43", "52", "54"}
 EXTERNAL = {"45", "46", "47", "48", "49", "53"}
-CONFIG = ROOT / "configs/official_pipeline.json"
+CONFIG = ROOT / "configs/baseline_081.json"
 START = {**STARTS, **extra_windows()}
 
 

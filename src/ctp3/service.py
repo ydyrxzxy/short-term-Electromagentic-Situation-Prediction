@@ -121,6 +121,9 @@ def run_predict(
     model_metadata: dict[str, Any] = {}
     disabled_models: list[str] = []
     model_notes: list[str] = []
+    if cfg.get("selectors.warning"):
+        disabled_models.append("selectors")
+        model_notes.append(cfg.get("selectors.warning"))
     for task in ("field", "occupancy", "track"):
         model_path = cfg.get(f"{task}.model_path") or ""
         if model_path:
@@ -211,7 +214,7 @@ def run_predict(
         "field": field_result.get("method", "fallback"),
         "occupancy": occ_result.get("method", "fallback"),
         "track": track_result.get("method", "fallback"),
-        "baseline": "legacy-compatible fallback remains available; configured checkpoints add learned residuals",
+        "baseline": "short-window" if cfg.get("track.short_window") else "legacy",
     }
     field_blocks = field_result.get("blocks", [])
     occ_blocks = occ_result.get("blocks", [])
@@ -253,6 +256,9 @@ def run_predict(
     input_hash = input_fingerprint(input_files) if input_files else {"files": [], "hash": ""}
     model_versions: dict[str, str] = {}
     model_hashes: dict[str, str] = {}
+    if cfg.get("selectors.loaded"):
+        model_versions["selectors"] = cfg.get("selectors.file")
+        model_hashes["selectors"] = cfg.get("selectors.sha256")
     for task in ("field", "occupancy", "track"):
         model_path = cfg.get(f"{task}.model_path") or ""
         model_versions[task] = str(model_path)
@@ -263,6 +269,7 @@ def run_predict(
         "schema_version": 1,
         "engine_version": cfg.get("engine_version", "ctp3"),
         "model_versions": model_versions,
+        "selector_tasks": cfg.get("selectors.tasks", []) if cfg.get("selectors.loaded") else [],
         "model_hashes": model_hashes,
         "calibration_id": str(cfg.get("field.calibration_path") or "none"),
         "field_unit_status": predictions["unit_status"],
@@ -277,7 +284,8 @@ def run_predict(
         "input_hash": input_hash.get("hash", ""),
         "model_hashes_unavailable": not bool(model_hashes),
         "warnings": predictions["warnings"],
-        "fallback_used": _actual_fallback_used(field_result, occ_result, track_result),
+        "fallback_used": bool(cfg.get("selectors.warning")) or _actual_fallback_used(
+            field_result, occ_result, track_result),
         "disabled_models": sorted(disabled_models),
         "model_notes": model_notes,
         "created_at": to_iso(datetime.now(timezone.utc)),

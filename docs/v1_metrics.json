@@ -1,0 +1,977 @@
+{
+  "version": "1.0.0",
+  "kind": "Development data and simulated tests only. Radio values are proxies. RTK is horizontal.",
+  "weights": {
+    "selectors": "ea649da6925cecdc1e88ca147b93193c98907ee862a4524e39354115ed41336c"
+  },
+  "motion_training": {
+    "real_series": 10,
+    "cuts": 45,
+    "simulated": 14000,
+    "eligible": 4059,
+    "sklearn": "1.6.1",
+    "numpy": "2.2.6"
+  },
+  "radio_training": {
+    "field": 9226,
+    "occupancy": 9218
+  },
+  "replay": {
+    "train": {
+      "field": {
+        "baseline": {
+          "points": 399,
+          "series": 82,
+          "missing": 0,
+          "mae_observed": 0.5272,
+          "full_rate": 1.0,
+          "score_fraction": 1.0,
+          "score": 10.0
+        },
+        "trained": {
+          "points": 399,
+          "series": 82,
+          "missing": 0,
+          "mae_observed": 0.5272,
+          "full_rate": 1.0,
+          "score_fraction": 1.0,
+          "score": 10.0
+        },
+        "simple": {
+          "points": 399,
+          "series": 82,
+          "missing": 0,
+          "mae_observed": 0.6013,
+          "full_rate": 0.99499,
+          "score_fraction": 0.99749,
+          "score": 9.9749
+        }
+      },
+      "occupancy": {
+        "baseline": {
+          "points": 15,
+          "series": 15,
+          "missing": 0,
+          "mae_observed": 1.5704,
+          "full_rate": 0.93333,
+          "score_fraction": 0.93333,
+          "score": 4.66665
+        },
+        "trained": {
+          "points": 15,
+          "series": 15,
+          "missing": 0,
+          "mae_observed": 1.5651,
+          "full_rate": 0.93333,
+          "score_fraction": 0.93333,
+          "score": 4.66665
+        },
+        "simple": {
+          "points": 15,
+          "series": 15,
+          "missing": 0,
+          "mae_observed": 2.0198,
+          "full_rate": 0.86667,
+          "score_fraction": 0.90667,
+          "score": 4.53335
+        }
+      },
+      "track": {
+        "baseline": {
+          "points": 12324,
+          "series": 48,
+          "missing": 784,
+          "mae_observed": 47.0719,
+          "full_rate": 0.83488,
+          "score_fraction": 0.82167,
+          "score": 4.10835,
+          "over_300m": 502
+        },
+        "trained": {
+          "points": 12324,
+          "series": 48,
+          "missing": 784,
+          "mae_observed": 47.0719,
+          "full_rate": 0.83488,
+          "score_fraction": 0.82167,
+          "score": 4.10835,
+          "over_300m": 502
+        },
+        "simple": {
+          "points": 12324,
+          "series": 48,
+          "missing": 784,
+          "mae_observed": 78.4977,
+          "full_rate": 0.76696,
+          "score_fraction": 0.76771,
+          "score": 3.83855,
+          "over_300m": 1122
+        }
+      }
+    },
+    "date": {
+      "field": {
+        "baseline": {
+          "points": 278,
+          "series": 57,
+          "missing": 0,
+          "mae_observed": 0.4635,
+          "full_rate": 0.9964,
+          "score_fraction": 0.9982,
+          "score": 9.982
+        },
+        "trained": {
+          "points": 278,
+          "series": 57,
+          "missing": 0,
+          "mae_observed": 0.4635,
+          "full_rate": 0.9964,
+          "score_fraction": 0.9982,
+          "score": 9.982
+        },
+        "simple": {
+          "points": 278,
+          "series": 57,
+          "missing": 0,
+          "mae_observed": 0.4814,
+          "full_rate": 0.98921,
+          "score_fraction": 0.9946,
+          "score": 9.946
+        }
+      },
+      "occupancy": {
+        "baseline": {
+          "points": 8,
+          "series": 8,
+          "missing": 0,
+          "mae_observed": 1.3554,
+          "full_rate": 1.0,
+          "score_fraction": 1.0,
+          "score": 5.0
+        },
+        "trained": {
+          "points": 8,
+          "series": 8,
+          "missing": 0,
+          "mae_observed": 1.3554,
+          "full_rate": 1.0,
+          "score_fraction": 1.0,
+          "score": 5.0
+        },
+        "simple": {
+          "points": 8,
+          "series": 8,
+          "missing": 0,
+          "mae_observed": 6.6937,
+          "full_rate": 0.375,
+          "score_fraction": 0.525,
+          "score": 2.625
+        }
+      },
+      "track": {
+        "baseline": {
+          "points": 5735,
+          "series": 21,
+          "missing": 172,
+          "mae_observed": 62.0519,
+          "full_rate": 0.83313,
+          "score_fraction": 0.84,
+          "score": 4.2,
+          "over_300m": 220
+        },
+        "trained": {
+          "points": 5735,
+          "series": 21,
+          "missing": 172,
+          "mae_observed": 62.0519,
+          "full_rate": 0.83313,
+          "score_fraction": 0.84,
+          "score": 4.2,
+          "over_300m": 220
+        },
+        "simple": {
+          "points": 5735,
+          "series": 21,
+          "missing": 172,
+          "mae_observed": 259.1265,
+          "full_rate": 0.53793,
+          "score_fraction": 0.57286,
+          "score": 2.8643,
+          "over_300m": 1674
+        }
+      }
+    },
+    "device": {
+      "track": {
+        "baseline": {
+          "points": 24733,
+          "series": 87,
+          "missing": 569,
+          "mae_observed": 70.966,
+          "full_rate": 0.86201,
+          "score_fraction": 0.86115,
+          "score": 4.30575,
+          "over_300m": 2105
+        },
+        "trained": {
+          "points": 24733,
+          "series": 87,
+          "missing": 569,
+          "mae_observed": 67.5066,
+          "full_rate": 0.86548,
+          "score_fraction": 0.86908,
+          "score": 4.3454,
+          "over_300m": 1884
+        },
+        "simple": {
+          "points": 24733,
+          "series": 87,
+          "missing": 569,
+          "mae_observed": 68.6189,
+          "full_rate": 0.85974,
+          "score_fraction": 0.86322,
+          "score": 4.3161,
+          "over_300m": 2027
+        }
+      }
+    },
+    "device_date": {
+      "track": {
+        "baseline": {
+          "points": 7429,
+          "series": 26,
+          "missing": 53,
+          "mae_observed": 72.2143,
+          "full_rate": 0.90874,
+          "score_fraction": 0.90077,
+          "score": 4.50385,
+          "over_300m": 420
+        },
+        "trained": {
+          "points": 7429,
+          "series": 26,
+          "missing": 53,
+          "mae_observed": 72.2143,
+          "full_rate": 0.90874,
+          "score_fraction": 0.90077,
+          "score": 4.50385,
+          "over_300m": 420
+        },
+        "simple": {
+          "points": 7429,
+          "series": 26,
+          "missing": 53,
+          "mae_observed": 71.1618,
+          "full_rate": 0.90874,
+          "score_fraction": 0.90115,
+          "score": 4.50575,
+          "over_300m": 419
+        }
+      }
+    },
+    "original": {
+      "track": {
+        "baseline": {
+          "points": 10052,
+          "series": 40,
+          "missing": 749,
+          "mae_observed": 31.3008,
+          "full_rate": 0.87256,
+          "score_fraction": 0.80975,
+          "score": 4.04875,
+          "over_300m": 362
+        },
+        "trained": {
+          "points": 10052,
+          "series": 40,
+          "missing": 749,
+          "mae_observed": 31.3008,
+          "full_rate": 0.87256,
+          "score_fraction": 0.80975,
+          "score": 4.04875,
+          "over_300m": 362
+        },
+        "simple": {
+          "points": 10052,
+          "series": 40,
+          "missing": 749,
+          "mae_observed": 31.9454,
+          "full_rate": 0.84749,
+          "score_fraction": 0.80425,
+          "score": 4.02125,
+          "over_300m": 361
+        }
+      }
+    },
+    "other": {
+      "track": {
+        "baseline": {
+          "points": 22416,
+          "series": 79,
+          "missing": 220,
+          "mae_observed": 51.8395,
+          "full_rate": 0.91765,
+          "score_fraction": 0.9038,
+          "score": 4.519,
+          "over_300m": 1312
+        },
+        "trained": {
+          "points": 22416,
+          "series": 79,
+          "missing": 220,
+          "mae_observed": 51.8395,
+          "full_rate": 0.91765,
+          "score_fraction": 0.9038,
+          "score": 4.519,
+          "over_300m": 1312
+        },
+        "simple": {
+          "points": 22416,
+          "series": 79,
+          "missing": 220,
+          "mae_observed": 51.7392,
+          "full_rate": 0.91765,
+          "score_fraction": 0.9038,
+          "score": 4.519,
+          "over_300m": 1312
+        }
+      }
+    },
+    "other_plan": {
+      "track": {
+        "baseline": {
+          "points": 9746,
+          "series": 34,
+          "missing": 402,
+          "mae_observed": 117.385,
+          "full_rate": 0.76965,
+          "score_fraction": 0.79235,
+          "score": 3.96175,
+          "over_300m": 1213
+        },
+        "trained": {
+          "points": 9746,
+          "series": 34,
+          "missing": 402,
+          "mae_observed": 108.4389,
+          "full_rate": 0.77847,
+          "score_fraction": 0.81265,
+          "score": 4.06325,
+          "over_300m": 992
+        },
+        "simple": {
+          "points": 9746,
+          "series": 34,
+          "missing": 402,
+          "mae_observed": 110.7229,
+          "full_rate": 0.7639,
+          "score_fraction": 0.79794,
+          "score": 3.9897,
+          "over_300m": 1134
+        }
+      }
+    },
+    "trials": {
+      "field": {
+        "baseline": {
+          "points": 677,
+          "series": 139,
+          "missing": 0,
+          "mae_observed": 0.5011,
+          "full_rate": 0.99852,
+          "score_fraction": 0.99926,
+          "score": 9.9926
+        },
+        "trained": {
+          "points": 677,
+          "series": 139,
+          "missing": 0,
+          "mae_observed": 0.5011,
+          "full_rate": 0.99852,
+          "score_fraction": 0.99926,
+          "score": 9.9926
+        },
+        "simple": {
+          "points": 677,
+          "series": 139,
+          "missing": 0,
+          "mae_observed": 0.5521,
+          "full_rate": 0.99261,
+          "score_fraction": 0.99631,
+          "score": 9.9631
+        }
+      },
+      "occupancy": {
+        "baseline": {
+          "points": 23,
+          "series": 23,
+          "missing": 0,
+          "mae_observed": 1.4956,
+          "full_rate": 0.95652,
+          "score_fraction": 0.95652,
+          "score": 4.7826
+        },
+        "trained": {
+          "points": 23,
+          "series": 23,
+          "missing": 0,
+          "mae_observed": 1.4921,
+          "full_rate": 0.95652,
+          "score_fraction": 0.95652,
+          "score": 4.7826
+        },
+        "simple": {
+          "points": 23,
+          "series": 23,
+          "missing": 0,
+          "mae_observed": 3.6455,
+          "full_rate": 0.69565,
+          "score_fraction": 0.77391,
+          "score": 3.86955
+        }
+      },
+      "track": {
+        "baseline": {
+          "points": 8007,
+          "series": 29,
+          "missing": 207,
+          "mae_observed": 76.5657,
+          "full_rate": 0.78631,
+          "score_fraction": 0.85138,
+          "score": 4.2569,
+          "over_300m": 360
+        },
+        "trained": {
+          "points": 8007,
+          "series": 29,
+          "missing": 207,
+          "mae_observed": 76.5657,
+          "full_rate": 0.78631,
+          "score_fraction": 0.85138,
+          "score": 4.2569,
+          "over_300m": 360
+        },
+        "simple": {
+          "points": 8007,
+          "series": 29,
+          "missing": 207,
+          "mae_observed": 262.8457,
+          "full_rate": 0.50181,
+          "score_fraction": 0.57621,
+          "score": 2.88105,
+          "over_300m": 2435
+        }
+      }
+    }
+  },
+  "motion_simulated": {
+    "rest": {
+      "n": 200,
+      "baseline": 4.995831,
+      "candidate": 4.995831,
+      "wins": 0,
+      "losses": 0,
+      "p10": [
+        5.0,
+        5.0
+      ]
+    },
+    "linear": {
+      "n": 200,
+      "baseline": 1.967451,
+      "candidate": 2.653104,
+      "wins": 39,
+      "losses": 2,
+      "p10": [
+        0.0,
+        0.0
+      ]
+    },
+    "stop": {
+      "n": 200,
+      "baseline": 2.424877,
+      "candidate": 2.662283,
+      "wins": 24,
+      "losses": 0,
+      "p10": [
+        0.027941,
+        0.028744
+      ]
+    },
+    "return": {
+      "n": 200,
+      "baseline": 2.791378,
+      "candidate": 2.788723,
+      "wins": 5,
+      "losses": 6,
+      "p10": [
+        0.302958,
+        0.302958
+      ]
+    },
+    "lap": {
+      "n": 200,
+      "baseline": 3.966091,
+      "candidate": 3.968026,
+      "wins": 1,
+      "losses": 0,
+      "p10": [
+        0.672287,
+        0.672287
+      ]
+    },
+    "wander": {
+      "n": 200,
+      "baseline": 0.78267,
+      "candidate": 0.893846,
+      "wins": 31,
+      "losses": 5,
+      "p10": [
+        0.014677,
+        0.014677
+      ]
+    },
+    "depart": {
+      "n": 200,
+      "baseline": 1.345374,
+      "candidate": 1.485922,
+      "wins": 23,
+      "losses": 1,
+      "p10": [
+        0.041448,
+        0.041448
+      ]
+    },
+    "pause": {
+      "n": 200,
+      "baseline": 0.901695,
+      "candidate": 1.32408,
+      "wins": 40,
+      "losses": 1,
+      "p10": [
+        0.003397,
+        0.003397
+      ]
+    },
+    "arrive": {
+      "n": 200,
+      "baseline": 3.749017,
+      "candidate": 3.753968,
+      "wins": 1,
+      "losses": 0,
+      "p10": [
+        0.055839,
+        0.055839
+      ]
+    },
+    "switch": {
+      "n": 200,
+      "baseline": 2.762369,
+      "candidate": 2.762369,
+      "wins": 0,
+      "losses": 0,
+      "p10": [
+        0.043053,
+        0.043053
+      ]
+    },
+    "interrupted": {
+      "n": 200,
+      "baseline": 1.453391,
+      "candidate": 1.452239,
+      "wins": 0,
+      "losses": 1,
+      "p10": [
+        0.054954,
+        0.054954
+      ]
+    },
+    "switch_move": {
+      "n": 200,
+      "baseline": 0.307953,
+      "candidate": 0.313896,
+      "wins": 1,
+      "losses": 1,
+      "p10": [
+        0.0,
+        0.0
+      ]
+    },
+    "station": {
+      "n": 200,
+      "baseline": 4.98553,
+      "candidate": 4.98553,
+      "wins": 0,
+      "losses": 0,
+      "p10": [
+        5.0,
+        5.0
+      ]
+    },
+    "turn": {
+      "n": 200,
+      "baseline": 1.099199,
+      "candidate": 1.643679,
+      "wins": 43,
+      "losses": 3,
+      "p10": [
+        0.002518,
+        0.002518
+      ]
+    },
+    "ellipse": {
+      "n": 200,
+      "baseline": 3.961482,
+      "candidate": 3.961482,
+      "wins": 0,
+      "losses": 0,
+      "p10": [
+        0.914476,
+        0.914476
+      ]
+    },
+    "all": {
+      "n": 3000,
+      "baseline": 2.499621,
+      "candidate": 2.642999,
+      "wins": 208,
+      "losses": 20,
+      "p10": [
+        0.034213,
+        0.034907
+      ]
+    }
+  },
+  "radio_day29": {
+    "field": {
+      "29_0830": {
+        "n": 238,
+        "baseline": 9.60084,
+        "candidate": 9.60084,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          8.0,
+          8.0
+        ]
+      },
+      "29_0845": {
+        "n": 343,
+        "baseline": 9.784257,
+        "candidate": 9.784257,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          10.0,
+          10.0
+        ]
+      },
+      "29_0900": {
+        "n": 329,
+        "baseline": 9.726444,
+        "candidate": 9.726444,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          10.0,
+          10.0
+        ]
+      },
+      "29_0915": {
+        "n": 341,
+        "baseline": 9.741935,
+        "candidate": 9.741935,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          10.0,
+          10.0
+        ]
+      },
+      "29_0930": {
+        "n": 338,
+        "baseline": 9.713018,
+        "candidate": 9.713018,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          10.0,
+          10.0
+        ]
+      },
+      "29_0955": {
+        "n": 382,
+        "baseline": 9.71466,
+        "candidate": 9.71466,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          9.0,
+          9.0
+        ]
+      },
+      "29_1015": {
+        "n": 107,
+        "baseline": 9.476636,
+        "candidate": 9.476636,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          8.0,
+          8.0
+        ]
+      },
+      "all": {
+        "n": 2078,
+        "baseline": 9.70693,
+        "candidate": 9.70693,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          10.0,
+          10.0
+        ]
+      },
+      "paired_by_trial_bootstrap95": [
+        0.0,
+        0.0
+      ]
+    },
+    "occupancy": {
+      "29_0830": {
+        "n": 238,
+        "baseline": 4.168067,
+        "candidate": 4.168067,
+        "wins": 3,
+        "losses": 3,
+        "p10": [
+          1.0,
+          1.0
+        ]
+      },
+      "29_0845": {
+        "n": 343,
+        "baseline": 4.198251,
+        "candidate": 4.218659,
+        "wins": 4,
+        "losses": 0,
+        "p10": [
+          1.0,
+          1.0
+        ]
+      },
+      "29_0900": {
+        "n": 329,
+        "baseline": 4.112462,
+        "candidate": 4.112462,
+        "wins": 4,
+        "losses": 3,
+        "p10": [
+          1.0,
+          1.0
+        ]
+      },
+      "29_0915": {
+        "n": 341,
+        "baseline": 4.252199,
+        "candidate": 4.231672,
+        "wins": 1,
+        "losses": 5,
+        "p10": [
+          1.0,
+          1.0
+        ]
+      },
+      "29_0930": {
+        "n": 338,
+        "baseline": 4.275148,
+        "candidate": 4.295858,
+        "wins": 5,
+        "losses": 1,
+        "p10": [
+          1.0,
+          1.0
+        ]
+      },
+      "29_0955": {
+        "n": 382,
+        "baseline": 4.311518,
+        "candidate": 4.327225,
+        "wins": 5,
+        "losses": 3,
+        "p10": [
+          1.0,
+          1.0
+        ]
+      },
+      "29_1015": {
+        "n": 107,
+        "baseline": 3.700935,
+        "candidate": 3.700935,
+        "wins": 0,
+        "losses": 0,
+        "p10": [
+          0.0,
+          0.0
+        ]
+      },
+      "all": {
+        "n": 2078,
+        "baseline": 4.197786,
+        "candidate": 4.204042,
+        "wins": 22,
+        "losses": 15,
+        "p10": [
+          1.0,
+          1.0
+        ]
+      },
+      "paired_by_trial_bootstrap95": [
+        -0.006519,
+        0.01626
+      ]
+    }
+  },
+  "stress": {
+    "original": {
+      "n": 134,
+      "baseline": 4.327982,
+      "candidate": 4.353709,
+      "wins": 1,
+      "losses": 0,
+      "p10": [
+        1.933169,
+        2.910851
+      ]
+    },
+    "early": {
+      "n": 134,
+      "baseline": 4.139959,
+      "candidate": 4.139959,
+      "wins": 0,
+      "losses": 0,
+      "p10": [
+        0.968483,
+        0.968483
+      ]
+    },
+    "random_loss": {
+      "n": 134,
+      "baseline": 4.3214,
+      "candidate": 4.347127,
+      "wins": 1,
+      "losses": 0,
+      "p10": [
+        1.933169,
+        2.871397
+      ]
+    },
+    "stale": {
+      "n": 134,
+      "baseline": 4.066485,
+      "candidate": 4.066485,
+      "wins": 0,
+      "losses": 0,
+      "p10": [
+        1.043452,
+        1.043452
+      ]
+    },
+    "noise": {
+      "n": 134,
+      "baseline": 4.209029,
+      "candidate": 4.209029,
+      "wins": 0,
+      "losses": 0,
+      "p10": [
+        1.33,
+        1.33
+      ]
+    },
+    "spikes": {
+      "n": 134,
+      "baseline": 4.246089,
+      "candidate": 4.271817,
+      "wins": 1,
+      "losses": 0,
+      "p10": [
+        1.325087,
+        1.505203
+      ]
+    },
+    "sparse": {
+      "n": 134,
+      "baseline": 4.133732,
+      "candidate": 4.137383,
+      "wins": 1,
+      "losses": 0,
+      "p10": [
+        1.300777,
+        1.300777
+      ]
+    }
+  },
+  "summary_prior_excluded": {
+    "source": "ddb5bd0db09503b4709ae480462a93b036806ff648f00ee7826c153baa431484",
+    "train": 9218,
+    "channel29": {
+      "n": 2078,
+      "baseline": 4.198749,
+      "trained": 4.203561,
+      "wins": 18,
+      "losses": 15,
+      "mae_before": 2.563955,
+      "mae_after": 2.562541
+    },
+    "per_source": {
+      "n": 23,
+      "baseline": 3.869565,
+      "trained": 3.869565,
+      "wins": 1,
+      "losses": 1,
+      "mae_before": 3.645534,
+      "mae_after": 3.661387
+    },
+    "per_source29": {
+      "n": 8,
+      "baseline": 2.625,
+      "trained": 2.375,
+      "wins": 0,
+      "losses": 1,
+      "mae_before": 6.693732,
+      "mae_after": 6.780428
+    }
+  },
+  "windows_demo": {
+    "n": 20,
+    "mean": 0.393045,
+    "p95": 0.413623,
+    "worst": 0.415193
+  },
+  "rehearsal": {
+    "summary": {
+      "cases": 8,
+      "p10": 16.967945,
+      "worst": 16.27085,
+      "mean": 18.179488,
+      "pooled": 18.2566,
+      "tasks": {
+        "field": 10.0,
+        "occupancy": 3.86955,
+        "track": 4.38705
+      }
+    },
+    "minutes": {
+      "cases": 8,
+      "p10": 17.73835,
+      "worst": 17.28335,
+      "mean": 19.137819,
+      "pooled": 19.16965,
+      "tasks": {
+        "field": 10.0,
+        "occupancy": 4.7826,
+        "track": 4.38705
+      }
+    }
+  }
+}

@@ -112,6 +112,10 @@ class FieldEngine:
             if cfg.get("short_window") and s and s.values:
                 from .short_window import field_forecast
                 short[target.cell_id] = field_forecast(s.values, horizon_steps)
+                if cfg.get("radio_model"):
+                    from .radio import predict_radio
+                    short[target.cell_id] = predict_radio(
+                        "field",s.values,s.times,short[target.cell_id],cfg["radio_model"],warnings)
                 if cfg.get("selector"):
                     from .selection import adjust_series
                     short[target.cell_id] = adjust_series(

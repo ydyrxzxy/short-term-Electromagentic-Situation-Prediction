@@ -1,4 +1,4 @@
-"""Create a source distribution using an allowlist. Never include raw data or weights."""
+"""Bundle the competition runner, published selectors and optional format sample."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 import argparse
@@ -10,6 +10,15 @@ def bundle(output, sample=None, metrics=None):
     output.parent.mkdir(parents=True, exist_ok=True)
     paths = ["engine/launch.py", "run_task3.cmd", "requirements.txt",
              "configs/official_pipeline.json", "configs/real_pipeline.json",
+             "configs/robust_v1.json", "configs/performance_v1.json",
+             "configs/baseline_081.json", "configs/v1_selectors.json",
+             "docs/13_task3_verification.md", "docs/16_selector_training.md",
+             "docs/17_v1_release.md", "docs/v1_metrics.json", "requirements-training.txt",
+             "scripts/train_selectors.py", "scripts/validate_selectors.py",
+             "scripts/train_motion.py", "scripts/check_motion_guard.py",
+             "scripts/train_v1.py", "scripts/train_radio.py", "scripts/radio_windows.py",
+             "scripts/assemble_v1.py", "scripts/verify_v1.py", "scripts/measure_release.py",
+             "scripts/rehearse_v1.py", "scripts/stress_v1.py", "scripts/fit_summary.py",
              "configs/real_neural.json", "baseline/source4.py",
              "scripts/suizhou_samples.py", "scripts/replay_trials.py",
              "scripts/bundle_task3.py", "scripts/make_synthetic.py",
@@ -19,7 +28,7 @@ def bundle(output, sample=None, metrics=None):
     with ZipFile(output, "x", compression=ZIP_DEFLATED) as z:
         for name in paths:
             z.write(ROOT/name, name)
-        guide = ROOT/"docs/13_task3_verification.md"
+        guide = ROOT/"docs/17_v1_release.md"
         z.write(guide if guide.is_file() else ROOT/"README.md", "README.md")
         if metrics:
             z.write(metrics, "verification/metrics.json")
