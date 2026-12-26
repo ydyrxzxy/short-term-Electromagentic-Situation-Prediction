@@ -14,6 +14,7 @@ COMPETITION_PROFILES = {
     "baseline": "baseline_081.json",
     "v11": "challenger_v11.json",
     "rc2": "challenger_rc2.json",
+    "rc3": "challenger_rc3.json",
 }
 
 
@@ -256,19 +257,24 @@ def load_config(path: str | Path | None = None) -> Config:
                 spec["loaded"] = True
             except (OSError, TypeError, KeyError, ValueError) as exc:
                 data["selectors"] = {"loaded": False, "warning": f"selectors unavailable: {exc}"}
-        for stage, param in (("refinement","refinement_model"), ("near_term","near_model")):
+        for stage, param in (("refinement","refinement_model"), ("near_term","near_model"),
+                             ("recovery","recovery_model")):
             if stage not in data:
                 continue
             if stage == "refinement":
                 from .engines.refinement import ACTIONS
-            else:
+            elif stage == "near_term":
                 from .engines.near_term import ACTIONS
+            else:
+                from .engines.recovery import ACTIONS
             spec = data[stage]
             try:
                 if not data.get("selectors", {}).get("loaded") or "track" not in data["selectors"]["tasks"]:
                     raise ValueError("refinement requires the V1.0 trajectory selector")
                 if stage == "near_term" and not data.get("refinement",{}).get("loaded"):
                     raise ValueError("near-term correction requires RC1")
+                if stage == "recovery" and not data.get("near_term",{}).get("loaded"):
+                    raise ValueError("recovery requires RC2")
                 raw = (p.parent / spec["file"]).read_bytes()
                 if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
                     raise ValueError(f"{stage} weight hash mismatch")

@@ -22,7 +22,7 @@ class TrackEngine:
         self.scale_m = float(scale_m)
 
     def predict(self, origin: datetime, *, horizon_steps: int = 5, candidate_log=None,
-                refinement_log=None, near_log=None) -> dict[str, Any]:
+                refinement_log=None, near_log=None, recovery_log=None) -> dict[str, Any]:
         cfg = self.config.section("track")
         step_s = int(cfg["step_s"])
         horizon_s = int(horizon_steps) * 60
@@ -112,7 +112,8 @@ class TrackEngine:
                     unfiltered=unfiltered.get(tid), runtime_fallbacks=runtime_fallbacks,
                     max_accel=float(cfg["max_accel_mps2"]),
                     refinement=cfg.get("refinement_model"), refinement_log=refinement_log,
-                    near_model=cfg.get("near_model"), near_log=near_log))
+                    near_model=cfg.get("near_model"), near_log=near_log,
+                    recovery=cfg.get("recovery_model"), recovery_log=recovery_log))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -311,7 +312,8 @@ def _confirmed_site_changes(by_id, max_speed):
 def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at=None,
                  selector=None, candidate_log=None, adaptive=False, gain_model=None, warnings=None,
                  unfiltered=None, runtime_fallbacks=None, max_accel=3., refinement=None,
-                 refinement_log=None, near_model=None, near_log=None):
+                 refinement_log=None, near_model=None, near_log=None,
+                 recovery=None, recovery_log=None):
     from .short_window import motion_forecast
     if changed_at is not None:
         pts = [p for p in pts if p.t_utc >= changed_at]
@@ -371,6 +373,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
             basis = chosen if chosen == "revisited_site" else ("forest_" if extended else "ridge_") + chosen
     boundary = None
     rc1_basis = None
+    rc2_basis = None
     if adaptive and step_s == 5 and horizon_s == 300:
         from .adaptive import align_start
         path, boundary = align_start(times, xy, path, basis, max_speed, max_accel)
@@ -403,6 +406,27 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
                         path, basis = result
             except (KeyError, TypeError, ValueError, IndexError, ArithmeticError, np.linalg.LinAlgError) as exc:
                 record_failure(f"near-term correction unavailable ({exc}), retaining RC1 path")
+        if ((recovery or recovery_log is not None) and changed_at is None
+                and tid not in (runtime_fallbacks or [])):
+            anchor = np.asarray(xy[-1]) if boundary is None else boundary
+            if recovery_log is not None:
+                recovery_log[tid] = (np.column_stack([times, xy]), anchor, path, basis)
+            if recovery:
+                from . import recovery as motion_recovery
+                try:
+                    opts = motion_recovery.proposals(times,xy,anchor,path,basis,max_speed)
+                    choice = motion_recovery.choose(opts,recovery) if opts is not None else None
+                    if choice is None:
+                        from .turning import forecast as turn_forecast
+                        choice = turn_forecast(times,xy,basis,max_speed)
+                    if choice is None:
+                        choice = motion_recovery.previous_site(times,xy,path,basis,max_speed)
+                    if choice is not None:
+                        revised, action = choice
+                        rc2_basis = basis
+                        boundary, path, basis = revised[0], revised[1:], action
+                except (KeyError, TypeError, ValueError, IndexError, ArithmeticError, np.linalg.LinAlgError) as exc:
+                    record_failure(f"motion recovery unavailable ({exc}), retaining RC2 path")
     confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
     heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
     altitude = float(np.median(heights)) if heights else None
@@ -424,6 +448,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
         "trajectory_id": tid, "source_id": last.source_id,
         "basis": basis, "confidence": confidence,
         **({"rc1_basis": rc1_basis} if rc1_basis is not None else {}),
+        **({"rc2_basis": rc2_basis} if rc2_basis is not None else {}),
         "last_observed": point(last.t_utc, *xy[-1], last.up_m),
         **({"origin_estimate": point(origin, *boundary, last.up_m)} if boundary is not None else {}),
         "points": [point(origin + timedelta(seconds=s), *p, z) for s, p, z in zip(offsets, path, altitudes)],

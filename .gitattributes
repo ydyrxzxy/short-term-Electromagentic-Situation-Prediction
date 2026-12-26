@@ -4,3 +4,5 @@ configs/official_pipeline.json text eol=lf
 configs/challenger_v11.json text eol=lf
 configs/challenger_rc2.json text eol=lf
 configs/rc2_near.json text eol=lf
+configs/challenger_rc3.json text eol=lf
+configs/rc3_recovery.json text eol=lf

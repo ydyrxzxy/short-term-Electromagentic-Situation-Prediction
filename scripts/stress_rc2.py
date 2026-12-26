@@ -17,6 +17,12 @@ def corrupt(past, scenario, rng):
     a = past.copy()
     if scenario == "noise":
         a[:, 1:] += rng.normal(0, 10, (len(a), 2))
+    elif scenario in ("outage", "outage_noise"):
+        gap = rng.integers(45,241)
+        a = a[a[:,0] < 600-gap]
+        if scenario == "outage_noise":
+            a = a[rng.random(len(a)) < .8]
+            a[:,1:] += rng.normal(0,7,(len(a),2))
     elif scenario == "irregular":
         a = a[rng.random(len(a)) < .25]
         a[:, 1:] += np.cumsum(rng.normal(0, .8, (len(a), 2)), axis=0)
@@ -60,7 +66,7 @@ def repeat(job):
     return scenario, stats(rows)
 
 
-def run(data, reference, candidate, output, count, workers, seed):
+def run(data, reference, candidate, output, count, workers, seed, outages=False):
     if output.exists():
         raise FileExistsError(output)
     if count < 2:
@@ -70,7 +76,8 @@ def run(data, reference, candidate, output, count, workers, seed):
               if part != "train" and tracks]
     if not inputs:
         raise ValueError("no evaluation tracks")
-    jobs = [(name, seed + i) for name in SCENARIOS for i in range(count)]
+    scenarios = SCENARIOS + (("outage","outage_noise") if outages else ())
+    jobs = [(name, seed + i) for name in scenarios for i in range(count)]
     results = defaultdict(list)
     with Pool(workers, initializer=setup, initargs=(inputs, configs)) as pool:
         for name, row in pool.imap(repeat, jobs):
@@ -96,4 +103,5 @@ if __name__ == "__main__":
     ap.add_argument("--count", type=int, default=12)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=37000000)
+    ap.add_argument("--outages", action="store_true")
     run(**vars(ap.parse_args()))

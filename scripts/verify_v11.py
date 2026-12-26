@@ -8,6 +8,7 @@ import numpy as np
 
 from train_v11 import REFERENCE, FIRST_SEED
 from train_rc2 import FIRST_SEED as RC2_SEED
+from prepare_rc3 import FIRST_SEED as RC3_SEED
 from train_selectors import (TrackEngine, data_groups, history, load_config, read_json,
                              sha256_file, write_json)
 from train_motion import simulate
@@ -18,6 +19,44 @@ from stress_v1 import stress
 from verify_v1 import stats
 
 TRANSFER = ("curved", "intermittent", "varying_speed", "shuttle")
+CHALLENGE = ("slalom", "hairpin", "spiral", "late_change")
+BENDS = ("uneven_turn", "changing_turn")
+
+
+def challenge(seed,family):
+    """Independent route stress cases with clustered errors and delayed fixes."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(900.)
+    rate = rng.uniform(3,18)
+    phase = rng.uniform(0,2*np.pi)
+    theta = np.full(900,phase)
+    if family=="slalom":
+        theta += rng.uniform(.5,1.5)*np.sin(t/rng.uniform(9,45))
+    elif family=="hairpin":
+        leg = rng.uniform(100,230)
+        phase_t = (t + rng.uniform(0,leg))/leg
+        theta += np.pi*(np.floor(phase_t)+np.clip((phase_t%1-.85)/.15,0,1))
+    elif family=="spiral":
+        theta += np.cumsum(np.linspace(.05,.009,len(t))*rng.uniform(.7,1.5))
+    elif family in BENDS:
+        # Turn rates oscillate independently of speed, with no linear ramp.
+        rate *= 1+rng.uniform(.05,.35)*np.sin(t/rng.uniform(25,130)+phase)
+        direction = rng.choice([-1,1])
+        rate0 = rng.uniform(.014,.053)
+        change = rng.uniform(.08,.35) if family=="uneven_turn" else rng.uniform(.5,1.5)
+        theta += direction*np.cumsum(rate0*(1+change*np.cos(t/rng.uniform(40,180)+phase)))
+    elif family=="late_change":
+        # The future change is not identifiable from the history.
+        theta += rng.uniform(1.2,3.1)*np.clip((t-rng.integers(600,680))/12.,0,1)
+    else:
+        raise ValueError(family)
+    truth = np.cumsum(np.asarray(rate).reshape(-1,1)*np.column_stack([np.cos(theta),np.sin(theta)]),axis=0)
+    idx = np.arange(0,600-rng.integers(0,90))
+    idx = idx[rng.random(len(idx)) < rng.uniform(.1,.6)]
+    obs = truth[idx]+rng.standard_t(4,(len(idx),2))*6.
+    start = rng.integers(300,570)
+    obs[(idx>=start)&(idx<start+15)] += rng.normal(0,500,2)
+    return np.vstack([np.column_stack([idx,obs]),np.column_stack([t[600:],truth[600:]])])
 
 
 def transfer(seed, family):
@@ -56,8 +95,11 @@ def load_pair(candidate, reference=REFERENCE):
         raise ValueError("unverified or missing trajectory weights")
     if pair[0].get("selectors.sha256") != pair[1].get("selectors.sha256"):
         raise ValueError("mismatched V1.0 weights")
-    if any(c.get("refinement.warning") or c.get("near_term.warning") for c in pair):
+    if any(c.get("refinement.warning") or c.get("near_term.warning") or c.get("recovery.warning") for c in pair):
         raise ValueError("unavailable correction model")
+    if pair[1].get("recovery.loaded") and pair[0].get("near_term.loaded") and (
+            pair[0].get("near_term.sha256") != pair[1].get("near_term.sha256")):
+        raise ValueError("RC3 must use the same RC2 weights as the reference")
     if pair[0].get("refinement.loaded") and (
             not pair[1].get("near_term.loaded") or
             pair[0].get("refinement.sha256") != pair[1].get("refinement.sha256")):
@@ -72,7 +114,14 @@ def setup(candidate, reference):
 
 def example(job):
     seed, family = job
-    seq = (transfer if family in TRANSFER else simulate)(seed, family)
+    if family in CHALLENGE+BENDS:
+        seq = challenge(seed,family)
+    elif family.startswith("outage_"):
+        gap = int(family.split("_")[1])
+        seq = transfer(seed,TRANSFER[(seed//4)%len(TRANSFER)])
+        seq = seq[(seq[:,0]<600-gap)|(seq[:,0]>=600)]
+    else:
+        seq = (transfer if family in TRANSFER else simulate)(seed, family)
     ds = history("28_0855", {"sim":seq}, 600)
     target = seq[seq[:,0] >= 600].copy()
     target[:,0] -= 600
@@ -97,14 +146,16 @@ def track_score(track, target):
     return 5*scores(path[:1], path[1:], target).mean()
 
 
-def rolling(data, pair, output):
+def rolling(data, pair, output, outages=False):
     """Sensitivity to the cutoff. The same trajectories recur across cutoffs."""
     groups = defaultdict(list)
     for _, key, part, _, _, tracks in data_groups(data):
         if part == "train" or not tracks:
             continue
-        for cut in range(360,601,60):
-            ds = history(key, tracks, cut)
+        for label in (range(60,241,60) if outages else range(360,601,60)):
+            cut, gap = (600, label) if outages else (label, 0)
+            observed = {k:a[a[:,0] < cut-gap] for k,a in tracks.items()}
+            ds = history(key, observed, cut)
             forecasts = []
             for cfg in pair:
                 result = TrackEngine(ds,cfg).predict(ds.origin_utc)
@@ -116,7 +167,7 @@ def rolling(data, pair, output):
                 if not len(target):
                     continue
                 target[:,0] -= cut
-                groups[str(cut)].append([track_score(d.get(name),target) for d in forecasts])
+                groups[str(label)].append([track_score(d.get(name),target) for d in forecasts])
     summary = {k:stats(groups[k]) for k in sorted(groups)}
     write_json(output, summary)
     print(summary)
@@ -136,14 +187,21 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split, r
                 raise ValueError(f"changed source {name}")
     if suite == "replay":
         return evaluate_pair(data,pair,output)
-    if suite == "rolling":
-        return rolling(data,pair,output)
+    if suite in ("rolling","outages"):
+        return rolling(data,pair,output,outages=suite=="outages")
     if suite in ("stress","rehearsal"):
         return (stress if suite=="stress" else rehearse)(data,output,reference,candidate)
     families = TRANSFER if suite == "transfer" else TEST
+    if suite == "gaps":
+        families = tuple(f"outage_{n}" for n in range(60,241,60))
+    if suite == "challenge":
+        families = CHALLENGE
+    if suite == "bends":
+        families = BENDS
     count = per_family*len(families)
     # Include the V1 training stream and the separate noise generators in RC1 and RC2.
-    reserved = (2000000, FIRST_SEED, FIRST_SEED+1000000, RC2_SEED, RC2_SEED+1000000)
+    reserved = (2000000, FIRST_SEED, FIRST_SEED+1000000, RC2_SEED, RC2_SEED+1000000,
+                RC3_SEED, RC3_SEED+1000000)
     if per_family < 1 or seed < 0 or any(
             seed < first+100000 and seed+count > first for first in reserved):
         raise ValueError("invalid simulation count or overlap with training seeds")
@@ -163,7 +221,8 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split, r
     ci = np.percentile(np.mean(means,axis=0),[2.5,97.5]).tolist()
     write_json(output,dict(seed=seed, suite=suite, metrics=summary, delta_ci95=ci,
                            reference=pair[0].get("engine_version"),candidate=pair[1].get("engine_version"),
-                           sha256=pair[1].get("near_term.sha256") or pair[1].get("refinement.sha256")))
+                           sha256=pair[1].get("recovery.sha256") or pair[1].get("near_term.sha256")
+                           or pair[1].get("refinement.sha256")))
     print(summary["all"],"paired CI",ci)
 
 
@@ -174,7 +233,8 @@ if __name__ == "__main__":
     ap.add_argument("--data",type=Path,required=True)
     ap.add_argument("--output",type=Path,required=True)
     ap.add_argument("--split",type=Path)
-    ap.add_argument("--suite",choices=("replay","rolling","stress","rehearsal","simulation","transfer"),required=True)
+    ap.add_argument("--suite",choices=("replay","rolling","stress","rehearsal","simulation","transfer",
+                                       "outages","gaps","challenge","bends"),required=True)
     ap.add_argument("--seed",type=int,default=15000000)
     ap.add_argument("--per-family",type=int,default=200)
     ap.add_argument("--workers",type=int,default=6)

@@ -1,0 +1,45 @@
+{
+  "engine_version": "ctp3-1.1.0-rc3",
+  "selectors": {
+    "file": "v1_selectors.json",
+    "sha256": "ea649da6925cecdc1e88ca147b93193c98907ee862a4524e39354115ed41336c",
+    "tasks": [
+      "occupancy",
+      "track"
+    ]
+  },
+  "field": {
+    "short_window": true
+  },
+  "occupancy": {
+    "short_window": true,
+    "max_minute_age": 1,
+    "independent_snapshots": true
+  },
+  "track": {
+    "short_window": true,
+    "max_age_s": 600,
+    "adaptive": true,
+    "validate_motion": true
+  },
+  "service": {
+    "grid_step_m": 10,
+    "official_field_unit": "dBV/m"
+  },
+  "submission": {
+    "profile": "official",
+    "strict": true
+  },
+  "refinement": {
+    "file": "v11_motion.json",
+    "sha256": "f90c872f8d2108eac3c7d3f28ab996646278a34fb8d5d16c3c1beffdfc645e9c"
+  },
+  "near_term": {
+    "file": "rc2_near.json",
+    "sha256": "febd917e879a4dfe614a31a20f723eed933a07abe68655810de458f91f311d8f"
+  },
+  "recovery": {
+    "file": "rc3_recovery.json",
+    "sha256": "dfa2d25579bb8adc8216fd5482257dfa91827adb44bb9635ad713530c1ed4a04"
+  }
+}

@@ -17,6 +17,19 @@ from ..timeutil import to_iso
 Z90 = 1.2815515655446004
 
 
+def snapshot_prior(snapshots):
+    """Background occupancy estimated from simultaneous source summaries."""
+    if len(snapshots) < 5:
+        return None
+    ordered = np.sort(snapshots)
+    gaps = np.diff(ordered)
+    split = int(np.argmax(gaps)) + 1
+    if (min(split, len(ordered)-split) >= len(ordered)/3
+            and gaps.max() > max(5., 2*np.median(gaps))):
+        return float(np.median(ordered[:split]))
+    return float(np.mean(ordered[1:-1]))
+
+
 class OccupancyEngine:
     def __init__(self, dataset: CanonicalDataset, config: Config, model=None):
         self.ds = dataset
@@ -61,18 +74,7 @@ class OccupancyEngine:
         short = {}
         runtime_fallbacks = []
         snapshots = [v[0][1] for v in series.values() if len(v) == 1]
-        prior = None
-        if len(snapshots) >= 5:
-            ordered = np.sort(snapshots)
-            gaps = np.diff(ordered)
-            split = int(np.argmax(gaps)) + 1
-            # Use the lower activity cluster as background only when both
-            # sides are well populated and separated by a distinct gap.
-            if (min(split, len(ordered)-split) >= len(ordered)/3
-                    and gaps.max() > max(5., 2*np.median(gaps))):
-                prior = float(np.median(ordered[:split]))
-            else:
-                prior = float(np.mean(ordered[1:-1]))
+        prior = None if cfg.get("independent_snapshots") else snapshot_prior(snapshots)
         for source, points in series.items():
             tvals = np.asarray([p[0] for p in points], dtype=np.float64)
             vals = np.asarray([p[1] for p in points], dtype=np.float64)
