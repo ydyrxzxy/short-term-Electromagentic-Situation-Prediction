@@ -1,5 +1,7 @@
 # 短时电磁态势预测 V1.0.0 竞赛联调版
 
+随包还提供 V1.1 RC1 候选模型。运行 `.\run_task3.cmd .\input v11` 进行对照。新模型已通过模拟复测，实测计划时段仍与 V1.0 持平，正式联调继续默认使用 V1.0。详见 `docs/18_v11_candidate.md`。
+
 V1.0.0 为本地软件版本。默认入口完成五分钟预测、结果检查和压缩包导出。已在随州开发数据和模拟数据上验证。当前没有独立赛事真值、绝对场强标定或平台成绩。
 
 ## 现场运行
@@ -41,6 +43,7 @@ python -m venv .venv
 | 配置文件 | 用途 |
 |---|---|
 | configs/official_pipeline.json | 默认。轨迹分时段选择，分钟占用度模型，原有五网格稳健预测 |
+| configs/challenger_v11.json | V1.1 RC1，对照实验使用，另需 v11_motion.json |
 | configs/robust_v1.json | 无学习权重，保留驻留检查、周期匹配和高度处理 |
 | configs/performance_v1.json | 同时启用三项学习模型，仅用于对照。桌面案例场强参考分由 9.8 降至 9.2 |
 | configs/baseline_081.json | 冻结的 V0.8.1 预测配置，供同口径回放 |

@@ -9,10 +9,10 @@ from train_v1 import scores
 from verify_v1 import stats
 
 
-def stress(data, output):
+def stress(data, output, reference=CONFIG, candidate=CONFIG.with_name("official_pipeline.json")):
     if output.exists():
         raise FileExistsError(output)
-    configs = [load_config(p) for p in (CONFIG, CONFIG.with_name("official_pipeline.json"))]
+    configs = [load_config(p) for p in (reference, candidate)]
     if not configs[1].get("selectors.loaded"):
         raise ValueError("missing release weights")
     summary = defaultdict(list)

@@ -38,7 +38,10 @@ def forecast(ds, cfg, out):
     origin = ds.origin_utc
     field = FieldEngine(ds, cfg).predict(origin)["blocks"]
     duty = OccupancyEngine(ds, cfg).predict(origin)["blocks"]
-    tracks = TrackEngine(ds, cfg).predict(origin)["tracks"]
+    result = TrackEngine(ds, cfg).predict(origin)
+    if result["diagnostics"].get("runtime_fallbacks"):
+        raise ValueError(result["warnings"])
+    tracks = result["tracks"]
     usage = Counter([t["basis"] for t in tracks] +
                     [c["basis"] for blocks,k in [(field,"cells"),(duty,"sources")]
                      for b in blocks[:1] for c in b[k]])
@@ -107,6 +110,10 @@ def validate(data, run, out):
         if sha256_file(data/name) != digest:
             raise ValueError(f"input changed: {name}")
     configs = [load_config(p) for p in (CONFIG, run/"experimental.json")]
+    evaluate_pair(data, configs, out)
+
+
+def evaluate_pair(data, configs, out):
     out.mkdir(parents=True, exist_ok=False)
     all_rows, usage = [], {}
     for label, key, part, fields, occ, tracks in data_groups(data):

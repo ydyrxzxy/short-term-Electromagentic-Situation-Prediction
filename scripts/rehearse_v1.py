@@ -40,8 +40,11 @@ def run_case(folder, cfg):
     dest = folder/cfg.stem
     run = run_predict(folder/"history",dest,config_path=cfg)
     elapsed = perf_counter()-start
-    if run["manifest"]["disabled_models"]:
-        raise RuntimeError("disabled model during rehearsal")
+    # Some real source histories have missing minutes. The documented aggregate
+    # fallback is expected there. Numerical or model failures invalidate a run.
+    faults = set(run["manifest"]["runtime_fallbacks"]) - {"occupancy_minutes"}
+    if run["manifest"]["disabled_models"] or faults:
+        raise RuntimeError("model failure during rehearsal")
     with ZipFile(dest/"task3.zip") as z:
         field={r["grid_id"]:r["values"] for r in json.loads(z.read("pred_field.json"))["grids"]}
         occ={r["source_id"]:r["occupancy"] for r in json.loads(z.read("pred_occupancy.json"))["channel"]}
@@ -51,7 +54,7 @@ def run_case(folder, cfg):
     return (field,occ,tracks),elapsed
 
 
-def rehearse(data, output):
+def rehearse(data, output, reference=CONFIG, candidate=CONFIG.with_name("official_pipeline.json")):
     output.mkdir(parents=True,exist_ok=False)
     groups = list(data_groups(data))
     result = {}
@@ -64,8 +67,8 @@ def rehearse(data, output):
             selected=make_package(folder/"history",fields,occ,tracks,name=="minutes")
             if selected is None:
                 continue
-            old,_=run_case(folder,CONFIG)
-            new,elapsed=run_case(folder,CONFIG.with_name("official_pipeline.json"))
+            old,_=run_case(folder,reference)
+            new,elapsed=run_case(folder,candidate)
             times.append(elapsed)
             rows=list(compare(key,selected,occ,tracks,(old,new)))
             pooled.extend(rows)

@@ -12,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def measure(root, history, repeat, output):
+def measure(root, history, repeat, output, profile=None):
     if repeat < 2 or output.exists():
         raise ValueError("need a new report path and at least two repetitions")
     files = ["pred_field.json","pred_occupancy.json","pred_track.json"]
@@ -24,6 +24,8 @@ def measure(root, history, repeat, output):
             cmd = [sys.executable,"-X","utf8","-I","-B","engine/launch.py",
                    "--history",str(history.resolve()),
                    "--output",str(dest)]
+            if profile:
+                cmd.extend(["--profile",profile])
             before = perf_counter()
             result = subprocess.run(cmd,cwd=root,capture_output=True,encoding="utf-8",timeout=60)
             measurements.append(perf_counter()-before)
@@ -33,6 +35,8 @@ def measure(root, history, repeat, output):
             manifest = json.loads((dest/"manifest.json").read_text(encoding="utf-8"))
             if summary["disabled_models"] or not manifest["model_hashes"].get("selectors"):
                 raise ValueError("selector weights not loaded")
+            if profile == "v11" and not summary.get("refinement_loaded"):
+                raise ValueError("refinement weights not loaded")
             with ZipFile(dest/"task3.zip") as archive:
                 if sorted(archive.namelist()) != files or archive.testzip():
                     raise ValueError("wrong submission files")
@@ -55,6 +59,7 @@ def measure(root, history, repeat, output):
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root",type=Path,default=ROOT)
+    ap.add_argument("--profile",choices=["default","v11"])
     ap.add_argument("--history",type=Path,required=True)
     ap.add_argument("--repeat",type=int,default=20)
     ap.add_argument("--output",type=Path,required=True)

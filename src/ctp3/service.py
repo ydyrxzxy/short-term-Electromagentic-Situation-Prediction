@@ -121,9 +121,10 @@ def run_predict(
     model_metadata: dict[str, Any] = {}
     disabled_models: list[str] = []
     model_notes: list[str] = []
-    if cfg.get("selectors.warning"):
-        disabled_models.append("selectors")
-        model_notes.append(cfg.get("selectors.warning"))
+    for name in ("selectors", "refinement"):
+        if cfg.get(f"{name}.warning"):
+            disabled_models.append(name)
+            model_notes.append(cfg.get(f"{name}.warning"))
     for task in ("field", "occupancy", "track"):
         model_path = cfg.get(f"{task}.model_path") or ""
         if model_path:
@@ -268,9 +269,10 @@ def run_predict(
     input_hash = input_fingerprint(input_files) if input_files else {"files": [], "hash": ""}
     model_versions: dict[str, str] = {}
     model_hashes: dict[str, str] = {}
-    if cfg.get("selectors.loaded"):
-        model_versions["selectors"] = cfg.get("selectors.file")
-        model_hashes["selectors"] = cfg.get("selectors.sha256")
+    for name in ("selectors", "refinement"):
+        if cfg.get(f"{name}.loaded"):
+            model_versions[name] = cfg.get(f"{name}.file")
+            model_hashes[name] = cfg.get(f"{name}.sha256")
     for task in ("field", "occupancy", "track"):
         model_path = cfg.get(f"{task}.model_path") or ""
         model_versions[task] = str(model_path)
@@ -283,6 +285,7 @@ def run_predict(
         "engine_version": cfg.get("engine_version", "ctp3"),
         "model_versions": model_versions,
         "selector_tasks": cfg.get("selectors.tasks", []) if cfg.get("selectors.loaded") else [],
+        "refined_tracks": [t["trajectory_id"] for t in tracks if t["basis"].startswith("refined_")],
         "model_hashes": model_hashes,
         "calibration_id": str(cfg.get("field.calibration_path") or "none"),
         "field_unit_status": predictions["unit_status"],

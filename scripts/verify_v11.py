@@ -1,0 +1,169 @@
+"""Paired V1.0 / V1.1 checks. Use separate output paths for each suite."""
+import argparse
+from collections import defaultdict
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+from train_v11 import REFERENCE, FIRST_SEED
+from train_selectors import (TrackEngine, data_groups, history, load_config, read_json,
+                             sha256_file, write_json)
+from train_motion import simulate
+from train_v1 import TEST, scores
+from validate_selectors import evaluate_pair
+from rehearse_v1 import rehearse
+from stress_v1 import stress
+from verify_v1 import stats
+
+TRANSFER = ("curved", "intermittent", "varying_speed", "shuttle")
+
+
+def transfer(seed, family):
+    """Different movement and measurement process from train_motion.simulate."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(900.)
+    heading = rng.uniform(-np.pi,np.pi)
+    rate = rng.uniform(2,19)
+    speed = np.full_like(t, rate)
+    if family == "curved":
+        heading += np.cumsum(np.repeat(rng.normal(0,.024,30),30))
+    elif family == "intermittent":
+        phase = rng.uniform(0,1)
+        speed[(phase+t/rng.uniform(70,250)) % 1 < rng.uniform(.15,.65)] = 0
+        heading += np.repeat(np.cumsum(rng.normal(0,.6,6)),150)
+    elif family == "varying_speed":
+        speed *= 1+.55*np.sin(t/rng.uniform(20,110)+heading)
+    elif family == "shuttle":
+        speed *= np.sign(np.sin((t+rng.uniform(0,200))*np.pi/rng.uniform(60,300)))
+    else:
+        raise ValueError(family)
+    true = np.cumsum(np.column_stack([speed*np.cos(heading),speed*np.sin(heading)]), axis=0)
+    # Correlated noise, variable sampling, consecutive misassignments and outages.
+    idx = np.cumsum(rng.integers(1,8,600))
+    idx = idx[idx < 600-rng.choice([0,0,0,15,45])]
+    bias = np.cumsum(rng.normal(0,.5,(len(idx),2)),axis=0)
+    obs = true[idx] + bias + rng.normal(0,rng.uniform(.1,12),(len(idx),2))
+    wrong = (idx % 90) < rng.integers(0,20)
+    obs[wrong] = true[0]+rng.normal(0,300,2)+rng.normal(0,3,(wrong.sum(),2))
+    return np.vstack([np.column_stack([idx,obs]),np.column_stack([t[600:],true[600:]])])
+
+
+def load_pair(candidate):
+    pair = [load_config(p) for p in (REFERENCE, candidate)]
+    if not all(c.get("selectors.loaded") for c in pair) or not pair[1].get("refinement.loaded"):
+        raise ValueError("unverified or missing trajectory weights")
+    if pair[0].get("selectors.sha256") != pair[1].get("selectors.sha256"):
+        raise ValueError("mismatched V1.0 weights")
+    return pair
+
+
+def setup(candidate):
+    global configs
+    configs = load_pair(candidate)
+
+
+def example(job):
+    seed, family = job
+    seq = (transfer if family in TRANSFER else simulate)(seed, family)
+    ds = history("28_0855", {"sim":seq}, 600)
+    target = seq[seq[:,0] >= 600].copy()
+    target[:,0] -= 600
+    pair = []
+    for cfg in configs:
+        result = TrackEngine(ds,cfg).predict(ds.origin_utc)
+        if result["warnings"] or len(result["tracks"]) != 1:
+            raise ValueError(result["warnings"])
+        track = result["tracks"][0]
+        pair.append(track_score(track, target))
+    return family, pair
+
+
+def track_score(track, target):
+    if track is None:
+        return 0.
+    start = track.get("origin_estimate",track["last_observed"])
+    path = np.array([[p["east_m"],p["north_m"]] for p in [start,*track["points"]]])
+    if (path.shape != (61,2) or not np.isfinite(path).all()
+            or np.linalg.norm(np.diff(path,axis=0),axis=1).max() > 250.00001):
+        raise ValueError("invalid path or speed")
+    return 5*scores(path[:1], path[1:], target).mean()
+
+
+def rolling(data, pair, output):
+    """Sensitivity to the cutoff. The same trajectories recur across cutoffs."""
+    groups = defaultdict(list)
+    for _, key, part, _, _, tracks in data_groups(data):
+        if part == "train" or not tracks:
+            continue
+        for cut in range(360,601,60):
+            ds = history(key, tracks, cut)
+            forecasts = []
+            for cfg in pair:
+                result = TrackEngine(ds,cfg).predict(ds.origin_utc)
+                if result["diagnostics"].get("runtime_fallbacks"):
+                    raise ValueError(result["warnings"])
+                forecasts.append({r["trajectory_id"]:r for r in result["tracks"]})
+            for name, seq in tracks.items():
+                target = seq[(seq[:,0]>=cut) & (seq[:,0]<cut+300)].copy()
+                if not len(target):
+                    continue
+                target[:,0] -= cut
+                groups[str(cut)].append([track_score(d.get(name),target) for d in forecasts])
+    summary = {k:stats(groups[k]) for k in sorted(groups)}
+    write_json(output, summary)
+    print(summary)
+
+
+def evaluate(candidate, data, output, suite, seed, per_family, workers, split):
+    if output.exists():
+        raise FileExistsError(output)
+    pair = load_pair(candidate)
+    if split:
+        meta = read_json(split)
+        if (sha256_file(candidate) != meta["config_sha256"]
+                or sha256_file(REFERENCE) != meta["reference"]):
+            raise ValueError("config changed since fitting")
+        for name, digest in meta["inputs"].items():
+            if sha256_file(data/name) != digest:
+                raise ValueError(f"changed source {name}")
+    if suite == "replay":
+        return evaluate_pair(data,pair,output)
+    if suite == "rolling":
+        return rolling(data,pair,output)
+    if suite in ("stress","rehearsal"):
+        return (stress if suite=="stress" else rehearse)(data,output,REFERENCE,candidate)
+    families = TRANSFER if suite == "transfer" else TEST
+    count = per_family*len(families)
+    if per_family < 1 or seed < 0 or (seed < FIRST_SEED+100000 and seed+count > FIRST_SEED):
+        raise ValueError("invalid simulation count or overlap with training seeds")
+    groups = defaultdict(list)
+    jobs = [(seed+i, families[i%len(families)]) for i in range(count)]
+    with Pool(workers, initializer=setup, initargs=(candidate,)) as pool:
+        for family, row in pool.imap(example,jobs,chunksize=10):
+            groups[family].append(row)
+    groups["all"] = sum(groups.values(),[])
+    summary = {k:stats(v) for k,v in groups.items()}
+    # Paired resampling within each simulated family, not across RTK timestamps.
+    rng = np.random.default_rng(110)
+    means = []
+    for family in families:
+        diff = np.diff(groups[family], axis=1).ravel()
+        means.append(rng.choice(diff,(2000,len(diff))).mean(1))
+    ci = np.percentile(np.mean(means,axis=0),[2.5,97.5]).tolist()
+    write_json(output,dict(seed=seed, suite=suite, metrics=summary, delta_ci95=ci,
+                           sha256=pair[1].get("refinement.sha256")))
+    print(summary["all"],"paired CI",ci)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--candidate",type=Path,default=REFERENCE.with_name("challenger_v11.json"))
+    ap.add_argument("--data",type=Path,required=True)
+    ap.add_argument("--output",type=Path,required=True)
+    ap.add_argument("--split",type=Path)
+    ap.add_argument("--suite",choices=("replay","rolling","stress","rehearsal","simulation","transfer"),required=True)
+    ap.add_argument("--seed",type=int,default=15000000)
+    ap.add_argument("--per-family",type=int,default=200)
+    ap.add_argument("--workers",type=int,default=6)
+    evaluate(**vars(ap.parse_args()))
