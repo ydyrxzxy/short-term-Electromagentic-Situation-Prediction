@@ -78,6 +78,9 @@ class OccupancyEngine:
             if cfg.get("short_window"):
                 from .short_window import duty_forecast
                 short[source] = duty_forecast(vals, horizon_steps, prior, times=tvals)
+                if cfg.get("selector"):
+                    from .selection import adjust_series
+                    short[source] = adjust_series("occupancy", vals, short[source], cfg["selector"])
                 continue
             if model is not None:
                 x = _neural_input(points, int(getattr(model, "history_steps", history)))

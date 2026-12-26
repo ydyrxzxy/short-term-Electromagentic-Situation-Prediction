@@ -21,7 +21,7 @@ class TrackEngine:
         self.model = model
         self.scale_m = float(scale_m)
 
-    def predict(self, origin: datetime, *, horizon_steps: int = 5) -> dict[str, Any]:
+    def predict(self, origin: datetime, *, horizon_steps: int = 5, candidate_log=None) -> dict[str, Any]:
         cfg = self.config.section("track")
         step_s = int(cfg["step_s"])
         horizon_s = int(horizon_steps) * 60
@@ -89,7 +89,8 @@ class TrackEngine:
                 continue
             if cfg.get("short_window"):
                 output.append(_short_track(tid, pts, origin, step_s, horizon_s,
-                                           max_speed, hub, handoffs.get(tid)))
+                                           max_speed, hub, handoffs.get(tid),
+                                           cfg.get("selector"), candidate_log))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -265,7 +266,8 @@ def _confirmed_site_changes(by_id, max_speed):
     return confirmed
 
 
-def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at=None):
+def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at=None,
+                 selector=None, candidate_log=None):
     from .short_window import motion_forecast
     if changed_at is not None:
         pts = [p for p in pts if p.t_utc >= changed_at]
@@ -276,6 +278,19 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
     path, basis = motion_forecast(times, xy, offsets, max_speed, hub)
     if changed_at is not None:
         basis = "confirmed_site_change"
+    if (selector or candidate_log is not None) and step_s == 5 and horizon_s == 300:
+        from .selection import guarded_motion, motion_choices, select
+        extended = bool(selector and selector.get("extended"))
+        choices = motion_choices(times, xy, offsets, path, max_speed, extended=extended,
+                                 recovery=bool(selector and selector.get("recovery")))
+        if candidate_log is not None:
+            candidate_log[tid] = (*choices, times, xy)
+        if selector and selector.get("guarded"):
+            path, chosen = guarded_motion(times, xy, choices, selector)
+        else:
+            path, chosen = select(choices, selector if selector and "names" in selector else None)
+        if chosen != "baseline":
+            basis = chosen if chosen == "revisited_site" else ("forest_" if extended else "ridge_") + chosen
     confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
     heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
     altitude = float(np.median(heights)) if heights else None
