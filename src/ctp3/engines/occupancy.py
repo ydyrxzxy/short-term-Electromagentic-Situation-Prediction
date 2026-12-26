@@ -59,6 +59,7 @@ class OccupancyEngine:
         forecast: dict[str, tuple[float, float, float, str, str]] = {}
         neural: dict[str, tuple[float, np.ndarray, np.ndarray]] = {}
         short = {}
+        runtime_fallbacks = []
         snapshots = [v[0][1] for v in series.values() if len(v) == 1]
         prior = None
         if len(snapshots) >= 5:
@@ -81,7 +82,8 @@ class OccupancyEngine:
                 if cfg.get("radio_model"):
                     from .radio import predict_radio
                     short[source] = predict_radio(
-                        "occupancy",vals,tvals,short[source],cfg["radio_model"],warnings)
+                        "occupancy", vals, tvals, short[source], cfg["radio_model"], warnings,
+                        target=source, failures=runtime_fallbacks)
                 if cfg.get("selector"):
                     from .selection import adjust_series
                     short[source] = adjust_series("occupancy", vals, short[source], cfg["selector"])
@@ -175,6 +177,7 @@ class OccupancyEngine:
                 "source_count": len(series),
                 "aggregation": str(cfg["aggregation"]),
                 "neural_sources": sorted(neural),
+                "runtime_fallbacks": runtime_fallbacks,
             },
         }
 

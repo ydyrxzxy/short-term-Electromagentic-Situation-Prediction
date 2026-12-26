@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .adapters import load_dataset, target_cells_from_config
-from .config import Config, load_config
+from .config import Config, prediction_config
 from .engines import FieldEngine, OccupancyEngine, TrackEngine
 from .io import input_fingerprint, sha256_file, write_csv, write_json
 from .schema import CanonicalDataset, TargetCell
@@ -83,8 +83,8 @@ def run_predict(
         if not candidates:
             raise EngineError("history directory has no supported rows", 3)
 
-    cfg = config or load_config(config_path)
     try:
+        cfg = config or prediction_config(history_dir, config_path)
         if origin is not None and cfg.get("submission.strict"):
             cfg = Config(cfg.data, source=cfg.source)
             cfg.set("service.official_origin", to_iso(origin))
@@ -196,6 +196,18 @@ def run_predict(
         warnings.append(str(w))
     for result in (field_result, occ_result, track_result):
         warnings.extend(str(w) for w in result.get("warnings", []))
+    track_diagnostics = track_result["diagnostics"]
+    for tid in track_diagnostics.get("rejected_terminal_ids", []):
+        warnings.append(f"{tid}: ignored isolated terminal jump")
+    for tid, age in track_diagnostics.get("delayed_observations_s", {}).items():
+        warnings.append(f"{tid}: last valid position is {age:g}s before origin")
+    runtime_fallbacks = {}
+    for task, result in (("field", field_result), ("occupancy", occ_result), ("track", track_result)):
+        affected = result["diagnostics"].get("runtime_fallbacks")
+        if affected:
+            runtime_fallbacks[task] = sorted(set(affected))
+    if ds.metadata.get("minute_fallbacks"):
+        runtime_fallbacks["occupancy_minutes"] = sorted(ds.metadata["minute_fallbacks"])
     if ds.field and ds.field_unit != "dBV/m":
         warnings.append(f"field unit is {ds.field_unit}; output is not an official dBV/m submission")
     if ds.metadata.get("official_json"):
@@ -267,6 +279,7 @@ def run_predict(
 
     manifest = {
         "schema_version": 1,
+        "config_file": Path(cfg.source).name if cfg.source else None,
         "engine_version": cfg.get("engine_version", "ctp3"),
         "model_versions": model_versions,
         "selector_tasks": cfg.get("selectors.tasks", []) if cfg.get("selectors.loaded") else [],
@@ -284,7 +297,8 @@ def run_predict(
         "input_hash": input_hash.get("hash", ""),
         "model_hashes_unavailable": not bool(model_hashes),
         "warnings": predictions["warnings"],
-        "fallback_used": bool(cfg.get("selectors.warning")) or _actual_fallback_used(
+        "runtime_fallbacks": runtime_fallbacks,
+        "fallback_used": bool(disabled_models or runtime_fallbacks) or _actual_fallback_used(
             field_result, occ_result, track_result),
         "disabled_models": sorted(disabled_models),
         "model_notes": model_notes,

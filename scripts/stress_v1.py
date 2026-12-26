@@ -17,11 +17,13 @@ def stress(data, output):
         raise ValueError("missing release weights")
     summary = defaultdict(list)
     rng = np.random.default_rng(100)
+    # Separate RNG keeps the original seven paired scenarios reproducible.
+    terminal_rng = np.random.default_rng(101)
     for label,key,part,_,_,tracks in data_groups(data):
         if not tracks or part=="train":
             continue
         for scenario,cut in (("original",600),("early",480),("random_loss",600),("stale",600),
-                             ("noise",600),("spikes",600),("sparse",600)):
+                             ("noise",600),("spikes",600),("sparse",600),("terminal_jump",600)):
             histories = {}
             for name,seq in tracks.items():
                 a = seq[seq[:,0]<cut].copy()
@@ -36,6 +38,9 @@ def stress(data, output):
                     a[bad,1:] += rng.normal(0,300,(sum(bad),2))
                 elif scenario=="sparse":
                     a = a[::10]
+                elif scenario=="terminal_jump" and len(a):
+                    theta = terminal_rng.uniform(0, 2*np.pi)
+                    a[-1,1:] += 800*np.array([np.cos(theta),np.sin(theta)])
                 histories[name] = a
             ds = history(key, histories, cut)
             pair = []
@@ -44,7 +49,8 @@ def stress(data, output):
                 if any("unavailable" in msg for msg in result["warnings"]):
                     raise ValueError(result["warnings"])
                 pair.append({r["trajectory_id"]:np.array([[p["east_m"],p["north_m"]]
-                             for p in [r["last_observed"],*r["points"]]]) for r in result["tracks"]})
+                             for p in [r.get("origin_estimate",r["last_observed"]),*r["points"]]])
+                             for r in result["tracks"]})
             for name,seq in tracks.items():
                 truth=seq[(seq[:,0]>=cut)&(seq[:,0]<cut+300)].copy()
                 if not len(truth):

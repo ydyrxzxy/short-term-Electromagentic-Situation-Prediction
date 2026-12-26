@@ -22,7 +22,7 @@ def measure(root, history, repeat, output):
         for i in range(repeat):
             dest = Path(temp)/str(i)
             cmd = [sys.executable,"-X","utf8","-I","-B","engine/launch.py",
-                   "--config","configs/official_pipeline.json","--history",str(history.resolve()),
+                   "--history",str(history.resolve()),
                    "--output",str(dest)]
             before = perf_counter()
             result = subprocess.run(cmd,cwd=root,capture_output=True,encoding="utf-8",timeout=60)

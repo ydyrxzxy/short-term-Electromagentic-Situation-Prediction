@@ -7,6 +7,24 @@ import json
 from pathlib import Path
 from typing import Any
 
+CONFIG_DIR = Path(__file__).resolve().parents[2] / "configs"
+COMPETITION_PROFILES = {
+    "default": "official_pipeline.json",
+    "robust": "robust_v1.json",
+    "baseline": "baseline_081.json",
+}
+
+
+def prediction_config(history: str | Path, explicit: str | Path | None = None,
+                      *, legacy: str | Path | None = None) -> "Config":
+    """Select strict V1.0 even for a partial official input. Preserve CSV defaults."""
+    root = Path(history)
+    if explicit is None:
+        official = not (root / "manifest.json").exists() and any(
+            (root / name).is_file() for name in ("field.json", "occupancy.json", "track.json"))
+        explicit = CONFIG_DIR / COMPETITION_PROFILES["default"] if official else legacy
+    return load_config(explicit)
+
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "engine_version": "ctp3-0.3.0",
@@ -155,6 +173,9 @@ class Config:
         if not (0 < f["gp_noise"] < 1e6):
             raise ValueError("field.gp_noise must be positive")
         o = self.section("occupancy")
+        if "max_minute_age" in o and (type(o["max_minute_age"]) is not int
+                                      or not 0 <= o["max_minute_age"] <= 9):
+            raise ValueError("occupancy.max_minute_age must be an integer in [0,9]")
         if not (0 < o["ewma_alpha"] <= 1):
             raise ValueError("occupancy.ewma_alpha must be in (0,1]")
         if o["aggregation"] not in ("max", "mean", "bandwidth_weighted"):

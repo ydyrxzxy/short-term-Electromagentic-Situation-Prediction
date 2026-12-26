@@ -18,6 +18,7 @@ def assemble(run, radio, out):
         cfg = read_json(CONFIG)
         cfg["engine_version"] = "ctp3-1.0.0-"+name
         cfg["track"].update(adaptive=True,validate_motion=True)
+        cfg["occupancy"]["max_minute_age"] = 1
         if name in ("performance","combined","release"):
             cfg["track"]["gain_model"]=motion
         for task in ("field","occupancy"):

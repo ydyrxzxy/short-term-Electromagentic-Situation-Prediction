@@ -53,6 +53,9 @@ class TrackEngine:
 
         output: list[dict[str, Any]] = []
         stale_ids: list[str] = []
+        rejected_ends: list[str] = []
+        delayed: dict[str, float] = {}
+        runtime_fallbacks: list[str] = []
         ar_enabled = bool(cfg.get("ar_enabled", True))
         ar_order = int(cfg.get("ar_order", 10))
         ar_orders = cfg.get("ar_orders", []) or [ar_order]
@@ -80,6 +83,12 @@ class TrackEngine:
             handoffs = _confirmed_site_changes(by_id, max_speed)
             for tid, rows in by_id.items():
                 pts = _remove_isolated_spikes(rows, max_speed)
+                if (cfg.get("adaptive") and tid not in handoffs
+                        and _terminal_jump(pts, max_speed)):
+                    rejected_ends.append(tid)
+                    pts = pts[:-1]
+                    if tid in unfiltered:
+                        unfiltered[tid] = [p for p in unfiltered[tid] if p.t_utc <= pts[-1].t_utc]
                 by_id[tid] = pts
                 if pts and (origin - pts[-1].t_utc).total_seconds() <= max_age:
                     active.append([(r.east_m, r.north_m) for r in pts])
@@ -91,11 +100,16 @@ class TrackEngine:
                 stale_ids.append(tid)
                 continue
             if cfg.get("short_window"):
-                output.append(_short_track(tid, pts, origin, step_s, horizon_s,
-                                           max_speed, hub, handoffs.get(tid),
-                                           cfg.get("selector"), candidate_log,
-                                           cfg.get("adaptive", False), cfg.get("gain_model"),
-                                           warnings, unfiltered.get(tid)))
+                age = (origin - pts[-1].t_utc).total_seconds()
+                if cfg.get("adaptive") and age > 10:
+                    delayed[tid] = age
+                output.append(_short_track(
+                    tid, pts, origin, step_s, horizon_s, max_speed, hub,
+                    changed_at=handoffs.get(tid), selector=cfg.get("selector"),
+                    candidate_log=candidate_log, adaptive=cfg.get("adaptive", False),
+                    gain_model=cfg.get("gain_model"), warnings=warnings,
+                    unfiltered=unfiltered.get(tid), runtime_fallbacks=runtime_fallbacks,
+                    max_accel=float(cfg["max_accel_mps2"])))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -183,8 +197,28 @@ class TrackEngine:
                 ),
                 "stale_track_count": len(stale_ids),
                 "stale_track_ids": stale_ids,
+                "rejected_terminal_ids": sorted(rejected_ends),
+                "delayed_observations_s": delayed,
+                "runtime_fallbacks": runtime_fallbacks,
             },
         }
+
+
+def _terminal_jump(points, max_speed):
+    """A lone unreachable last fix after a coherent, densely sampled tail."""
+    if len(points) < 6:
+        return False
+    before, last = points[-2:]
+    dt = (last.t_utc - before.t_utc).total_seconds()
+    jump = math.hypot(last.east_m-before.east_m, last.north_m-before.north_m)
+    # Allow timing jitter, normal GNSS error, outages and sustained site changes.
+    if not 0 < dt <= 10 or jump <= max(100., 1.5 * dt * max_speed):
+        return False
+    for a, b in zip(points[-6:-2], points[-5:-1]):
+        gap = (b.t_utc - a.t_utc).total_seconds()
+        if not 0 < gap <= 10 or math.hypot(b.east_m-a.east_m, b.north_m-a.north_m) > max_speed*gap:
+            return False
+    return True
 
 
 def _remove_isolated_spikes(points, max_speed):
@@ -273,7 +307,7 @@ def _confirmed_site_changes(by_id, max_speed):
 
 def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at=None,
                  selector=None, candidate_log=None, adaptive=False, gain_model=None, warnings=None,
-                 unfiltered=None):
+                 unfiltered=None, runtime_fallbacks=None, max_accel=3.):
     from .short_window import motion_forecast
     if changed_at is not None:
         pts = [p for p in pts if p.t_utc >= changed_at]
@@ -281,25 +315,44 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
     times = [(p.t_utc - origin).total_seconds() for p in pts]
     xy = [(p.east_m, p.north_m) for p in pts]
     offsets = list(range(step_s, horizon_s, step_s)) + [horizon_s]
-    path, basis = motion_forecast(times, xy, offsets, max_speed, hub)
-    if changed_at is not None:
+
+    def record_failure(message):
+        if warnings is not None:
+            warnings.append(f"{tid}: {message}")
+        if runtime_fallbacks is not None:
+            runtime_fallbacks.append(tid)
+
+    try:
+        path, basis = motion_forecast(times, xy, offsets, max_speed, hub)
+        if adaptive and (np.shape(path) != (len(offsets), 2) or not np.isfinite(path).all()):
+            raise FloatingPointError("invalid short-window path")
+    except (ArithmeticError, np.linalg.LinAlgError) as exc:
+        if not adaptive:
+            raise
+        path, basis = np.tile(xy[-1], (len(offsets), 1)), "fallback_hold"
+        record_failure(f"motion unavailable ({exc}), holding last valid position")
+    if changed_at is not None and basis != "fallback_hold":
         basis = "confirmed_site_change"
-    if adaptive and step_s == 5 and horizon_s == 300 and changed_at is None:
-        from .adaptive import forecast
+    if adaptive and step_s == 5 and horizon_s == 300 and changed_at is None and basis != "fallback_hold":
+        from .adaptive import forecast, recover_course
         try:
             history = None
             if unfiltered is not None:
                 history = ([(p.t_utc-origin).total_seconds() for p in unfiltered],
                            [(p.east_m,p.north_m) for p in unfiltered])
             candidate, chosen = forecast(times, xy, path, max_speed, gain_model, history=history)
-            if not np.isfinite(candidate).all():
-                raise ValueError("non-finite motion forecast")
+            if np.shape(candidate) != np.shape(path) or not np.isfinite(candidate).all():
+                raise ValueError("invalid adaptive motion forecast")
             if chosen != "baseline":
                 path, basis = candidate, chosen
+            elif basis in {"residence_filter", "jump_filter", "return_to_dwell",
+                           "dwell_cluster", "patrol_center", "damped_velocity"}:
+                repaired = recover_course(times, xy, path, max_speed)
+                if repaired is not None:
+                    path, basis = repaired, "validated_recent_course"
         except (KeyError, TypeError, ValueError, IndexError, ArithmeticError, np.linalg.LinAlgError) as exc:
-            if warnings is not None:
-                warnings.append(f"{tid}: adaptive motion unavailable ({exc}), using short-window path")
-    elif (selector or candidate_log is not None) and step_s == 5 and horizon_s == 300:
+            record_failure(f"adaptive motion unavailable ({exc}), using short-window path")
+    elif (selector or candidate_log is not None) and step_s == 5 and horizon_s == 300 and basis != "fallback_hold":
         from .selection import guarded_motion, motion_choices, select
         extended = bool(selector and selector.get("extended"))
         choices = motion_choices(times, xy, offsets, path, max_speed, extended=extended,
@@ -312,13 +365,24 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
             path, chosen = select(choices, selector if selector and "names" in selector else None)
         if chosen != "baseline":
             basis = chosen if chosen == "revisited_site" else ("forest_" if extended else "ridge_") + chosen
+    boundary = None
+    if adaptive and step_s == 5 and horizon_s == 300:
+        from .adaptive import align_start
+        path, boundary = align_start(times, xy, path, basis, max_speed, max_accel)
     confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
     heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
     altitude = float(np.median(heights)) if heights else None
     altitudes = [altitude]*len(offsets)
     if adaptive and heights:
         from .adaptive import vertical
-        altitudes = vertical(times, [p.up_m for p in pts], offsets, altitude)
+        try:
+            trend = vertical(times, [p.up_m for p in pts], offsets, altitude)
+            if np.shape(trend) != (len(offsets),) or not np.isfinite(trend).all():
+                raise FloatingPointError("invalid vertical forecast")
+            altitudes = trend
+        except (ArithmeticError, np.linalg.LinAlgError) as exc:
+            record_failure(f"vertical forecast unavailable ({exc}), using median altitude")
+
     def point(stamp, x, y, z):
         return {"t_utc": to_iso(stamp), "east_m": round(float(x), 6),
                 "north_m": round(float(y), 6), "up_m": z, "conf": confidence}
@@ -326,6 +390,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
         "trajectory_id": tid, "source_id": last.source_id,
         "basis": basis, "confidence": confidence,
         "last_observed": point(last.t_utc, *xy[-1], last.up_m),
+        **({"origin_estimate": point(origin, *boundary, last.up_m)} if boundary is not None else {}),
         "points": [point(origin + timedelta(seconds=s), *p, z) for s, p, z in zip(offsets, path, altitudes)],
         "quality": "ok" if len(pts) > 4 else "low_history",
     }

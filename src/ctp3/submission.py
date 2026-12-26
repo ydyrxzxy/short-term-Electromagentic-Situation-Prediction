@@ -456,17 +456,14 @@ def _export_official(
     ]
     write_json(output / "pred_occupancy.json", {"channel": channels})
 
-    # Track: preserve the input coordinate/time convention.  Include the last
-    # observed point so the output is contiguous with the history, as in the
-    # sample package; the scorer ignores points outside the forecast window.
+    # Keep the submitted boundary distinct from the last real observation.
     tracks: list[dict[str, Any]] = []
     for track in predictions.get("track", []) or []:
         points: list[dict[str, Any]] = []
-        last_obs = track.get("last_observed")
+        last_obs = track.get("origin_estimate", track.get("last_observed"))
         if isinstance(last_obs, dict) and last_obs.get("t_utc"):
             boundary = last_obs
             if cfg and cfg.get("submission.strict") and predictions.get("origin_utc"):
-                # A stale observation is the persistence estimate at the cutoff.
                 boundary = {**last_obs, "t_utc": predictions["origin_utc"]}
             points.append(_official_point(boundary, style, tz))
         for point in track.get("points", []) or []:
@@ -506,6 +503,7 @@ def _export_official(
             "grids": len(grids),
             "occupancy_sources": len(channels),
             "tracks": len(tracks),
+            "track_points": sum(len(t["points"]) for t in tracks),
         },
         "warnings": warnings,
         "source_manifest": source_manifest,

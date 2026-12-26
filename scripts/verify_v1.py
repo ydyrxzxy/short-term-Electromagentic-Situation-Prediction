@@ -33,7 +33,8 @@ def synthetic(i):
         if result["warnings"]:
             raise ValueError(result["warnings"])
         track = result["tracks"][0]
-        xy = np.array([[p["east_m"],p["north_m"]] for p in [track["last_observed"],*track["points"]]])
+        start = track.get("origin_estimate",track["last_observed"])
+        xy = np.array([[p["east_m"],p["north_m"]] for p in [start,*track["points"]]])
         if xy.shape!=(61,2) or not np.isfinite(xy).all():
             raise ValueError("invalid trajectory")
         values.append(5*scores(xy[:1],xy[1:],target).mean())
@@ -96,17 +97,20 @@ def audit(root,data):
     return dict(files=len(files),missing=gaps)
 
 
-def main(config_path, radio, root, data, output, workers):
+def main(config_path, radio, root, data, output, workers, seed_offset=0):
     if output.exists():
         raise FileExistsError(output)
     cfg=load_config(config_path)
-    result=dict(profile=sha256_file(config_path),audit=audit(root,data),radio=radio_check(radio,cfg))
+    if seed_offset < 0:
+        raise ValueError("seed offset must be nonnegative")
+    result=dict(profile=sha256_file(config_path),audit=audit(root,data),radio=radio_check(radio,cfg),
+                first_seed=5000000+seed_offset)
     print("gaps", result["audit"],flush=True)
     for name,rows in result["radio"].items():
         print(name,rows["all"],flush=True)
     items=defaultdict(list)
     with Pool(workers,initializer=setup,initargs=(config_path,)) as pool:
-        for family,values in pool.imap(synthetic,range(200*len(TEST)),chunksize=10):
+        for family,values in pool.imap(synthetic,range(seed_offset,seed_offset+200*len(TEST)),chunksize=10):
             items[family].append(values)
     items["all"]=sum(items.values(),[])
     result["motion"]={k:stats(v) for k,v in items.items()}
@@ -119,4 +123,5 @@ if __name__=="__main__":
     for name in ("config-path","radio","root","data","output"):
         ap.add_argument("--"+name,type=Path,required=True)
     ap.add_argument("--workers",type=int,default=4)
+    ap.add_argument("--seed-offset",type=int,default=0)
     main(**vars(ap.parse_args()))

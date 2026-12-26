@@ -248,10 +248,20 @@ def _is_numeric_time(value: Any) -> bool:
 
 
 def _raw_track_points(track: dict[str, Any]) -> list[dict[str, Any]]:
+    if not isinstance(track, dict):
+        raise OfficialScoreError("each track must be an object")
     points = track.get("points")
     if not isinstance(points, list):
         raise OfficialScoreError("track is missing points")
     return points
+
+
+def track_source_id(track: dict[str, Any]) -> str | None:
+    """Preserve numeric zero and use the same ID for import, export and scoring."""
+    for key in ("source_id", "trajectory_id", "id"):
+        if track.get(key) not in (None, ""):
+            return str(track[key])
+    return None
 
 
 def _parse_track_file(obj: dict[str, Any], label: str) -> dict[str, Any]:
@@ -279,7 +289,7 @@ def _parse_track_file(obj: dict[str, Any], label: str) -> dict[str, Any]:
         raise OfficialScoreError(f"{label}: track point is missing t")
     out: list[dict[str, Any]] = []
     for track in tracks:
-        source_id = track.get("source_id", track.get("trajectory_id", track.get("id")))
+        source_id = track_source_id(track)
         points = []
         for point in _raw_track_points(track):
             if not isinstance(point, dict):
@@ -303,10 +313,10 @@ def _parse_track_file(obj: dict[str, Any], label: str) -> dict[str, Any]:
         points.sort(key=lambda item: item[0])
         if not points or any(a[0] == b[0] for a,b in zip(points,points[1:])):
             raise OfficialScoreError(f"{label}: empty track or duplicate timestamp")
-        if source_id not in (None, "") and any(r["source_id"] == str(source_id) for r in out):
+        if source_id is not None and any(r["source_id"] == source_id for r in out):
             raise OfficialScoreError(f"{label}: duplicate source_id {source_id}")
         out.append({
-            "source_id": str(source_id) if source_id not in (None, "") else None,
+            "source_id": source_id,
             "points": points,
         })
     return {"time_mode": time_mode, "coord_mode": coord_mode, "tracks": out}

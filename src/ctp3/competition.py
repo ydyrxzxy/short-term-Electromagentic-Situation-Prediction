@@ -1,5 +1,6 @@
 """Contest delivery and optional 10 m map. No access to future labels."""
 from pathlib import Path
+from collections import Counter
 from zipfile import ZIP_DEFLATED, ZipFile
 import json
 import numpy as np
@@ -14,7 +15,12 @@ def pack(directory: Path, history: Path, expected_tracks: int):
     """Check the bytes just written and package only the public task files."""
     grids = _grid_map(read_json(directory/PREDICTIONS[0]), "submission")
     channels = _channel_map(read_json(directory/PREDICTIONS[1]), "submission")
-    tracks = _parse_track_file(read_json(directory/PREDICTIONS[2]), "submission")["tracks"]
+    forecast = _parse_track_file(read_json(directory/PREDICTIONS[2]), "submission")
+    original = _parse_track_file(read_json(history/"track.json"), "history")
+    tracks = forecast["tracks"]
+    if (any(forecast[key] != original[key] for key in ("time_mode", "coord_mode"))
+            or Counter(t["source_id"] for t in tracks) != Counter(t["source_id"] for t in original["tracks"])):
+        raise ValueError("track identifiers or coordinate/time format mismatch")
     if (len(grids) != 5 or any(len(v) != 5 for v in grids.values())
             or grids.keys() != _grid_map(read_json(history/"field.json"), "history").keys()):
         raise ValueError("grid ID or forecast length mismatch")

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .selection import forest_gain, guarded_motion
+from .selection import forest_gain, guarded_motion, selector_in_domain
 
 BANDS = (0, 30, 90, 180, 300)
 OPTIONS = ("baseline", "hold", "drift", "linear", "repeat")
@@ -92,6 +92,71 @@ def bounded(path, anchor, speed):
     return result
 
 
+def align_start(times, positions, path, basis, speed, acceleration):
+    """Respect the five-second grid, including the boundary after a gap."""
+    anchor = np.asarray(positions[-1], float)
+    age = -times[-1]
+    delta = path[0] - anchor
+    distance = np.linalg.norm(delta)
+    boundary = None
+    if distance > 5*speed and age > 0 and basis == "confirmed_velocity":
+        # Only a confirmed straight course supports projecting a missing fix.
+        boundary = anchor + delta * min(age / (age+5), age*speed/distance)
+        anchor = boundary
+    elif distance >= 5*speed-1.e-6 and age <= 10:
+        # A distant dwell site can pull a track back at top speed immediately.
+        # Limit the initial change of velocity if the recent course is credible.
+        dt = times[-1] - np.asarray(times)
+        recent = (dt >= 3) & (dt <= 15)
+        if recent.sum() >= 3:
+            velocities = (anchor-np.asarray(positions)[recent])/dt[recent,None]
+            velocity = np.median(velocities, axis=0)
+            consistent = np.linalg.norm(velocities-velocity, axis=1) <= 5
+            if consistent.all() and np.linalg.norm(velocity) <= speed:
+                change = delta - 5*velocity
+                limit = acceleration * 5 * (age+2.5)
+                path = path.copy()
+                path[0] = anchor + 5*velocity + change*min(1.,limit/max(np.linalg.norm(change),1.e-8))
+    return bounded(path, anchor, speed), boundary
+
+
+def recover_course(times, positions, path, speed):
+    """Check a possible false return to an old site against a held-out tail."""
+    t = np.asarray(times, float)
+    if len(t) < 10 or t[-1] < -10 or t[-1] - t[0] < 75:
+        return None
+    # One fix per three seconds bounds pairwise cost and limits burst influence.
+    index = np.unique(np.searchsorted(t, t[-1] + np.arange(-105, 1, 3)))
+    a = t[index] - t[-1]
+    p = np.asarray(positions, float)[index]
+    n = np.searchsorted(a, -20, side="right")
+    if n < 7 or len(a)-n < 3 or a[n-1]-a[0] < 50:
+        return None
+    i, j = np.triu_indices(n, 1)
+    spans = a[j]-a[i]
+    far = spans >= 25
+    if far.sum() < 6:
+        return None
+    # Median long-baseline slopes resist individual swapped fixes. The final
+    # twenty seconds play no role in fitting velocity or position.
+    v = np.median((p[j[far]]-p[i[far]]) / spans[far, None], axis=0)
+    rate = np.linalg.norm(v)
+    if not 1.5 <= rate <= speed:
+        return None
+    intercept = np.median(p[:n]-a[:n,None]*v, axis=0)
+    good = np.linalg.norm(p-intercept-a[:,None]*v, axis=1) <= 20
+    if (not good[-1] or good[:n].mean() < .7 or good[n:].mean() < .7
+            or np.max(np.diff(a[good])) > 15 or np.ptp(a[good]) < 75):
+        return None
+    elapsed = H - t[-1]
+    line = p[-1] + elapsed[:,None]*v
+    # Only repair a contradictory near-term heading. Keep the long forecast.
+    if (path[5]-p[-1]) @ v > 0 or np.linalg.norm(line[5]-path[5]) <= 100:
+        return None
+    weight = np.clip((75-elapsed)/45, 0, 1)[:,None]
+    return path + weight*(line-path)
+
+
 def candidates(times, positions, base, speed):
     t, p = np.asarray(times,float), np.asarray(positions,float)
     hold = np.broadcast_to(p[-1],base.shape)
@@ -136,6 +201,16 @@ def supported(t, p, chosen, speed):
     from .short_window import motion_forecast
 
     t, p = np.asarray(t, float), np.asarray(p, float)
+    if np.any(np.diff(t) == 0):
+        # An exact repeat is one observation. Omit conflicting timestamps from
+        # both sides of a holdout, never resolve them using a later position.
+        starts = np.r_[0, np.flatnonzero(np.diff(t)) + 1]
+        low = np.minimum.reduceat(p, starts, axis=0)
+        high = np.maximum.reduceat(p, starts, axis=0)
+        valid = starts[np.all(low == high, axis=1)]
+        if len(valid) < 6:
+            return np.zeros_like(chosen)
+        t, p = t[valid], p[valid]
     keep = chosen.copy()
     cache = {}
     for lo, hi in zip(BANDS, BANDS[1:]):
@@ -181,11 +256,13 @@ def forecast(times, positions, base, speed, model, *, history=None):
         return fallback, rule
     x, paths = options
     chosen = np.zeros(len(H),int)
-    if model and np.max(abs((x-model["center"])/model["scale"])) <= 4:
-        gain = forest_gain(x.astype(np.float32),model["trees"]).reshape(len(BANDS)-1,-1)
+    if model and selector_in_domain(x, model):
+        gain = forest_gain(x.astype(np.float32),model["trees"]).reshape(len(BANDS)-1,len(OPTIONS)-1)
+        if not np.isfinite(gain).all():
+            raise ValueError("non-finite motion selector scores")
         for scores, lo, hi in zip(gain, BANDS, BANDS[1:]):
             winner = int(np.argmax(scores))+1
-            if scores[winner-1] > model["margin"] and np.isfinite(scores).all():
+            if scores[winner-1] > model["margin"]:
                 chosen[(H>lo)&(H<=hi)] = winner
     # Require actual movement evidence to replace an existing path.
     if x[8] < np.log1p(15) or x[0] > .7:

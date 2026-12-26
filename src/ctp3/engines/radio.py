@@ -1,7 +1,7 @@
 """Small-sample, minute-resolution alternatives to the short-window predictors."""
 import numpy as np
 
-from .selection import forest_gain
+from .selection import forest_gain, selector_in_domain
 
 
 def duration_duty(y):
@@ -59,23 +59,25 @@ def radio_choices(task, values, baseline):
     return features, np.array(paths)
 
 
-def predict_radio(task, values, times, original, model, warnings=None):
+def predict_radio(task, values, times, original, model, warnings=None, *, target=None, failures=None):
     if len(values)!=10 or len(original[0])!=5 or np.any(np.diff(times)!=1):
         return original
     if task=="occupancy" and times[-1]!=0:
         return original
     try:
         x, paths = radio_choices(task,values,original[0])
-        if np.max(abs((x-model["center"])/model["scale"]))>4:
+        if not selector_in_domain(x, model):
             return original
         scores = forest_gain(x.astype(np.float32),model["trees"])
-        if scores.shape != (len(paths)-1,):
-            raise ValueError("unexpected output width")
+        if scores.shape != (len(paths)-1,) or not np.isfinite(scores).all():
+            raise ValueError("invalid selector scores")
+        if scores.max() <= model["margin"]:
+            return original
     except (KeyError, ValueError, TypeError, IndexError, ArithmeticError) as exc:
         if warnings is not None:
-            warnings.append(f"{task} selector disabled: {exc}")
-        return original
-    if not np.isfinite(scores).all() or scores.max()<=model.get("margin",np.inf):
+            warnings.append(f"{task} selector disabled for {target}: {exc}")
+        if failures is not None:
+            failures.append(target)
         return original
     i = int(scores.argmax())+1
     # A pooled receiver model has no source identity. Do not allow a

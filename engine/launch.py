@@ -14,6 +14,7 @@ import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -79,6 +80,8 @@ def _summary(result: dict, output_dir: Path) -> dict:
         "ok": True,
         "task": "t3",
         "engine_version": predictions.get("engine_version"),
+        "config_file": manifest.get("config_file"),
+        "selector_tasks": manifest.get("selector_tasks", []),
         "origin_utc": predictions.get("origin_utc"),
         "horizon_minutes": predictions.get("horizon_minutes"),
         "field_unit": predictions.get("field_unit"),
@@ -91,9 +94,11 @@ def _summary(result: dict, output_dir: Path) -> dict:
             "occupancy_rows": sum(len(block.get("sources") or []) for block in occ_blocks),
             "tracks": len(track_rows),
             "track_points": sum(len(track.get("points") or []) for track in track_rows),
+            "submitted_track_points": (result.get("official_submission") or {}).get("counts", {}).get("track_points"),
         },
         "official_submission": bool(result.get("official_submission")),
         "fallback_used": bool(manifest.get("fallback_used")),
+        "runtime_fallbacks": manifest.get("runtime_fallbacks", {}),
         "disabled_models": manifest.get("disabled_models", []),
         "warnings": predictions.get("warnings", []),
         "output_dir": str(output_dir),
@@ -102,23 +107,32 @@ def _summary(result: dict, output_dir: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    _prepare_imports()
+    from ctp3.config import CONFIG_DIR, COMPETITION_PROFILES, prediction_config
+    from ctp3.service import EngineError, run_predict
+
     parser = argparse.ArgumentParser(description="第三题短时电磁态势预测")
     parser.add_argument("--history", default="data/history_real",
                         help="规范历史数据目录（默认 data/history_real）")
-    parser.add_argument("--config", default="configs/real_pipeline.json",
-                        help="预测配置（默认 configs/real_pipeline.json）")
-    parser.add_argument("--output", required=True, help="新的输出目录")
+    profiles = parser.add_mutually_exclusive_group()
+    profiles.add_argument("--config", help="显式指定预测配置文件")
+    profiles.add_argument("--profile", choices=COMPETITION_PROFILES,
+                          help="竞赛配置，正式 JSON 默认使用 default，备用 robust 或 baseline")
+    destinations = parser.add_mutually_exclusive_group(required=True)
+    destinations.add_argument("--output", help="新的输出目录")
+    destinations.add_argument("--runs-dir", help="在指定目录新建唯一运行目录，并在摘要后显示路径")
     parser.add_argument("--origin", default="", help="预测起点 ISO-8601（默认取历史最新时刻）")
     parser.add_argument("--minutes", type=int, default=5, help="预测视野（默认 5 分钟）")
     parser.add_argument("--grid-step", type=int, default=10, help="网格步长（默认 10 m）")
     args = parser.parse_args(argv)
 
-    _prepare_imports()
-    from ctp3.service import EngineError, run_predict
-
-    history = (ROOT / args.history).resolve() if not os.path.isabs(args.history) else Path(args.history)
-    config = (ROOT / args.config).resolve() if not os.path.isabs(args.config) else Path(args.config)
-    output = Path(args.output).resolve()
+    history = Path(args.history).resolve()
+    explicit = CONFIG_DIR / COMPETITION_PROFILES[args.profile] if args.profile else args.config
+    if args.runs_dir is not None:
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        output = Path(args.runs_dir).resolve() / f"run_{stamp}_{uuid4().hex[:16]}"
+    else:
+        output = Path(args.output).resolve()
     origin = _parse_origin(args.origin or None)
 
     try:
@@ -128,14 +142,19 @@ def main(argv: list[str] | None = None) -> int:
             minutes=args.minutes,
             grid_step=args.grid_step,
             origin=origin,
-            config_path=config,
+            config=prediction_config(history, explicit, legacy=CONFIG_DIR / "real_pipeline.json"),
         )
         summary = _summary(result, output)
+        summary["demo_input"] = history == (ROOT / "data/demo_input").resolve()
+        if summary["demo_input"]:
+            summary["warnings"] = [*summary["warnings"], "DEMO ONLY - do not submit sample results"]
         (output / "运行摘要.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
         print(json.dumps(summary, ensure_ascii=False))
+        if args.runs_dir is not None:
+            print(f"Output in \"{output}\"")
         return 0
     except EngineError as exc:
         print(f"第三题预测失败：{exc}", file=sys.stderr)

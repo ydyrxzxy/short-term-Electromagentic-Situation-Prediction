@@ -107,6 +107,7 @@ class FieldEngine:
         cell_neural: dict[str, tuple[float, np.ndarray, np.ndarray]] = {}
 
         short = {}
+        runtime_fallbacks = []
         for target in targets:
             s = cells.get(target.cell_id)
             if cfg.get("short_window") and s and s.values:
@@ -115,7 +116,8 @@ class FieldEngine:
                 if cfg.get("radio_model"):
                     from .radio import predict_radio
                     short[target.cell_id] = predict_radio(
-                        "field",s.values,s.times,short[target.cell_id],cfg["radio_model"],warnings)
+                        "field", s.values, s.times, short[target.cell_id], cfg["radio_model"], warnings,
+                        target=target.cell_id, failures=runtime_fallbacks)
                 if cfg.get("selector"):
                     from .selection import adjust_series
                     short[target.cell_id] = adjust_series(
@@ -258,6 +260,7 @@ class FieldEngine:
                 "field_rows_used": len(records),
                 "observed_cells": len(cells),
                 "neural_targets": sorted(cell_neural),
+                "runtime_fallbacks": runtime_fallbacks,
                 "target_cells": [t.cell_id for t in targets],
                 "targets": [{"cell_id": t.cell_id, "east_m": t.east_m, "north_m": t.north_m} for t in targets],
                 "bases": used_bases,

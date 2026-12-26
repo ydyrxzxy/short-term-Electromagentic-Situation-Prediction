@@ -102,7 +102,7 @@ def track_errors(track, origin, future, cutoff):
     """Interpolate the replay path at every reference second, including missing tracks."""
     if not track:
         return np.full(len(future), np.inf)
-    points = [track["last_observed"], *track["points"]]
+    points = [track.get("origin_estimate", track["last_observed"]), *track["points"]]
     times = [(parse_time(pt["t_utc"]) - origin).total_seconds() for pt in points]
     xy = np.column_stack([np.interp(future[:, 0] - cutoff, times, [pt[c] for pt in points])
                           for c in ("east_m", "north_m")])

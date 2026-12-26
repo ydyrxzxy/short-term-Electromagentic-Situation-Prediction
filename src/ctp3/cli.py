@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from .config import load_config
+from .config import load_config, prediction_config
 from .official_scoring import TASKS, score_official_directory
 from .scoring import score
 from .service import EngineError, run_predict
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "predict":
         try:
-            config = load_config(args.config)
+            config = prediction_config(args.history, args.config)
             origin = parse_time(args.origin) if args.origin else None
             result = run_predict(
                 args.history, args.output, minutes=args.minutes,

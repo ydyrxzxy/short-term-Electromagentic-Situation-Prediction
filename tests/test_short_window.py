@@ -1,13 +1,18 @@
 import json
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import numpy as np
 
 from ctp3.adapters.legacy_csv import _canonical_field
 from ctp3.calibration import FieldCalibrator
+from ctp3.competition import pack
 from ctp3.config import load_config
 from ctp3.engines.motion_selection import choose_course
 from ctp3.engines.short_window import duty_forecast, field_forecast, motion_forecast
@@ -170,6 +175,108 @@ class DeliveryTests(TestCase):
     def predict(self, dest="run", **kw):
         return run_predict(self.h, self.root/dest, config=self.config, **kw)
 
+    def test_implicit_v1_and_explicit_backups(self):
+        for name, version in [(None, "ctp3-1.0.0"), ("robust_v1.json", "ctp3-1.0.0-robust"),
+                              ("baseline_081.json", "ctp3-0.8.1")]:
+            out = self.root/(name or "default")
+            result = run_predict(self.h, out, config_path=ROOT/"configs"/name if name else None)
+            self.assertEqual(result["manifest"]["engine_version"], version)
+            self.assertEqual(result["manifest"]["config_file"], name or "official_pipeline.json")
+            self.assertEqual(result["manifest"]["selector_tasks"], [] if name else ["occupancy", "track"])
+            self.assertEqual(result["official_submission"]["counts"]["track_points"], 61)
+            self.assertTrue((out/"task3.zip").is_file())
+        (self.h/"track.json").unlink()
+        with self.assertRaises(EngineError):
+            run_predict(self.h, self.root/"partial")
+
+    def test_parallel_launcher_profiles_have_distinct_run_directories(self):
+        def launch(profile):
+            command = [sys.executable, "-X", "utf8", "-B", str(ROOT/"engine/launch.py"),
+                       "--history", str(self.h), "--runs-dir", str(self.root/"runs")]
+            if profile:
+                command += ["--profile", profile]
+            result = subprocess.run(command, capture_output=True, encoding="utf-8", timeout=60)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            summary = json.loads(result.stdout.splitlines()[0])
+            self.assertFalse(summary["demo_input"])
+            self.assertTrue((Path(summary["output_dir"])/"task3.zip").is_file())
+            return summary
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            runs = list(pool.map(launch, [None, "robust", "baseline"]))
+        self.assertEqual(len({r["output_dir"] for r in runs}), 3)
+        self.assertEqual([r["config_file"] for r in runs],
+                         ["official_pipeline.json", "robust_v1.json", "baseline_081.json"])
+
+    def test_id_aliases_survive_export_and_pack_checks(self):
+        points = [{"t":t, "x":t, "y":0} for t in range(0, 601, 5)]
+        write_json(self.h/"track.json", {"tracks":[{"id":0,"points":points},
+                   {"trajectory_id":"b","points":points},{"points":points}]})
+        self.predict()
+        path = self.root/"run/official/pred_track.json"
+        data = read_json(path)
+        self.assertEqual({x.get("source_id") for x in data["tracks"]}, {"0","b",None})
+        data["tracks"][0]["source_id"] = "unknown"
+        write_json(path, data)
+        with self.assertRaisesRegex(ValueError, "identifiers"):
+            pack(path.parent, self.h, 3)
+
+    def test_terminal_spike_only_on_coherent_single_jump(self):
+        def track(name, jump):
+            return {"source_id":name, "points":[{"t":t,"x":0 if t < jump else 3000,"y":0}
+                                                for t in range(0, 601, 5)]}
+        write_json(self.h/"track.json", {"tracks":[track("single",600),track("new_site",580)]})
+        result = self.predict()
+        self.assertEqual(result["diagnostics"]["track"]["rejected_terminal_ids"], ["single"])
+        rows = {r["source_id"]: r["points"] for r in read_json(
+            self.root/"run/official/pred_track.json")["tracks"]}
+        self.assertEqual({p["x"] for p in rows["single"]}, {0})
+        self.assertEqual(rows["new_site"][0]["x"], 3000)
+        old = run_predict(self.h,self.root/"old",config_path=ROOT/"configs/baseline_081.json")
+        self.assertEqual(old["predictions"]["track"][1]["last_observed"]["east_m"], 3000)
+
+    def test_gap_speed_bound_from_submitted_origin(self):
+        write_json(self.h/"track.json", {"tracks":[{"source_id":"a","points":[
+            {"t":t,"x":12*t,"y":0} for t in range(0,541,5)]}]})
+        result = self.predict()
+        row = result["predictions"]["track"][0]
+        self.assertEqual(row["last_observed"]["east_m"], 6480)
+        self.assertEqual(row["origin_estimate"]["east_m"], 7200)
+        self.assertEqual(result["diagnostics"]["track"]["delayed_observations_s"], {"a":60})
+        path = read_json(self.root/"run/official/pred_track.json")["tracks"][0]["points"]
+        self.assertEqual([p["x"] for p in path], list(range(7200,10801,60)))
+
+    def test_motion_failure_is_isolated_to_one_track(self):
+        def forecast(t, xy, *args):
+            if xy[0][1] == 0:
+                raise np.linalg.LinAlgError("singular")
+            return motion_forecast(t, xy, *args)
+        write_json(self.h/"track.json", {"tracks":[{"source_id":name,"points":[
+            {"t":t,"x":t,"y":y} for t in range(0,601,5)]} for name,y in [("a",0),("b",25)]]})
+        with patch("ctp3.engines.short_window.motion_forecast", side_effect=forecast):
+            result = self.predict()
+        self.assertTrue(result["manifest"]["fallback_used"])
+        self.assertEqual(result["manifest"]["runtime_fallbacks"], {"track":["a"]})
+        self.assertEqual([tr["points"][-1]["east_m"] for tr in result["predictions"]["track"]], [600,900])
+
+    def test_invalid_selector_output_is_reported_and_finite(self):
+        write_json(self.h/"occupancy_minutes.json", {"sources":{"a":[50]*10}})
+        self.config.set("occupancy.radio_model", {"center":[0]*14, "scale":[1e6]*14,
+                        "trees":[[[-1]+[float("nan")]*6]], "margin":0})
+        with patch("ctp3.engines.adaptive.forecast",return_value=(np.zeros((59,2)), "bad")):
+            result = self.predict()
+        self.assertTrue(result["manifest"]["fallback_used"])
+        self.assertEqual(result["manifest"]["runtime_fallbacks"], {"track":["T1"],"occupancy":["a"]})
+        self.assertEqual(result["predictions"]["occupancy"][0]["sources"][0]["pct"], 50)
+        self.assertEqual(len(result["predictions"]["track"][0]["points"]),60)
+
+    def test_vertical_fault_preserves_horizontal_motion(self):
+        with patch("ctp3.engines.adaptive.vertical", return_value=[float("nan")]*60):
+            result = self.predict()
+        self.assertEqual(result["manifest"]["runtime_fallbacks"], {"track":["T1"]})
+        points = result["predictions"]["track"][0]["points"]
+        self.assertEqual({p["up_m"] for p in points}, {15})
+        self.assertEqual(points[-1]["east_m"], 900)
+
     def test_duplicate_fixes_do_not_depend_on_input_order(self):
         points = [{"t":t, "x":t, "y":0} for t in range(0, 601, 5)]
         spikes = [{"t":t, "x":2500, "y":2000} for t in [590, 595, 600]]
@@ -269,10 +376,24 @@ class DeliveryTests(TestCase):
                         "a,30,125,100000000,25000,-66,-70\n")
         self.assertEqual(minute_duty(path, {"a"})["a"][:3],[50,100,None])
         result = self.predict()
-        self.assertEqual(result["predictions"]["sufficiency"]["occupancy_rows"],2)
+        self.assertEqual(result["predictions"]["sufficiency"]["occupancy_rows"],1)
+        self.assertEqual(result["manifest"]["runtime_fallbacks"], {"occupancy_minutes":["a"]})
+        self.assertEqual(result["predictions"]["occupancy"][0]["sources"][0]["pct"], 50)
         path.write_text(header + "a,599,601,100000000,25000,-66,-70\n")
         with self.assertRaises(ValueError):
             minute_duty(path, {"a"})
+
+    def test_stale_detail_never_overrides_summary_or_other_sources(self):
+        write_json(self.h/"occupancy.json", {"channel":[{"source_id":"a","occupancy":10},
+                                                       {"source_id":"b","occupancy":40}]})
+        write_json(self.h/"occupancy_minutes.json", {"sources":{"a":[90,95]+[None]*8,"b":[60]*10}})
+        result = self.predict()
+        rows = result["predictions"]["occupancy"][0]["sources"]
+        self.assertEqual({r["source"]:r["pct"] for r in rows},{"a":10,"b":60})
+        self.assertEqual(result["manifest"]["runtime_fallbacks"], {"occupancy_minutes":["a"]})
+        write_json(self.h/"occupancy_minutes.json", {"sources":{"a":[-1,95]+[None]*8}})
+        with self.assertRaises(EngineError):
+            self.predict("bad")
 
     def test_iso_explicit_cutoff(self):
         write_json(self.h/"track.json", {"tracks":[{"source_id":"a","points":[

@@ -2,13 +2,15 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import numpy as np
 
 from ctp3.config import load_config
 from ctp3.competition import pack
-from ctp3.engines.adaptive import H, imm_velocity, repeat_path, vertical, supported, bounded
+from ctp3.engines.adaptive import (H, align_start, bounded, imm_velocity, recover_course,
+                                   repeat_path, supported, vertical)
 from ctp3.engines.radio import duration_duty, predict_radio
 from ctp3.service import run_predict
 from ctp3.io import read_json, write_json
@@ -18,6 +20,43 @@ DEFAULT = ROOT/"configs/official_pipeline.json"
 
 
 class AdaptiveTests(TestCase):
+    def test_recent_course_needs_a_matching_holdout(self):
+        t = np.arange(-105., 1., 3.)
+        xy = np.column_stack([7*t, -2*t])
+        xy[4] += 900
+        backwards = np.column_stack([-5*H, H])
+        result = recover_course(t, xy, backwards, 50)
+        np.testing.assert_allclose(result[:6], np.column_stack([7*H, -2*H])[:6])
+        np.testing.assert_allclose(result[14:], backwards[14:])
+        self.assertIsNone(recover_course(t-30, xy, backwards, 50))
+        xy[-6:] = xy[-7]
+        self.assertIsNone(recover_course(t, xy, backwards, 50))
+
+    def test_unconfirmed_return_cannot_teleport_after_outage(self):
+        t = np.arange(-100., 1., 1.)
+        xy = np.column_stack([4*t, 0*t])
+        path = np.full((60,2), -1000.)
+        for age in [0, 1, 60]:
+            result, boundary = align_start(t-age, xy, path, "residence_filter", 50, 3)
+            self.assertIsNone(boundary)
+            steps = np.linalg.norm(np.diff(np.vstack([xy[-1],result]),axis=0),axis=1)
+            self.assertLessEqual(steps.max(), 250.00001)
+            if age <= 1:
+                self.assertLessEqual(np.linalg.norm(result[0]-[20,0]), 15*(age+2.5)+1.e-6)
+
+    def test_conflicts_do_not_disable_unrelated_motion_holdouts(self):
+        # One conflicting time early in the history, one repeated matching fix.
+        t = np.sort(np.r_[np.arange(-600., 1., 5.), -550, -500])
+        xy = np.zeros((len(t),2))
+        xy[np.searchsorted(t,-550)] = 2000
+        def candidates(a, b, base, speed):
+            self.assertTrue((np.diff(a)>0).all())
+            self.assertEqual(np.max(abs(b)),0)
+            return base, "baseline", (None, [np.full_like(base,500),np.zeros_like(base)])
+        with patch("ctp3.engines.adaptive.candidates",side_effect=candidates):
+            choice = supported(t,xy,np.ones(60,int),50.)
+        self.assertTrue(choice[:18].all())
+
     def test_filter_irregular_velocity_and_stop(self):
         t=np.arange(-100,1,4,dtype=float)
         t[1::2]+=.6
@@ -88,6 +127,10 @@ class AdaptiveTests(TestCase):
             result=run_predict(h,root/"out",config_path=cfgpath)
             self.assertIn("selectors",result["manifest"]["disabled_models"])
             self.assertTrue(result["manifest"]["fallback_used"])
+            run_predict(h, root/"robust", config_path=ROOT/"configs/robust_v1.json")
+            with ZipFile(root/"out/task3.zip") as actual, ZipFile(root/"robust/task3.zip") as backup:
+                for name in actual.namelist():
+                    self.assertEqual(actual.read(name), backup.read(name))
             with ZipFile(root/"out/task3.zip") as z:
                 track=json.loads(z.read("pred_track.json"))["tracks"][0]
                 self.assertEqual([p["t"] for p in track["points"]],list(range(600,901,5)))

@@ -27,6 +27,7 @@ from typing import Any
 
 from ..config import Config
 from ..io import read_json
+from ..official_scoring import track_source_id
 from ..schema import (
     CanonicalDataset, FieldRecord, GridSpec, OccupancyRecord, TargetCell, TrackRecord,
     normalise_field_unit,
@@ -105,7 +106,7 @@ class OfficialJsonAdapter:
         if isinstance(raw_track, dict) and isinstance(raw_track.get("tracks"), list):
             time_info["style"]["anonymous"] = [
                 f"T{i+1}" for i, track in enumerate(raw_track["tracks"])
-                if track.get("source_id") in (None, "") and not track.get("id")
+                if track_source_id(track) is None
             ]
         ds = CanonicalDataset()
         ds.metadata["adapter"] = "official_json"
@@ -146,14 +147,21 @@ class OfficialJsonAdapter:
             else:
                 ds.metadata["input_files"].append(str(detail))
                 series = read_json(detail)["sources"]
+            if not isinstance(series, dict):
+                raise ValueError("minute sources must be an object keyed by source ID")
+            max_age = self.config.get("occupancy.max_minute_age")
             for row in occ_records:
                 if row.source_id not in series:
                     continue
                 values = series[row.source_id]
                 if not isinstance(values, list) or not 1 <= len(values) <= 10:
                     raise ValueError("expected one to ten historical minutes per source")
-                if sum(v is not None for v in values) < 2:
-                    self.stats.warnings.append(f"{row.source_id}: using aggregate, insufficient minute data")
+                observed = [i for i, v in enumerate(values) if v is not None]
+                if any(isinstance(values[i], bool) or not 0 <= float(values[i]) <= 100 for i in observed):
+                    raise ValueError("minute occupancy outside [0,100]")
+                if len(observed) < 2 or (max_age is not None and len(values)-1-observed[-1] > max_age):
+                    self.stats.warnings.append(f"{row.source_id}: using aggregate, insufficient or stale minute data")
+                    ds.metadata.setdefault("minute_fallbacks", []).append(row.source_id)
                     continue
                 ds.occupancy.remove(row)
                 for i, value in enumerate(values):
@@ -187,11 +195,10 @@ class OfficialJsonAdapter:
             raise ValueError("track candidate coordinate or time format mismatch")
         style = time_info["style"]
         origin = time_info["origin_utc"]
-        known = {str(row["source_id"]) for row in primary["tracks"]
-                 if row.get("source_id") not in (None, "")}
+        known = {track_source_id(row) for row in primary["tracks"]}
         for row in extra["tracks"]:
-            source = row.get("source_id")
-            if source in (None, "") or str(source) not in known:
+            source = track_source_id(row)
+            if source is None or source not in known:
                 raise ValueError("track candidate needs a known source_id")
             for point in row["points"]:
                 stamp = _point_time(point["t"], time_mode=style["time_mode"],
@@ -211,7 +218,7 @@ class OfficialJsonAdapter:
             raise ValueError("expected 5 distinct grids with 10 historical values each")
         _channel_map(occ, "history")
         _parse_track_file(tracks, "history")
-        ids = [str(r["source_id"] if r.get("source_id") not in (None, "") else r.get("id") or f"T{i+1}")
+        ids = [track_source_id(r) or f"T{i+1}"
                for i, r in enumerate(tracks["tracks"])]
         if len(set(ids)) != len(ids) or any(not r["points"] for r in tracks["tracks"]):
             raise ValueError("empty or duplicate track")
@@ -431,9 +438,7 @@ class OfficialJsonAdapter:
             points = track.get("points")
             if not isinstance(points, list):
                 continue
-            source = track.get("source_id")
-            if source in (None, ""):
-                source = track.get("id") or f"T{t_index + 1}"
+            source = track_source_id(track) or f"T{t_index + 1}"
             for p in points:
                 if not isinstance(p, dict):
                     continue

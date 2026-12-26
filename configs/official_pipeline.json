@@ -6,7 +6,7 @@
     "tasks": ["occupancy", "track"]
   },
   "field": {"short_window": true},
-  "occupancy": {"short_window": true},
+  "occupancy": {"short_window": true, "max_minute_age": 1},
   "track": {"short_window": true, "max_age_s": 600, "adaptive": true, "validate_motion": true},
   "service": {"grid_step_m": 10, "official_field_unit": "dBV/m"},
   "submission": {"profile": "official", "strict": true}

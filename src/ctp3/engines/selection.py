@@ -90,6 +90,16 @@ def motion_choices(times, positions, offsets, baseline, max_speed, *, extended=F
     return features, paths
 
 
+def selector_in_domain(features, model):
+    """Distinguish broken selector parameters from an unfamiliar input."""
+    center, scale = (np.asarray(model[key], float) for key in ("center", "scale"))
+    if (center.shape != features.shape or scale.shape != features.shape
+            or not np.isfinite(center).all() or not np.isfinite(scale).all() or np.any(scale <= 0)
+            or not np.isfinite(model["margin"]) or not np.isfinite(features).all()):
+        raise ValueError("invalid selector parameters or features")
+    return np.max(abs((features-center)/scale)) <= 4
+
+
 def forest_gain(features, trees):
     # Each internal node stores feature index, threshold and right child.
     # In pre-order traversal the left child immediately follows its parent.
