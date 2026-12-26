@@ -35,8 +35,10 @@ def measure(root, history, repeat, output, profile=None):
             manifest = json.loads((dest/"manifest.json").read_text(encoding="utf-8"))
             if summary["disabled_models"] or not manifest["model_hashes"].get("selectors"):
                 raise ValueError("selector weights not loaded")
-            if profile == "v11" and not summary.get("refinement_loaded"):
+            if profile in ("v11", "rc2") and not summary.get("refinement_loaded"):
                 raise ValueError("refinement weights not loaded")
+            if profile == "rc2" and not summary.get("near_term_loaded"):
+                raise ValueError("near-term weights not loaded")
             with ZipFile(dest/"task3.zip") as archive:
                 if sorted(archive.namelist()) != files or archive.testzip():
                     raise ValueError("wrong submission files")
@@ -59,7 +61,7 @@ def measure(root, history, repeat, output, profile=None):
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root",type=Path,default=ROOT)
-    ap.add_argument("--profile",choices=["default","v11"])
+    ap.add_argument("--profile",choices=["default","v11","rc2"])
     ap.add_argument("--history",type=Path,required=True)
     ap.add_argument("--repeat",type=int,default=20)
     ap.add_argument("--output",type=Path,required=True)

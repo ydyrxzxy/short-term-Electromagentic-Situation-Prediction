@@ -13,6 +13,7 @@ COMPETITION_PROFILES = {
     "robust": "robust_v1.json",
     "baseline": "baseline_081.json",
     "v11": "challenger_v11.json",
+    "rc2": "challenger_rc2.json",
 }
 
 
@@ -255,20 +256,27 @@ def load_config(path: str | Path | None = None) -> Config:
                 spec["loaded"] = True
             except (OSError, TypeError, KeyError, ValueError) as exc:
                 data["selectors"] = {"loaded": False, "warning": f"selectors unavailable: {exc}"}
-        if "refinement" in data:
-            from .engines.refinement import ACTIONS
-            spec = data["refinement"]
+        for stage, param in (("refinement","refinement_model"), ("near_term","near_model")):
+            if stage not in data:
+                continue
+            if stage == "refinement":
+                from .engines.refinement import ACTIONS
+            else:
+                from .engines.near_term import ACTIONS
+            spec = data[stage]
             try:
                 if not data.get("selectors", {}).get("loaded") or "track" not in data["selectors"]["tasks"]:
                     raise ValueError("refinement requires the V1.0 trajectory selector")
+                if stage == "near_term" and not data.get("refinement",{}).get("loaded"):
+                    raise ValueError("near-term correction requires RC1")
                 raw = (p.parent / spec["file"]).read_bytes()
                 if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
-                    raise ValueError("refinement weight hash mismatch")
+                    raise ValueError(f"{stage} weight hash mismatch")
                 model = json.loads(raw)
                 if model["actions"] != list(ACTIONS) or not model["trees"]:
-                    raise ValueError("incompatible refinement actions or empty forest")
-                data["track"]["refinement_model"] = model
+                    raise ValueError("incompatible correction actions or empty forest")
+                data["track"][param] = model
                 spec["loaded"] = True
             except (OSError, TypeError, ValueError, KeyError) as exc:
-                data["refinement"] = {"loaded": False, "warning": f"refinement unavailable: {exc}"}
+                data[stage] = {"loaded": False, "warning": f"{stage} unavailable: {exc}"}
     return Config(data, source=source).validate()

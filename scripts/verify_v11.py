@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from train_v11 import REFERENCE, FIRST_SEED
+from train_rc2 import FIRST_SEED as RC2_SEED
 from train_selectors import (TrackEngine, data_groups, history, load_config, read_json,
                              sha256_file, write_json)
 from train_motion import simulate
@@ -49,18 +50,24 @@ def transfer(seed, family):
     return np.vstack([np.column_stack([idx,obs]),np.column_stack([t[600:],true[600:]])])
 
 
-def load_pair(candidate):
-    pair = [load_config(p) for p in (REFERENCE, candidate)]
+def load_pair(candidate, reference=REFERENCE):
+    pair = [load_config(p) for p in (reference, candidate)]
     if not all(c.get("selectors.loaded") for c in pair) or not pair[1].get("refinement.loaded"):
         raise ValueError("unverified or missing trajectory weights")
     if pair[0].get("selectors.sha256") != pair[1].get("selectors.sha256"):
         raise ValueError("mismatched V1.0 weights")
+    if any(c.get("refinement.warning") or c.get("near_term.warning") for c in pair):
+        raise ValueError("unavailable correction model")
+    if pair[0].get("refinement.loaded") and (
+            not pair[1].get("near_term.loaded") or
+            pair[0].get("refinement.sha256") != pair[1].get("refinement.sha256")):
+        raise ValueError("RC2 must use the same RC1 weights as the reference")
     return pair
 
 
-def setup(candidate):
+def setup(candidate, reference):
     global configs
-    configs = load_pair(candidate)
+    configs = load_pair(candidate,reference)
 
 
 def example(job):
@@ -115,14 +122,14 @@ def rolling(data, pair, output):
     print(summary)
 
 
-def evaluate(candidate, data, output, suite, seed, per_family, workers, split):
+def evaluate(candidate, data, output, suite, seed, per_family, workers, split, reference=REFERENCE):
     if output.exists():
         raise FileExistsError(output)
-    pair = load_pair(candidate)
+    pair = load_pair(candidate,reference)
     if split:
         meta = read_json(split)
         if (sha256_file(candidate) != meta["config_sha256"]
-                or sha256_file(REFERENCE) != meta["reference"]):
+                or sha256_file(reference) != meta["reference"]):
             raise ValueError("config changed since fitting")
         for name, digest in meta["inputs"].items():
             if sha256_file(data/name) != digest:
@@ -132,14 +139,17 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split):
     if suite == "rolling":
         return rolling(data,pair,output)
     if suite in ("stress","rehearsal"):
-        return (stress if suite=="stress" else rehearse)(data,output,REFERENCE,candidate)
+        return (stress if suite=="stress" else rehearse)(data,output,reference,candidate)
     families = TRANSFER if suite == "transfer" else TEST
     count = per_family*len(families)
-    if per_family < 1 or seed < 0 or (seed < FIRST_SEED+100000 and seed+count > FIRST_SEED):
+    # Include the V1 training stream and the separate noise generators in RC1 and RC2.
+    reserved = (2000000, FIRST_SEED, FIRST_SEED+1000000, RC2_SEED, RC2_SEED+1000000)
+    if per_family < 1 or seed < 0 or any(
+            seed < first+100000 and seed+count > first for first in reserved):
         raise ValueError("invalid simulation count or overlap with training seeds")
     groups = defaultdict(list)
     jobs = [(seed+i, families[i%len(families)]) for i in range(count)]
-    with Pool(workers, initializer=setup, initargs=(candidate,)) as pool:
+    with Pool(workers, initializer=setup, initargs=(candidate,reference)) as pool:
         for family, row in pool.imap(example,jobs,chunksize=10):
             groups[family].append(row)
     groups["all"] = sum(groups.values(),[])
@@ -152,13 +162,15 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split):
         means.append(rng.choice(diff,(2000,len(diff))).mean(1))
     ci = np.percentile(np.mean(means,axis=0),[2.5,97.5]).tolist()
     write_json(output,dict(seed=seed, suite=suite, metrics=summary, delta_ci95=ci,
-                           sha256=pair[1].get("refinement.sha256")))
+                           reference=pair[0].get("engine_version"),candidate=pair[1].get("engine_version"),
+                           sha256=pair[1].get("near_term.sha256") or pair[1].get("refinement.sha256")))
     print(summary["all"],"paired CI",ci)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--candidate",type=Path,default=REFERENCE.with_name("challenger_v11.json"))
+    ap.add_argument("--reference",type=Path,default=REFERENCE)
     ap.add_argument("--data",type=Path,required=True)
     ap.add_argument("--output",type=Path,required=True)
     ap.add_argument("--split",type=Path)

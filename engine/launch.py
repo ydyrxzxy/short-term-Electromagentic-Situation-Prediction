@@ -84,6 +84,8 @@ def _summary(result: dict, output_dir: Path) -> dict:
         "selector_tasks": manifest.get("selector_tasks", []),
         "refinement_loaded": "refinement" in manifest.get("model_hashes", {}),
         "refined_tracks": manifest.get("refined_tracks", []),
+        "near_term_loaded": "near_term" in manifest.get("model_hashes", {}),
+        "near_term_tracks": manifest.get("near_term_tracks", []),
         "origin_utc": predictions.get("origin_utc"),
         "horizon_minutes": predictions.get("horizon_minutes"),
         "field_unit": predictions.get("field_unit"),
@@ -119,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument("--config", help="显式指定预测配置文件")
     profiles.add_argument("--profile", choices=COMPETITION_PROFILES,
-                          help="竞赛配置，正式 JSON 默认使用 default，备用 robust 或 baseline，候选 v11")
+                          help="正式 JSON 默认使用 default，备用 robust 或 baseline，候选 v11 或 rc2")
     destinations = parser.add_mutually_exclusive_group(required=True)
     destinations.add_argument("--output", help="新的输出目录")
     destinations.add_argument("--runs-dir", help="在指定目录新建唯一运行目录，并在摘要后显示路径")
