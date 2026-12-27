@@ -131,6 +131,11 @@ class FieldEngine:
                     from .receiver import guarded_receiver
                     short[target.cell_id] = guarded_receiver(s.values,s.times,raw,short[target.cell_id],
                         cfg["receiver_model"],True,target.cell_id,warnings,runtime_fallbacks)
+                if cfg.get("resolution_model") and target.cell_id not in runtime_fallbacks:
+                    from .resolution import guarded as refine_radio
+                    short[target.cell_id] = refine_radio(s.values,s.times,raw,short[target.cell_id],
+                        cfg["resolution_model"],True,target.cell_id,warnings,runtime_fallbacks,
+                        masked=cfg.get("masked_model"),end=-1 if self.ds.metadata.get("official_json") else 0)
                 continue
             if model is not None:
                 neural = _neural_input(s, int(getattr(model, "history_steps", history)))

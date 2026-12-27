@@ -10,3 +10,5 @@ configs/challenger_rc31.json text eol=lf
 configs/rc31_models.json text eol=lf
 configs/challenger_rc32.json text eol=lf
 configs/rc32_models.json text eol=lf
+configs/challenger_rc33.json text eol=lf
+configs/rc33_models.json text eol=lf

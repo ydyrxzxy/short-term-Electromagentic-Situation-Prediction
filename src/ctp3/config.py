@@ -17,6 +17,7 @@ COMPETITION_PROFILES = {
     "rc3": "challenger_rc3.json",
     "rc31": "challenger_rc31.json",
     "rc32": "challenger_rc32.json",
+    "rc33": "challenger_rc33.json",
 }
 
 
@@ -330,4 +331,31 @@ def load_config(path: str | Path | None = None) -> Config:
                 spec["loaded"] = True
             except (OSError, TypeError, ValueError, KeyError) as exc:
                 data["transfer"] = {"loaded": False, "warning": f"transfer unavailable: {exc}"}
+        if "resolution" in data:
+            spec = data["resolution"]
+            try:
+                if not data.get("transfer",{}).get("loaded"):
+                    raise ValueError("RC3.3 requires the full RC3.2 profile")
+                raw = (p.parent / spec["file"]).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
+                    raise ValueError("resolution weight hash mismatch")
+                models = json.loads(raw)
+                from .engines.ambiguity import validate as validate_identity
+                from .engines.resolution import weights
+                motion = models["ambiguity"]
+                validate_identity(motion)
+                level = models["field"]
+                if not (0<=level["weight"]<=.5 and 0<=level["latest"]<=1):
+                    raise ValueError("invalid field shrinkage")
+                networks = weights(models["occupancy"])
+                masked_field = weights(models["masked_field"],42)
+                masked_duty = weights(models["masked_occupancy"],count=8)
+                data["field"]["resolution_model"] = level
+                data["occupancy"]["resolution_model"] = networks
+                data["field"]["masked_model"] = masked_field
+                data["occupancy"]["masked_model"] = masked_duty
+                data["track"]["ambiguity_model"] = motion
+                spec["loaded"] = True
+            except (OSError, TypeError, ValueError, KeyError) as exc:
+                data["resolution"] = {"loaded": False, "warning": f"resolution unavailable: {exc}"}
     return Config(data, source=source).validate()

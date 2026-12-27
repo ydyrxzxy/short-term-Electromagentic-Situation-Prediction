@@ -11,6 +11,7 @@ from train_rc2 import FIRST_SEED as RC2_SEED
 from prepare_rc3 import FIRST_SEED as RC3_SEED
 from prepare_rc31 import FIRST_SEED as RC31_SEED, CONFLICT_SEED, VARIED_SEED
 from train_departure import SEED as DEPARTURE_SEED
+from prepare_ambiguity import FIRST_SEED as AMBIGUITY_SEED
 from train_selectors import (TrackEngine, data_groups, history, load_config, read_json,
                              sha256_file, write_json)
 from train_motion import simulate
@@ -153,8 +154,11 @@ def load_pair(candidate, reference=REFERENCE):
     if pair[0].get("selectors.sha256") != pair[1].get("selectors.sha256"):
         raise ValueError("mismatched V1.0 weights")
     if any(c.get(f"{stage}.warning") for c in pair
-           for stage in ("refinement","near_term","recovery","correction","transfer")):
+           for stage in ("refinement","near_term","recovery","correction","transfer","resolution")):
         raise ValueError("unavailable correction model")
+    if pair[1].get("resolution.loaded") and pair[0].get("transfer.loaded") and (
+            pair[0].get("transfer.sha256") != pair[1].get("transfer.sha256")):
+        raise ValueError("RC3.3 requires the same RC3.2 weights")
     if pair[1].get("transfer.loaded") and pair[0].get("correction.loaded") and (
             pair[0].get("correction.sha256") != pair[1].get("correction.sha256")):
         raise ValueError("RC3.2 requires the same RC3.1 weights")
@@ -274,7 +278,7 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split, r
     # Include the V1 training stream and the separate noise generators in RC1 and RC2.
     reserved = (2000000, FIRST_SEED, FIRST_SEED+1000000, RC2_SEED, RC2_SEED+1000000,
                 RC3_SEED, RC3_SEED+1000000, RC31_SEED, RC31_SEED+1000000, CONFLICT_SEED, VARIED_SEED,
-                DEPARTURE_SEED)
+                DEPARTURE_SEED, AMBIGUITY_SEED)
     if per_family < 1 or seed < 0 or any(
             seed < first+100000 and seed+count > first for first in reserved):
         raise ValueError("invalid simulation count or overlap with training seeds")
@@ -294,7 +298,8 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split, r
     ci = np.percentile(np.mean(means,axis=0),[2.5,97.5]).tolist()
     write_json(output,dict(seed=seed, suite=suite, metrics=summary, delta_ci95=ci,
                            reference=pair[0].get("engine_version"),candidate=pair[1].get("engine_version"),
-                           sha256=pair[1].get("transfer.sha256") or pair[1].get("correction.sha256")
+                           sha256=pair[1].get("resolution.sha256") or pair[1].get("transfer.sha256")
+                           or pair[1].get("correction.sha256")
                            or pair[1].get("recovery.sha256")
                            or pair[1].get("near_term.sha256")
                            or pair[1].get("refinement.sha256")))

@@ -1,5 +1,7 @@
 # 短时电磁态势预测 V1.0.0 竞赛联调版
 
+运行 `.\run_task3.cmd .\input rc33` 对照 V1.1 RC3.3。检查运行摘要中 `resolution_loaded` 和 `transfer_loaded` 均为 true，查看 `identity_tracks`、`disabled_models`、`runtime_fallbacks`。尽量保留真实分钟记录及时间戳。模型可在部分历史缺失时预测，输入仅有汇总值时保持原有单值流程。训练、实测与分场景限制见 `docs/23_rc33.md`。
+
 运行 `.\run_task3.cmd .\input rc32` 对照 V1.1 RC3.2。检查 `transfer_loaded`、`departure_tracks` 和回退记录。分钟级占用度需要真实连续的十分钟历史，单值输入保持 RC3.1 的独立汇总预测。场强单位与标定、分设备复测和限制见 `docs/22_rc32.md`。
 
 运行 `.\run_task3.cmd .\input rc31` 可对照 V1.1 RC3.1。检查摘要中 `correction_loaded` 是否为 true，`corrected_tracks` 记录调整过的轨迹。此版本还校准连续十分钟的场强和占用度。随州九个计划时段的轨迹分小幅提升，场强与占用度分数持平。分场景结果与回退说明见 `docs/21_rc31.md`。

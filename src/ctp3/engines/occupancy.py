@@ -98,6 +98,11 @@ class OccupancyEngine:
                     from .receiver import guarded_receiver
                     short[source] = guarded_receiver(vals,tvals,raw,short[source],cfg["receiver_model"],
                                                      False,source,warnings,runtime_fallbacks)
+                if cfg.get("resolution_model") and source not in runtime_fallbacks:
+                    from .resolution import guarded as refine_radio
+                    short[source] = refine_radio(vals,tvals,raw,short[source],cfg["resolution_model"],
+                                                False,source,warnings,runtime_fallbacks,
+                                                masked=cfg.get("masked_model"))
                 continue
             if model is not None:
                 x = _neural_input(points, int(getattr(model, "history_steps", history)))

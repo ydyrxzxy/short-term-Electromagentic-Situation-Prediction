@@ -121,7 +121,7 @@ def run_predict(
     model_metadata: dict[str, Any] = {}
     disabled_models: list[str] = []
     model_notes: list[str] = []
-    for name in ("selectors", "refinement", "near_term", "recovery", "correction", "transfer"):
+    for name in ("selectors", "refinement", "near_term", "recovery", "correction", "transfer", "resolution"):
         if cfg.get(f"{name}.warning"):
             disabled_models.append(name)
             model_notes.append(cfg.get(f"{name}.warning"))
@@ -269,7 +269,7 @@ def run_predict(
     input_hash = input_fingerprint(input_files) if input_files else {"files": [], "hash": ""}
     model_versions: dict[str, str] = {}
     model_hashes: dict[str, str] = {}
-    for name in ("selectors", "refinement", "near_term", "recovery", "correction", "transfer"):
+    for name in ("selectors", "refinement", "near_term", "recovery", "correction", "transfer", "resolution"):
         if cfg.get(f"{name}.loaded"):
             model_versions[name] = cfg.get(f"{name}.file")
             model_hashes[name] = cfg.get(f"{name}.sha256")
@@ -281,7 +281,7 @@ def run_predict(
 
     def tracks_using(prefix):
         # Later stages keep the previous basis when they replace a path.
-        keys = ("basis","rc1_basis","rc2_basis","rc3_basis","rc31_basis")
+        keys = ("basis","rc1_basis","rc2_basis","rc3_basis","rc31_basis","rc32_basis")
         return [t["trajectory_id"] for t in tracks if any(t.get(k,"").startswith(prefix) for k in keys)]
 
     manifest = {
@@ -295,6 +295,7 @@ def run_predict(
         "recovery_tracks": tracks_using("recovery_"),
         "corrected_tracks": tracks_using("corrected_"),
         "departure_tracks": tracks_using("departure_"),
+        "identity_tracks": tracks_using("identity_"),
         "model_hashes": model_hashes,
         "calibration_id": str(cfg.get("field.calibration_path") or "none"),
         "field_unit_status": predictions["unit_status"],

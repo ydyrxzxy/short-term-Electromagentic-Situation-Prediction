@@ -23,7 +23,7 @@ class TrackEngine:
 
     def predict(self, origin: datetime, *, horizon_steps: int = 5, candidate_log=None,
                 refinement_log=None, near_log=None, recovery_log=None, correction_log=None,
-                departure_log=None) -> dict[str, Any]:
+                departure_log=None, ambiguity_log=None) -> dict[str, Any]:
         cfg = self.config.section("track")
         step_s = int(cfg["step_s"])
         horizon_s = int(horizon_steps) * 60
@@ -116,7 +116,8 @@ class TrackEngine:
                     near_model=cfg.get("near_model"), near_log=near_log,
                     recovery=cfg.get("recovery_model"), recovery_log=recovery_log,
                     correction=cfg.get("correction_model"), correction_log=correction_log,
-                    departure=cfg.get("departure_model"), departure_log=departure_log))
+                    departure=cfg.get("departure_model"), departure_log=departure_log,
+                    ambiguity=cfg.get("ambiguity_model"), ambiguity_log=ambiguity_log))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -317,7 +318,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
                  unfiltered=None, runtime_fallbacks=None, max_accel=3., refinement=None,
                  refinement_log=None, near_model=None, near_log=None,
                  recovery=None, recovery_log=None, correction=None, correction_log=None,
-                 departure=None, departure_log=None):
+                 departure=None, departure_log=None, ambiguity=None, ambiguity_log=None):
     from .short_window import motion_forecast
     if changed_at is not None:
         pts = [p for p in pts if p.t_utc >= changed_at]
@@ -380,11 +381,14 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
     rc2_basis = None
     rc3_basis = None
     rc31_basis = None
+    rc32_basis = None
     before_pause = None
     if adaptive and step_s == 5 and horizon_s == 300:
         from .adaptive import align_start
         path, boundary = align_start(times, xy, path, basis, max_speed, max_accel)
         reference_path = path.copy() if departure else None
+        if ambiguity or ambiguity_log is not None:
+            reference = np.vstack([xy[-1] if boundary is None else boundary,path])
         if ((refinement or refinement_log is not None) and changed_at is None
                 and tid not in (runtime_fallbacks or [])):
             from .refinement import choose, proposals
@@ -478,6 +482,26 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
                         boundary,path,basis = revised[0],revised[1:],"departure_return"
             except (KeyError,TypeError,IndexError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
                 record_failure(f"departure correction unavailable ({exc}), retaining RC3.1 path")
+        if ((ambiguity or ambiguity_log is not None) and changed_at is None
+                and tid not in (runtime_fallbacks or [])):
+            previous = np.vstack([xy[-1] if boundary is None else boundary,path])
+            if ambiguity_log is not None:
+                ambiguity_log[tid] = (np.column_stack([times,xy]),reference,previous,basis)
+            if ambiguity:
+                from . import ambiguity as identity
+                try:
+                    result = identity.recover_origin(times,xy,previous,basis,max_speed)
+                    if result is None:
+                        result = identity.recurring_stop(times,xy,previous,basis,max_speed)
+                    if result is None:
+                        options = identity.proposals(times,xy,reference,previous,basis,max_speed)
+                        result = identity.choose(options,ambiguity) if options is not None else None
+                    if result is not None:
+                        rc32_basis = basis
+                        revised,basis = result
+                        boundary,path = revised[0],revised[1:]
+                except (KeyError,TypeError,IndexError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
+                    record_failure(f"identity resolution unavailable ({exc}), retaining RC3.2 path")
     confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
     heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
     altitude = float(np.median(heights)) if heights else None
@@ -502,6 +526,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
         **({"rc2_basis": rc2_basis} if rc2_basis is not None else {}),
         **({"rc3_basis": rc3_basis} if rc3_basis is not None else {}),
         **({"rc31_basis": rc31_basis} if rc31_basis is not None else {}),
+        **({"rc32_basis": rc32_basis} if rc32_basis is not None else {}),
         "last_observed": point(last.t_utc, *xy[-1], last.up_m),
         **({"origin_estimate": point(origin, *boundary, last.up_m)} if boundary is not None else {}),
         "points": [point(origin + timedelta(seconds=s), *p, z) for s, p, z in zip(offsets, path, altitudes)],
