@@ -113,6 +113,7 @@ class FieldEngine:
             if cfg.get("short_window") and s and s.values:
                 from .short_window import field_forecast
                 short[target.cell_id] = field_forecast(s.values, horizon_steps)
+                raw = short[target.cell_id]
                 if cfg.get("radio_model"):
                     from .radio import predict_radio
                     short[target.cell_id] = predict_radio(
@@ -126,6 +127,10 @@ class FieldEngine:
                     from .calibration import guarded
                     short[target.cell_id] = guarded("field",s.values,s.times,short[target.cell_id],
                                                     cfg["minute_model"],target.cell_id,warnings,runtime_fallbacks)
+                if cfg.get("receiver_model") and target.cell_id not in runtime_fallbacks:
+                    from .receiver import guarded_receiver
+                    short[target.cell_id] = guarded_receiver(s.values,s.times,raw,short[target.cell_id],
+                        cfg["receiver_model"],True,target.cell_id,warnings,runtime_fallbacks)
                 continue
             if model is not None:
                 neural = _neural_input(s, int(getattr(model, "history_steps", history)))

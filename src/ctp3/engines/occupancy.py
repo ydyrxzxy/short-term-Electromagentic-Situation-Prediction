@@ -81,6 +81,7 @@ class OccupancyEngine:
             if cfg.get("short_window"):
                 from .short_window import duty_forecast
                 short[source] = duty_forecast(vals, horizon_steps, prior, times=tvals)
+                raw = short[source]
                 if cfg.get("radio_model"):
                     from .radio import predict_radio
                     short[source] = predict_radio(
@@ -93,6 +94,10 @@ class OccupancyEngine:
                     from .calibration import guarded
                     short[source] = guarded("occupancy",vals,tvals,short[source],cfg["minute_model"],
                                             source,warnings,runtime_fallbacks)
+                if cfg.get("receiver_model") and source not in runtime_fallbacks:
+                    from .receiver import guarded_receiver
+                    short[source] = guarded_receiver(vals,tvals,raw,short[source],cfg["receiver_model"],
+                                                     False,source,warnings,runtime_fallbacks)
                 continue
             if model is not None:
                 x = _neural_input(points, int(getattr(model, "history_steps", history)))

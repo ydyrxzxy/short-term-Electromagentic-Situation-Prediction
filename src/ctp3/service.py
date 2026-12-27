@@ -121,7 +121,7 @@ def run_predict(
     model_metadata: dict[str, Any] = {}
     disabled_models: list[str] = []
     model_notes: list[str] = []
-    for name in ("selectors", "refinement", "near_term", "recovery", "correction"):
+    for name in ("selectors", "refinement", "near_term", "recovery", "correction", "transfer"):
         if cfg.get(f"{name}.warning"):
             disabled_models.append(name)
             model_notes.append(cfg.get(f"{name}.warning"))
@@ -269,7 +269,7 @@ def run_predict(
     input_hash = input_fingerprint(input_files) if input_files else {"files": [], "hash": ""}
     model_versions: dict[str, str] = {}
     model_hashes: dict[str, str] = {}
-    for name in ("selectors", "refinement", "near_term", "recovery", "correction"):
+    for name in ("selectors", "refinement", "near_term", "recovery", "correction", "transfer"):
         if cfg.get(f"{name}.loaded"):
             model_versions[name] = cfg.get(f"{name}.file")
             model_hashes[name] = cfg.get(f"{name}.sha256")
@@ -279,19 +279,22 @@ def run_predict(
         if model_path and Path(model_path).exists():
             model_hashes[task] = sha256_file(model_path)
 
+    def tracks_using(prefix):
+        # Later stages keep the previous basis when they replace a path.
+        keys = ("basis","rc1_basis","rc2_basis","rc3_basis","rc31_basis")
+        return [t["trajectory_id"] for t in tracks if any(t.get(k,"").startswith(prefix) for k in keys)]
+
     manifest = {
         "schema_version": 1,
         "config_file": Path(cfg.source).name if cfg.source else None,
         "engine_version": cfg.get("engine_version", "ctp3"),
         "model_versions": model_versions,
         "selector_tasks": cfg.get("selectors.tasks", []) if cfg.get("selectors.loaded") else [],
-        "refined_tracks": [t["trajectory_id"] for t in tracks
-                           if t.get("rc1_basis", t.get("rc2_basis",t.get("rc3_basis",t["basis"]))).startswith("refined_")],
-        "near_term_tracks": [t["trajectory_id"] for t in tracks
-                             if t.get("rc2_basis",t.get("rc3_basis",t["basis"])).startswith("near_")],
-        "recovery_tracks": [t["trajectory_id"] for t in tracks
-                            if t.get("rc3_basis",t["basis"]).startswith("recovery_")],
-        "corrected_tracks": [t["trajectory_id"] for t in tracks if t["basis"].startswith("corrected_")],
+        "refined_tracks": tracks_using("refined_"),
+        "near_term_tracks": tracks_using("near_"),
+        "recovery_tracks": tracks_using("recovery_"),
+        "corrected_tracks": tracks_using("corrected_"),
+        "departure_tracks": tracks_using("departure_"),
         "model_hashes": model_hashes,
         "calibration_id": str(cfg.get("field.calibration_path") or "none"),
         "field_unit_status": predictions["unit_status"],

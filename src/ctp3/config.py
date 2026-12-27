@@ -16,6 +16,7 @@ COMPETITION_PROFILES = {
     "rc2": "challenger_rc2.json",
     "rc3": "challenger_rc3.json",
     "rc31": "challenger_rc31.json",
+    "rc32": "challenger_rc32.json",
 }
 
 
@@ -307,4 +308,26 @@ def load_config(path: str | Path | None = None) -> Config:
                 spec["loaded"] = True
             except (OSError, TypeError, ValueError, KeyError) as exc:
                 data["correction"] = {"loaded": False, "warning": f"correction unavailable: {exc}"}
+        if "transfer" in data:
+            spec = data["transfer"]
+            try:
+                if not data.get("correction",{}).get("loaded"):
+                    raise ValueError("RC3.2 requires the full RC3.1 profile")
+                raw = (p.parent / spec["file"]).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
+                    raise ValueError("transfer weight hash mismatch")
+                models = json.loads(raw)
+                for task in ("field","occupancy"):
+                    model = models[task]
+                    if (not model["trees"] or model["choice"] not in range(8)
+                            or not 0<model["weight"]<=1 or not 0<model["limit"]<=(4 if task=="field" else 15)):
+                        raise ValueError("invalid receiver model")
+                if not models["departure"]["trees"]:
+                    raise ValueError("empty departure model")
+                data["track"]["departure_model"] = models["departure"]
+                for task in ("field","occupancy"):
+                    data[task]["receiver_model"] = models[task]
+                spec["loaded"] = True
+            except (OSError, TypeError, ValueError, KeyError) as exc:
+                data["transfer"] = {"loaded": False, "warning": f"transfer unavailable: {exc}"}
     return Config(data, source=source).validate()

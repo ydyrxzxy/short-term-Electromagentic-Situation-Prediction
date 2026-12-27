@@ -22,7 +22,8 @@ class TrackEngine:
         self.scale_m = float(scale_m)
 
     def predict(self, origin: datetime, *, horizon_steps: int = 5, candidate_log=None,
-                refinement_log=None, near_log=None, recovery_log=None, correction_log=None) -> dict[str, Any]:
+                refinement_log=None, near_log=None, recovery_log=None, correction_log=None,
+                departure_log=None) -> dict[str, Any]:
         cfg = self.config.section("track")
         step_s = int(cfg["step_s"])
         horizon_s = int(horizon_steps) * 60
@@ -114,7 +115,8 @@ class TrackEngine:
                     refinement=cfg.get("refinement_model"), refinement_log=refinement_log,
                     near_model=cfg.get("near_model"), near_log=near_log,
                     recovery=cfg.get("recovery_model"), recovery_log=recovery_log,
-                    correction=cfg.get("correction_model"), correction_log=correction_log))
+                    correction=cfg.get("correction_model"), correction_log=correction_log,
+                    departure=cfg.get("departure_model"), departure_log=departure_log))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -314,7 +316,8 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
                  selector=None, candidate_log=None, adaptive=False, gain_model=None, warnings=None,
                  unfiltered=None, runtime_fallbacks=None, max_accel=3., refinement=None,
                  refinement_log=None, near_model=None, near_log=None,
-                 recovery=None, recovery_log=None, correction=None, correction_log=None):
+                 recovery=None, recovery_log=None, correction=None, correction_log=None,
+                 departure=None, departure_log=None):
     from .short_window import motion_forecast
     if changed_at is not None:
         pts = [p for p in pts if p.t_utc >= changed_at]
@@ -376,10 +379,12 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
     rc1_basis = None
     rc2_basis = None
     rc3_basis = None
+    rc31_basis = None
     before_pause = None
     if adaptive and step_s == 5 and horizon_s == 300:
         from .adaptive import align_start
         path, boundary = align_start(times, xy, path, basis, max_speed, max_accel)
+        reference_path = path.copy() if departure else None
         if ((refinement or refinement_log is not None) and changed_at is None
                 and tid not in (runtime_fallbacks or [])):
             from .refinement import choose, proposals
@@ -452,6 +457,27 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
                         path, basis = before_pause, "corrected_pause"
                 except (KeyError,TypeError,IndexError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
                     record_failure(f"trajectory correction unavailable ({exc}), retaining RC3 path")
+        if ((departure or departure_log is not None) and changed_at is None
+                and tid not in (runtime_fallbacks or [])):
+            from . import departure as leave
+            anchor = np.asarray(xy[-1]) if boundary is None else boundary
+            try:
+                opts = leave.proposals(times,xy,anchor,path,basis,max_speed)
+                if opts is not None:
+                    if departure_log is not None:
+                        departure_log[tid] = (anchor,path,opts)
+                    result = leave.choose(opts,departure) if departure else None
+                    if result is not None:
+                        rc31_basis = basis
+                        revised,basis = result
+                        boundary,path = revised[0],revised[1:]
+                if departure and rc31_basis is None and basis.startswith(("refined_","recovery_","near_")):
+                    revised = leave.uncertain_tail(times,xy,anchor,path,reference_path,max_speed)
+                    if revised is not None:
+                        rc31_basis = basis
+                        boundary,path,basis = revised[0],revised[1:],"departure_return"
+            except (KeyError,TypeError,IndexError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
+                record_failure(f"departure correction unavailable ({exc}), retaining RC3.1 path")
     confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
     heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
     altitude = float(np.median(heights)) if heights else None
@@ -475,6 +501,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
         **({"rc1_basis": rc1_basis} if rc1_basis is not None else {}),
         **({"rc2_basis": rc2_basis} if rc2_basis is not None else {}),
         **({"rc3_basis": rc3_basis} if rc3_basis is not None else {}),
+        **({"rc31_basis": rc31_basis} if rc31_basis is not None else {}),
         "last_observed": point(last.t_utc, *xy[-1], last.up_m),
         **({"origin_estimate": point(origin, *boundary, last.up_m)} if boundary is not None else {}),
         "points": [point(origin + timedelta(seconds=s), *p, z) for s, p, z in zip(offsets, path, altitudes)],
