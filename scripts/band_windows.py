@@ -10,7 +10,7 @@ from suizhou_samples import STARTS, frames
 from track_replay import extra_windows
 
 
-def bands(root, output):
+def bands(root, output, minutes=False):
     mapping = {}
     for key,start in {**STARTS,**extra_windows()}.items():
         for i in range(15):
@@ -23,7 +23,8 @@ def bands(root, output):
         raise ValueError("expected three archives")
     with output.open("x",newline="") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["trial","width","center","history","target"])
+        columns = list(range(15)) if minutes else ["history","target"]
+        writer.writerow(["trial","width","center",*columns])
         for archive in archives:
             rows = defaultdict(lambda:np.zeros((15,2)))
             for frame in frames(archive):
@@ -46,7 +47,10 @@ def bands(root, output):
                 if (r[:10,1]>0).sum()<5 or not r[10:,1].all():
                     continue
                 values = np.divide(r[:,0],r[:,1],out=np.full(15,np.nan),where=r[:,1]>0)
-                writer.writerow([*k,np.nanmean(values[:10]),values[10:].mean()])
+                if minutes:
+                    writer.writerow([*k,*values])
+                else:
+                    writer.writerow([*k,np.nanmean(values[:10]),values[10:].mean()])
                 n += 1
             print(archive.name,n,flush=True)
 
@@ -55,4 +59,5 @@ if __name__=="__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root",type=Path,required=True)
     ap.add_argument("--output",type=Path,required=True)
+    ap.add_argument("--minutes",action="store_true")
     bands(**vars(ap.parse_args()))

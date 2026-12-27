@@ -122,6 +122,10 @@ class FieldEngine:
                     from .selection import adjust_series
                     short[target.cell_id] = adjust_series(
                         "field", s.values, short[target.cell_id], cfg["selector"])
+                if cfg.get("minute_model"):
+                    from .calibration import guarded
+                    short[target.cell_id] = guarded("field",s.values,s.times,short[target.cell_id],
+                                                    cfg["minute_model"],target.cell_id,warnings,runtime_fallbacks)
                 continue
             if model is not None:
                 neural = _neural_input(s, int(getattr(model, "history_steps", history)))

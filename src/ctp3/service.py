@@ -121,7 +121,7 @@ def run_predict(
     model_metadata: dict[str, Any] = {}
     disabled_models: list[str] = []
     model_notes: list[str] = []
-    for name in ("selectors", "refinement", "near_term", "recovery"):
+    for name in ("selectors", "refinement", "near_term", "recovery", "correction"):
         if cfg.get(f"{name}.warning"):
             disabled_models.append(name)
             model_notes.append(cfg.get(f"{name}.warning"))
@@ -269,7 +269,7 @@ def run_predict(
     input_hash = input_fingerprint(input_files) if input_files else {"files": [], "hash": ""}
     model_versions: dict[str, str] = {}
     model_hashes: dict[str, str] = {}
-    for name in ("selectors", "refinement", "near_term", "recovery"):
+    for name in ("selectors", "refinement", "near_term", "recovery", "correction"):
         if cfg.get(f"{name}.loaded"):
             model_versions[name] = cfg.get(f"{name}.file")
             model_hashes[name] = cfg.get(f"{name}.sha256")
@@ -286,10 +286,12 @@ def run_predict(
         "model_versions": model_versions,
         "selector_tasks": cfg.get("selectors.tasks", []) if cfg.get("selectors.loaded") else [],
         "refined_tracks": [t["trajectory_id"] for t in tracks
-                           if t.get("rc1_basis", t.get("rc2_basis",t["basis"])).startswith("refined_")],
+                           if t.get("rc1_basis", t.get("rc2_basis",t.get("rc3_basis",t["basis"]))).startswith("refined_")],
         "near_term_tracks": [t["trajectory_id"] for t in tracks
-                             if t.get("rc2_basis",t["basis"]).startswith("near_")],
-        "recovery_tracks": [t["trajectory_id"] for t in tracks if t["basis"].startswith("recovery_")],
+                             if t.get("rc2_basis",t.get("rc3_basis",t["basis"])).startswith("near_")],
+        "recovery_tracks": [t["trajectory_id"] for t in tracks
+                            if t.get("rc3_basis",t["basis"]).startswith("recovery_")],
+        "corrected_tracks": [t["trajectory_id"] for t in tracks if t["basis"].startswith("corrected_")],
         "model_hashes": model_hashes,
         "calibration_id": str(cfg.get("field.calibration_path") or "none"),
         "field_unit_status": predictions["unit_status"],

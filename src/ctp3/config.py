@@ -15,6 +15,7 @@ COMPETITION_PROFILES = {
     "v11": "challenger_v11.json",
     "rc2": "challenger_rc2.json",
     "rc3": "challenger_rc3.json",
+    "rc31": "challenger_rc31.json",
 }
 
 
@@ -285,4 +286,25 @@ def load_config(path: str | Path | None = None) -> Config:
                 spec["loaded"] = True
             except (OSError, TypeError, ValueError, KeyError) as exc:
                 data[stage] = {"loaded": False, "warning": f"{stage} unavailable: {exc}"}
+        if "correction" in data:
+            spec = data["correction"]
+            try:
+                if not data.get("recovery",{}).get("loaded"):
+                    raise ValueError("RC3.1 requires the full RC3 profile")
+                raw = (p.parent / spec["file"]).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
+                    raise ValueError("correction weight hash mismatch")
+                models = json.loads(raw)
+                radio = models["radio"]
+                if not all(m["trees"] for m in (models["turn"],models["site"],radio["occupancy"],
+                                                 radio["occupancy"]["peer"])):
+                    raise ValueError("empty correction forest")
+                if set(radio["field"]["levels"])!={"quiet","active"}:
+                    raise ValueError("incomplete level calibration")
+                data["track"]["correction_model"] = models
+                for task in ("field","occupancy"):
+                    data[task]["minute_model"] = radio[task]
+                spec["loaded"] = True
+            except (OSError, TypeError, ValueError, KeyError) as exc:
+                data["correction"] = {"loaded": False, "warning": f"correction unavailable: {exc}"}
     return Config(data, source=source).validate()

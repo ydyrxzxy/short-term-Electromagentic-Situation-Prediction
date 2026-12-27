@@ -89,6 +89,10 @@ class OccupancyEngine:
                 if cfg.get("selector"):
                     from .selection import adjust_series
                     short[source] = adjust_series("occupancy", vals, short[source], cfg["selector"])
+                if cfg.get("minute_model"):
+                    from .calibration import guarded
+                    short[source] = guarded("occupancy",vals,tvals,short[source],cfg["minute_model"],
+                                            source,warnings,runtime_fallbacks)
                 continue
             if model is not None:
                 x = _neural_input(points, int(getattr(model, "history_steps", history)))

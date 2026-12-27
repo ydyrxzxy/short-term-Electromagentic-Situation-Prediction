@@ -1,0 +1,2896 @@
+{
+  "version": "ctp3-1.1.0-rc3.1",
+  "reference_commit": "5ae6ed5fd497194d8df6ef545d584f2109ad3cd5",
+  "scope": "Paired development results. RTK horizontal distance, radio proxies, repeated and overlapping observations. Day 29 was not used for fitting but was inspected during development. No official scores or independent competition test set.",
+  "training": {
+    "reference": "efdc6cb9129d5c0313a8de87d3dc6d1623506afcaf34a0bd121f0a1f697f0332",
+    "real_windows": 2406,
+    "first_seed": 101000000,
+    "simulated": 24000,
+    "conflicts": {
+      "reference": "efdc6cb9129d5c0313a8de87d3dc6d1623506afcaf34a0bd121f0a1f697f0332",
+      "first_seed": 103000000,
+      "simulated": 6000
+    },
+    "varied": {
+      "reference": "efdc6cb9129d5c0313a8de87d3dc6d1623506afcaf34a0bd121f0a1f697f0332",
+      "first_seed": 104000000,
+      "simulated": 12000
+    },
+    "config_sha256": "dab4d70e5f0ee8745aa5fd55549c36e110ae3cc82067c57a8dd15755e5cd9700",
+    "correction": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776",
+    "calibration": "e3593e26361940f6e97a83ed0a3e9590f6eaea2932384f1eb9f829c59ec108f2",
+    "stats": {
+      "turn": {
+        "real_windows": 12,
+        "real_series": 2,
+        "simulated": 11662
+      },
+      "site": {
+        "real_windows": 7,
+        "real_series": 4,
+        "simulated": 3522
+      }
+    },
+    "sklearn": "1.6.1",
+    "numpy": "2.2.6"
+  },
+  "radio": {
+    "reference": "efdc6cb9129d5c0313a8de87d3dc6d1623506afcaf34a0bd121f0a1f697f0332",
+    "channel_sha256": "ddb5bd0db09503b4709ae480462a93b036806ff648f00ee7826c153baa431484",
+    "band_sha256": "22a03d09ef7d524a2b89703d6062d02a7b9a8d4a9250250c89243b1c201b270d",
+    "sklearn": "1.6.1",
+    "numpy": "2.2.6",
+    "cross_fit": {
+      "quiet": {
+        "training": 6594,
+        "broadcast": 389,
+        "weights": [
+          0.25,
+          0.25
+        ],
+        "gains": [
+          0.0001194667414375597,
+          -5.686975534918679e-05,
+          9.309152676484131e-05,
+          8.605970339654355e-05
+        ],
+        "utility": 2.5245011238951572e-05
+      },
+      "active": {
+        "training": 2400,
+        "broadcast": 82,
+        "weights": [
+          0.25,
+          0.0
+        ],
+        "gains": [
+          -0.002630279150428454,
+          0.005008044946681939,
+          0.005249153843498302,
+          0.0059918270955250244
+        ],
+        "utility": 0.0015941969335449056
+      }
+    },
+    "field": {
+      "training": 9226,
+      "train_trials": 29,
+      "day29": {
+        "channel": {
+          "n": 2078,
+          "score": [
+            9.706929740134745,
+            9.717516843118384
+          ],
+          "mae": [
+            0.704488611760971,
+            0.6931723184060656
+          ],
+          "wins": 27,
+          "losses": 10
+        }
+      },
+      "trials": {
+        "channel": {
+          "29_0830": {
+            "n": 238,
+            "score": [
+              9.600840336134453,
+              9.626050420168067
+            ],
+            "mae": [
+              0.9267765795788658,
+              0.913761154845774
+            ],
+            "wins": 7,
+            "losses": 2
+          },
+          "29_0845": {
+            "n": 343,
+            "score": [
+              9.784256559766764,
+              9.793002915451895
+            ],
+            "mae": [
+              0.6020996961871646,
+              0.5980279537614221
+            ],
+            "wins": 3,
+            "losses": 0
+          },
+          "29_0900": {
+            "n": 329,
+            "score": [
+              9.72644376899696,
+              9.738601823708207
+            ],
+            "mae": [
+              0.6812444947894886,
+              0.676422738356381
+            ],
+            "wins": 2,
+            "losses": 0
+          },
+          "29_0915": {
+            "n": 341,
+            "score": [
+              9.741935483870968,
+              9.747800586510264
+            ],
+            "mae": [
+              0.6140920948754433,
+              0.6013288478029027
+            ],
+            "wins": 4,
+            "losses": 2
+          },
+          "29_0930": {
+            "n": 338,
+            "score": [
+              9.71301775147929,
+              9.718934911242604
+            ],
+            "mae": [
+              0.6252526884660826,
+              0.6113736588108922
+            ],
+            "wins": 3,
+            "losses": 2
+          },
+          "29_0955": {
+            "n": 382,
+            "score": [
+              9.714659685863875,
+              9.727748691099476
+            ],
+            "mae": [
+              0.665374753067313,
+              0.6508914318876649
+            ],
+            "wins": 6,
+            "losses": 2
+          },
+          "29_1015": {
+            "n": 107,
+            "score": [
+              9.476635514018692,
+              9.476635514018692
+            ],
+            "mae": [
+              1.287765476596381,
+              1.2610494670573094
+            ],
+            "wins": 2,
+            "losses": 2
+          }
+        }
+      }
+    },
+    "occupancy": {
+      "training": 21366,
+      "train_trials": 29,
+      "day29": {
+        "channel": {
+          "n": 2078,
+          "score": [
+            4.204042348411934,
+            4.204523580365736
+          ],
+          "mae": [
+            2.6089673188568145,
+            2.6042659909661263
+          ],
+          "wins": 15,
+          "losses": 15
+        },
+        "band": {
+          "n": 2473,
+          "score": [
+            4.08653457339264,
+            4.087343307723413
+          ],
+          "mae": [
+            3.246789862239548,
+            3.2240730479633872
+          ],
+          "wins": 27,
+          "losses": 23
+        }
+      },
+      "trials": {
+        "channel": {
+          "29_0830": {
+            "n": 238,
+            "score": [
+              4.168067226890757,
+              4.168067226890757
+            ],
+            "mae": [
+              3.3539283107808715,
+              3.3342531031453904
+            ],
+            "wins": 1,
+            "losses": 1
+          },
+          "29_0845": {
+            "n": 343,
+            "score": [
+              4.21865889212828,
+              4.21865889212828
+            ],
+            "mae": [
+              2.5977332716637234,
+              2.57514519925885
+            ],
+            "wins": 1,
+            "losses": 1
+          },
+          "29_0900": {
+            "n": 329,
+            "score": [
+              4.112462006079028,
+              4.100303951367781
+            ],
+            "mae": [
+              2.484931018088084,
+              2.4942137210743907
+            ],
+            "wins": 2,
+            "losses": 4
+          },
+          "29_0915": {
+            "n": 341,
+            "score": [
+              4.231671554252199,
+              4.217008797653959
+            ],
+            "mae": [
+              2.2556506388022513,
+              2.2639385908759118
+            ],
+            "wins": 3,
+            "losses": 6
+          },
+          "29_0930": {
+            "n": 338,
+            "score": [
+              4.295857988165681,
+              4.304733727810651
+            ],
+            "mae": [
+              2.0470832573933624,
+              2.0294127744820534
+            ],
+            "wins": 2,
+            "losses": 1
+          },
+          "29_0955": {
+            "n": 382,
+            "score": [
+              4.327225130890052,
+              4.345549738219895
+            ],
+            "mae": [
+              1.9491215140618035,
+              1.9576301010042392
+            ],
+            "wins": 5,
+            "losses": 1
+          },
+          "29_1015": {
+            "n": 107,
+            "score": [
+              3.7009345794392523,
+              3.7009345794392523
+            ],
+            "mae": [
+              6.625971086774153,
+              6.621328011705595
+            ],
+            "wins": 1,
+            "losses": 1
+          }
+        },
+        "band": {
+          "29_0830": {
+            "n": 401,
+            "score": [
+              3.5885286783042396,
+              3.596009975062344
+            ],
+            "mae": [
+              5.209416906934735,
+              5.169592693341009
+            ],
+            "wins": 2,
+            "losses": 0
+          },
+          "29_0845": {
+            "n": 374,
+            "score": [
+              4.147058823529412,
+              4.152406417112299
+            ],
+            "mae": [
+              2.6334681922158256,
+              2.603381410977425
+            ],
+            "wins": 5,
+            "losses": 3
+          },
+          "29_0900": {
+            "n": 366,
+            "score": [
+              4.284153005464481,
+              4.2923497267759565
+            ],
+            "mae": [
+              2.583912589376865,
+              2.5487969485889046
+            ],
+            "wins": 5,
+            "losses": 3
+          },
+          "29_0915": {
+            "n": 374,
+            "score": [
+              4.195187165775401,
+              4.1550802139037435
+            ],
+            "mae": [
+              2.6044947192715076,
+              2.6332003032951445
+            ],
+            "wins": 1,
+            "losses": 9
+          },
+          "29_0930": {
+            "n": 374,
+            "score": [
+              4.229946524064171,
+              4.2272727272727275
+            ],
+            "mae": [
+              2.5346621964890925,
+              2.5233509277246444
+            ],
+            "wins": 3,
+            "losses": 3
+          },
+          "29_0955": {
+            "n": 400,
+            "score": [
+              4.3625,
+              4.3825
+            ],
+            "mae": [
+              2.2263769973615863,
+              2.1975054642604146
+            ],
+            "wins": 8,
+            "losses": 4
+          },
+          "29_1015": {
+            "n": 184,
+            "score": [
+              3.5434782608695654,
+              3.5543478260869565
+            ],
+            "mae": [
+              6.506035611944702,
+              6.445920111897045
+            ],
+            "wins": 3,
+            "losses": 1
+          }
+        }
+      }
+    },
+    "sha256": "e3593e26361940f6e97a83ed0a3e9590f6eaea2932384f1eb9f829c59ec108f2"
+  },
+  "comparisons": {
+    "v1": {
+      "reference": "ctp3-1.0.0",
+      "reference_config_sha256": "3a106a9d35b5bf9125de886299ce60ec4f63c63159cd9db82c56ad895be0e92c",
+      "replay": {
+        "train": {
+          "field": {
+            "baseline": {
+              "points": 399,
+              "series": 82,
+              "missing": 0,
+              "mae_observed": 0.5272,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 10.0
+            },
+            "trained": {
+              "points": 399,
+              "series": 82,
+              "missing": 0,
+              "mae_observed": 0.5252,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 10.0
+            }
+          },
+          "occupancy": {
+            "baseline": {
+              "points": 15,
+              "series": 15,
+              "missing": 0,
+              "mae_observed": 1.5651,
+              "full_rate": 0.93333,
+              "score_fraction": 0.93333,
+              "score": 4.66665
+            },
+            "trained": {
+              "points": 15,
+              "series": 15,
+              "missing": 0,
+              "mae_observed": 1.5651,
+              "full_rate": 0.93333,
+              "score_fraction": 0.93333,
+              "score": 4.66665
+            }
+          },
+          "track": {
+            "baseline": {
+              "points": 12324,
+              "series": 48,
+              "missing": 784,
+              "mae_observed": 47.0649,
+              "full_rate": 0.83488,
+              "score_fraction": 0.82167,
+              "score": 4.10835,
+              "over_300m": 501
+            },
+            "trained": {
+              "points": 12324,
+              "series": 48,
+              "missing": 784,
+              "mae_observed": 47.0649,
+              "full_rate": 0.83488,
+              "score_fraction": 0.82167,
+              "score": 4.10835,
+              "over_300m": 501
+            }
+          }
+        },
+        "date": {
+          "field": {
+            "baseline": {
+              "points": 278,
+              "series": 57,
+              "missing": 0,
+              "mae_observed": 0.4635,
+              "full_rate": 0.9964,
+              "score_fraction": 0.9982,
+              "score": 9.982
+            },
+            "trained": {
+              "points": 278,
+              "series": 57,
+              "missing": 0,
+              "mae_observed": 0.4618,
+              "full_rate": 0.9964,
+              "score_fraction": 0.9982,
+              "score": 9.982
+            }
+          },
+          "occupancy": {
+            "baseline": {
+              "points": 8,
+              "series": 8,
+              "missing": 0,
+              "mae_observed": 1.3554,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 5.0
+            },
+            "trained": {
+              "points": 8,
+              "series": 8,
+              "missing": 0,
+              "mae_observed": 1.2504,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 5.0
+            }
+          },
+          "track": {
+            "baseline": {
+              "points": 5735,
+              "series": 21,
+              "missing": 172,
+              "mae_observed": 62.1885,
+              "full_rate": 0.83296,
+              "score_fraction": 0.84,
+              "score": 4.2,
+              "over_300m": 222
+            },
+            "trained": {
+              "points": 5735,
+              "series": 21,
+              "missing": 172,
+              "mae_observed": 61.901,
+              "full_rate": 0.834,
+              "score_fraction": 0.84048,
+              "score": 4.2024,
+              "over_300m": 219
+            }
+          }
+        },
+        "device": {
+          "track": {
+            "baseline": {
+              "points": 24733,
+              "series": 87,
+              "missing": 569,
+              "mae_observed": 67.3637,
+              "full_rate": 0.86565,
+              "score_fraction": 0.86931,
+              "score": 4.34655,
+              "over_300m": 1879
+            },
+            "trained": {
+              "points": 24733,
+              "series": 87,
+              "missing": 569,
+              "mae_observed": 67.3637,
+              "full_rate": 0.86565,
+              "score_fraction": 0.86931,
+              "score": 4.34655,
+              "over_300m": 1879
+            }
+          }
+        },
+        "device_date": {
+          "track": {
+            "baseline": {
+              "points": 7429,
+              "series": 26,
+              "missing": 53,
+              "mae_observed": 72.2143,
+              "full_rate": 0.90874,
+              "score_fraction": 0.90077,
+              "score": 4.50385,
+              "over_300m": 420
+            },
+            "trained": {
+              "points": 7429,
+              "series": 26,
+              "missing": 53,
+              "mae_observed": 72.2143,
+              "full_rate": 0.90874,
+              "score_fraction": 0.90077,
+              "score": 4.50385,
+              "over_300m": 420
+            }
+          }
+        },
+        "original": {
+          "track": {
+            "baseline": {
+              "points": 10052,
+              "series": 40,
+              "missing": 749,
+              "mae_observed": 31.3008,
+              "full_rate": 0.87256,
+              "score_fraction": 0.80975,
+              "score": 4.04875,
+              "over_300m": 362
+            },
+            "trained": {
+              "points": 10052,
+              "series": 40,
+              "missing": 749,
+              "mae_observed": 31.3008,
+              "full_rate": 0.87256,
+              "score_fraction": 0.80975,
+              "score": 4.04875,
+              "over_300m": 362
+            }
+          }
+        },
+        "other": {
+          "track": {
+            "baseline": {
+              "points": 22416,
+              "series": 79,
+              "missing": 220,
+              "mae_observed": 51.8395,
+              "full_rate": 0.91765,
+              "score_fraction": 0.9038,
+              "score": 4.519,
+              "over_300m": 1312
+            },
+            "trained": {
+              "points": 22416,
+              "series": 79,
+              "missing": 220,
+              "mae_observed": 51.8395,
+              "full_rate": 0.91765,
+              "score_fraction": 0.9038,
+              "score": 4.519,
+              "over_300m": 1312
+            }
+          }
+        },
+        "other_plan": {
+          "track": {
+            "baseline": {
+              "points": 9746,
+              "series": 34,
+              "missing": 402,
+              "mae_observed": 108.0692,
+              "full_rate": 0.77888,
+              "score_fraction": 0.81324,
+              "score": 4.0662,
+              "over_300m": 987
+            },
+            "trained": {
+              "points": 9746,
+              "series": 34,
+              "missing": 402,
+              "mae_observed": 108.0692,
+              "full_rate": 0.77888,
+              "score_fraction": 0.81324,
+              "score": 4.0662,
+              "over_300m": 987
+            }
+          }
+        },
+        "trials": {
+          "field": {
+            "baseline": {
+              "points": 677,
+              "series": 139,
+              "missing": 0,
+              "mae_observed": 0.5011,
+              "full_rate": 0.99852,
+              "score_fraction": 0.99926,
+              "score": 9.9926
+            },
+            "trained": {
+              "points": 677,
+              "series": 139,
+              "missing": 0,
+              "mae_observed": 0.4992,
+              "full_rate": 0.99852,
+              "score_fraction": 0.99926,
+              "score": 9.9926
+            }
+          },
+          "occupancy": {
+            "baseline": {
+              "points": 23,
+              "series": 23,
+              "missing": 0,
+              "mae_observed": 1.4921,
+              "full_rate": 0.95652,
+              "score_fraction": 0.95652,
+              "score": 4.7826
+            },
+            "trained": {
+              "points": 23,
+              "series": 23,
+              "missing": 0,
+              "mae_observed": 1.4556,
+              "full_rate": 0.95652,
+              "score_fraction": 0.95652,
+              "score": 4.7826
+            }
+          },
+          "track": {
+            "baseline": {
+              "points": 8007,
+              "series": 29,
+              "missing": 207,
+              "mae_observed": 76.6529,
+              "full_rate": 0.78619,
+              "score_fraction": 0.85138,
+              "score": 4.2569,
+              "over_300m": 361
+            },
+            "trained": {
+              "points": 8007,
+              "series": 29,
+              "missing": 207,
+              "mae_observed": 76.4478,
+              "full_rate": 0.78694,
+              "score_fraction": 0.85172,
+              "score": 4.2586,
+              "over_300m": 358
+            }
+          }
+        }
+      },
+      "rehearsal": {
+        "summary": {
+          "n": 8,
+          "pooled": {
+            "field": {
+              "baseline": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.4962,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              },
+              "trained": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.501,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              }
+            },
+            "occupancy": {
+              "baseline": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 3.6455,
+                "full_rate": 0.69565,
+                "score_fraction": 0.77391,
+                "score": 3.86955
+              },
+              "trained": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 3.6455,
+                "full_rate": 0.69565,
+                "score_fraction": 0.77391,
+                "score": 3.86955
+              }
+            },
+            "track": {
+              "baseline": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 78.0128,
+                "full_rate": 0.79802,
+                "score_fraction": 0.87741,
+                "score": 4.38705,
+                "over_300m": 361
+              },
+              "trained": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 77.8035,
+                "full_rate": 0.7988,
+                "score_fraction": 0.87778,
+                "score": 4.3889,
+                "over_300m": 358
+              }
+            }
+          }
+        },
+        "minutes": {
+          "n": 8,
+          "pooled": {
+            "field": {
+              "baseline": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.4962,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              },
+              "trained": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.501,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              }
+            },
+            "occupancy": {
+              "baseline": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 1.4921,
+                "full_rate": 0.95652,
+                "score_fraction": 0.95652,
+                "score": 4.7826
+              },
+              "trained": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 1.4556,
+                "full_rate": 0.95652,
+                "score_fraction": 0.95652,
+                "score": 4.7826
+              }
+            },
+            "track": {
+              "baseline": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 78.0128,
+                "full_rate": 0.79802,
+                "score_fraction": 0.87741,
+                "score": 4.38705,
+                "over_300m": 361
+              },
+              "trained": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 77.8035,
+                "full_rate": 0.7988,
+                "score_fraction": 0.87778,
+                "score": 4.3889,
+                "over_300m": 358
+              }
+            }
+          }
+        }
+      },
+      "corrected_tracks": 1,
+      "outages": {
+        "120": {
+          "n": 134,
+          "baseline": 3.835977916595772,
+          "candidate": 3.835977916595772,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            0.0,
+            0.0
+          ]
+        },
+        "180": {
+          "n": 134,
+          "baseline": 3.581139893181673,
+          "candidate": 3.6557667588533147,
+          "wins": 2,
+          "losses": 0,
+          "p10": [
+            0.0,
+            0.0
+          ]
+        },
+        "240": {
+          "n": 134,
+          "baseline": 3.619414917779158,
+          "candidate": 3.619414917779158,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            0.0,
+            0.0
+          ]
+        },
+        "60": {
+          "n": 134,
+          "baseline": 4.065811446151079,
+          "candidate": 4.065811446151079,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            1.0808400724997584,
+            1.0808400724997584
+          ]
+        }
+      },
+      "rolling": {
+        "360": {
+          "n": 133,
+          "baseline": 4.025517173001307,
+          "candidate": 4.036539082607344,
+          "wins": 4,
+          "losses": 1,
+          "p10": [
+            0.7249221020413504,
+            0.7249221020413504
+          ]
+        },
+        "420": {
+          "n": 134,
+          "baseline": 3.9877661579413286,
+          "candidate": 4.0010161441578616,
+          "wins": 5,
+          "losses": 0,
+          "p10": [
+            0.4976603875108544,
+            0.7805284987952633
+          ]
+        },
+        "480": {
+          "n": 134,
+          "baseline": 4.139582407520454,
+          "candidate": 4.150214862611521,
+          "wins": 6,
+          "losses": 1,
+          "p10": [
+            0.9684832365997826,
+            1.1410483688843673
+          ]
+        },
+        "540": {
+          "n": 135,
+          "baseline": 4.2515806205169735,
+          "candidate": 4.252980506506348,
+          "wins": 2,
+          "losses": 3,
+          "p10": [
+            1.8045864776710396,
+            1.8045864776710396
+          ]
+        },
+        "600": {
+          "n": 134,
+          "baseline": 4.354030921315324,
+          "candidate": 4.3546049060158545,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            2.910850761265539,
+            2.910850761265539
+          ]
+        }
+      },
+      "stress": {
+        "original": {
+          "n": 134,
+          "baseline": 4.354030921315324,
+          "candidate": 4.3546049060158545,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            2.910850761265539,
+            2.910850761265539
+          ]
+        },
+        "early": {
+          "n": 134,
+          "baseline": 4.139582407520454,
+          "candidate": 4.150214862611521,
+          "wins": 6,
+          "losses": 1,
+          "p10": [
+            0.9684832365997826,
+            1.1410483688843673
+          ]
+        },
+        "random_loss": {
+          "n": 134,
+          "baseline": 4.3469052349926445,
+          "candidate": 4.347060727309746,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            2.8713973500089294,
+            2.8713973500089294
+          ]
+        },
+        "stale": {
+          "n": 134,
+          "baseline": 4.065811446151079,
+          "candidate": 4.065811446151079,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            1.0808400724997584,
+            1.0808400724997584
+          ]
+        },
+        "noise": {
+          "n": 134,
+          "baseline": 4.210025320260884,
+          "candidate": 4.226189281688162,
+          "wins": 3,
+          "losses": 1,
+          "p10": [
+            1.33,
+            1.33
+          ]
+        },
+        "spikes": {
+          "n": 134,
+          "baseline": 4.2737970003851204,
+          "candidate": 4.274370338513736,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            1.526410533765472,
+            1.526410533765472
+          ]
+        },
+        "sparse": {
+          "n": 134,
+          "baseline": 4.137901875628511,
+          "candidate": 4.137901875628511,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            1.300776639907453,
+            1.300776639907453
+          ]
+        },
+        "terminal_jump": {
+          "n": 134,
+          "baseline": 4.317240416487025,
+          "candidate": 4.320728360650389,
+          "wins": 3,
+          "losses": 0,
+          "p10": [
+            1.8637691224652264,
+            1.8637691224652264
+          ]
+        }
+      },
+      "repeat": {
+        "reference": "3a106a9d35b5bf9125de886299ce60ec4f63c63159cd9db82c56ad895be0e92c",
+        "candidate": "dab4d70e5f0ee8745aa5fd55549c36e110ae3cc82067c57a8dd15755e5cd9700",
+        "count": 20,
+        "first_seed": 125000000,
+        "metrics": {
+          "noise": {
+            "tracks": 134,
+            "baseline": 4.20783534428795,
+            "candidate": 4.221703338382449,
+            "delta_min": -0.007068554951239037,
+            "delta_max": 0.023883722979239685,
+            "improved": 19,
+            "declined": 1
+          },
+          "irregular": {
+            "tracks": 134,
+            "baseline": 4.153190438436032,
+            "candidate": 4.173565856853369,
+            "delta_min": -0.013107549988077949,
+            "delta_max": 0.07321680567765565,
+            "improved": 18,
+            "declined": 2
+          },
+          "mixed": {
+            "tracks": 134,
+            "baseline": 4.162830787219307,
+            "candidate": 4.16471057453934,
+            "delta_min": -0.031288561334640974,
+            "delta_max": 0.017602276835527952,
+            "improved": 15,
+            "declined": 5
+          },
+          "early_mixed": {
+            "tracks": 134,
+            "baseline": 3.9944447884268386,
+            "candidate": 4.011605849276753,
+            "delta_min": -0.0014745323193450233,
+            "delta_max": 0.03954946288560812,
+            "improved": 19,
+            "declined": 1
+          },
+          "outage": {
+            "tracks": 134,
+            "baseline": 3.750356303666716,
+            "candidate": 3.7680180772759804,
+            "delta_min": 0.0,
+            "delta_max": 0.07462686567164178,
+            "improved": 9,
+            "declined": 0
+          },
+          "outage_noise": {
+            "tracks": 134,
+            "baseline": 3.63672127888806,
+            "candidate": 3.656998760451112,
+            "delta_min": 0.0,
+            "delta_max": 0.07334462156160937,
+            "improved": 10,
+            "declined": 0
+          }
+        }
+      },
+      "simulation": {
+        "seed": 121000000,
+        "suite": "simulation",
+        "metrics": {
+          "rest": {
+            "n": 500,
+            "baseline": 4.985812207885974,
+            "candidate": 4.987376133098782,
+            "wins": 6,
+            "losses": 0,
+            "p10": [
+              5.0,
+              5.0
+            ]
+          },
+          "linear": {
+            "n": 500,
+            "baseline": 2.895105693944962,
+            "candidate": 4.410348264503523,
+            "wins": 184,
+            "losses": 3,
+            "p10": [
+              0.0,
+              1.2909986670740232
+            ]
+          },
+          "stop": {
+            "n": 500,
+            "baseline": 2.6182777177302934,
+            "candidate": 3.0931956826468143,
+            "wins": 111,
+            "losses": 21,
+            "p10": [
+              0.02651294605326377,
+              0.1871923524072173
+            ]
+          },
+          "return": {
+            "n": 500,
+            "baseline": 2.651834012870191,
+            "candidate": 3.264400865263765,
+            "wins": 124,
+            "losses": 13,
+            "p10": [
+              0.2128952897787717,
+              0.43040078802998
+            ]
+          },
+          "lap": {
+            "n": 500,
+            "baseline": 4.086356850090717,
+            "candidate": 4.6045130506843135,
+            "wins": 85,
+            "losses": 3,
+            "p10": [
+              0.7527825870438332,
+              4.044041524319189
+            ]
+          },
+          "wander": {
+            "n": 500,
+            "baseline": 0.8041974644741793,
+            "candidate": 1.0019456464343344,
+            "wins": 159,
+            "losses": 54,
+            "p10": [
+              0.003908038898294802,
+              0.003501465019890449
+            ]
+          },
+          "depart": {
+            "n": 500,
+            "baseline": 1.7029837634256748,
+            "candidate": 2.699490003074619,
+            "wins": 155,
+            "losses": 0,
+            "p10": [
+              0.060613300430158994,
+              0.2562577223016381
+            ]
+          },
+          "pause": {
+            "n": 500,
+            "baseline": 1.4815304504431306,
+            "candidate": 2.3836819455899487,
+            "wins": 186,
+            "losses": 16,
+            "p10": [
+              0.014810998243370708,
+              0.0531212224665542
+            ]
+          },
+          "arrive": {
+            "n": 500,
+            "baseline": 3.727164262782588,
+            "candidate": 4.092878863474593,
+            "wins": 82,
+            "losses": 9,
+            "p10": [
+              0.08423490594478625,
+              0.1357635467400645
+            ]
+          },
+          "switch": {
+            "n": 500,
+            "baseline": 2.744866682618657,
+            "candidate": 3.0113053807406946,
+            "wins": 91,
+            "losses": 9,
+            "p10": [
+              0.07098533341185367,
+              0.07499919670624101
+            ]
+          },
+          "interrupted": {
+            "n": 500,
+            "baseline": 1.4124223150531916,
+            "candidate": 1.6016927547506212,
+            "wins": 84,
+            "losses": 10,
+            "p10": [
+              0.07482991049908512,
+              0.07656737775654558
+            ]
+          },
+          "switch_move": {
+            "n": 500,
+            "baseline": 0.43278494225091024,
+            "candidate": 2.2129878744935993,
+            "wins": 328,
+            "losses": 8,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "station": {
+            "n": 500,
+            "baseline": 4.980658240387202,
+            "candidate": 4.982984061166577,
+            "wins": 3,
+            "losses": 0,
+            "p10": [
+              5.0,
+              5.0
+            ]
+          },
+          "turn": {
+            "n": 500,
+            "baseline": 1.7639656785205668,
+            "candidate": 2.7800823249440816,
+            "wins": 203,
+            "losses": 15,
+            "p10": [
+              0.0005902439279702557,
+              0.054050342277042085
+            ]
+          },
+          "ellipse": {
+            "n": 500,
+            "baseline": 4.27787197373199,
+            "candidate": 4.577840467744046,
+            "wins": 66,
+            "losses": 3,
+            "p10": [
+              1.5890530474543352,
+              3.782795065558915
+            ]
+          },
+          "all": {
+            "n": 7500,
+            "baseline": 2.7043888170806816,
+            "candidate": 3.3136482212406873,
+            "wins": 1867,
+            "losses": 164,
+            "p10": [
+              0.05630638387135832,
+              0.11807391046804946
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.5796802786776857,
+          0.6406672447267484
+        ],
+        "reference": "ctp3-1.0.0",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "transfer": {
+        "seed": 122000000,
+        "suite": "transfer",
+        "metrics": {
+          "curved": {
+            "n": 1000,
+            "baseline": 0.5028946507094054,
+            "candidate": 0.7587653206072179,
+            "wins": 440,
+            "losses": 111,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "intermittent": {
+            "n": 1000,
+            "baseline": 0.4996454008240737,
+            "candidate": 0.7936826761594725,
+            "wins": 386,
+            "losses": 93,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "varying_speed": {
+            "n": 1000,
+            "baseline": 0.6147377052535619,
+            "candidate": 1.3755919767949454,
+            "wins": 618,
+            "losses": 49,
+            "p10": [
+              0.0,
+              0.008167292959526779
+            ]
+          },
+          "shuttle": {
+            "n": 1000,
+            "baseline": 1.9372908054483016,
+            "candidate": 3.000400659384476,
+            "wins": 467,
+            "losses": 43,
+            "p10": [
+              0.25400577725367346,
+              0.4886693358404957
+            ]
+          },
+          "all": {
+            "n": 4000,
+            "baseline": 0.8886421405588356,
+            "candidate": 1.482110158236528,
+            "wins": 1911,
+            "losses": 296,
+            "p10": [
+              0.0,
+              0.004280075438888223
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.5618429086290206,
+          0.6259551771359686
+        ],
+        "reference": "ctp3-1.0.0",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "gaps": {
+        "seed": 123000000,
+        "suite": "gaps",
+        "metrics": {
+          "outage_60": {
+            "n": 1000,
+            "baseline": 0.4665082741824821,
+            "candidate": 1.0902380280017219,
+            "wins": 384,
+            "losses": 24,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "outage_120": {
+            "n": 1000,
+            "baseline": 0.40389815396713313,
+            "candidate": 0.8374344836899051,
+            "wins": 185,
+            "losses": 13,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "outage_180": {
+            "n": 1000,
+            "baseline": 0.4028959555697727,
+            "candidate": 0.8332218068551249,
+            "wins": 156,
+            "losses": 6,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "outage_240": {
+            "n": 1000,
+            "baseline": 0.4031499188045343,
+            "candidate": 0.7391983891740458,
+            "wins": 133,
+            "losses": 4,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "all": {
+            "n": 4000,
+            "baseline": 0.41911307563098055,
+            "candidate": 0.8750231769301995,
+            "wins": 858,
+            "losses": 47,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.42266541092211046,
+          0.4911173916161519
+        ],
+        "reference": "ctp3-1.0.0",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "challenge": {
+        "seed": 124000000,
+        "suite": "challenge",
+        "metrics": {
+          "slalom": {
+            "n": 500,
+            "baseline": 0.03938605730695846,
+            "candidate": 0.6959830650849538,
+            "wins": 166,
+            "losses": 11,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "hairpin": {
+            "n": 500,
+            "baseline": 1.4741750450231197,
+            "candidate": 3.6574042512441656,
+            "wins": 317,
+            "losses": 0,
+            "p10": [
+              0.32527007876463,
+              0.48842781543903124
+            ]
+          },
+          "spiral": {
+            "n": 500,
+            "baseline": 0.3538224654772638,
+            "candidate": 4.300338920206104,
+            "wins": 459,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.6996959320309925
+            ]
+          },
+          "late_change": {
+            "n": 500,
+            "baseline": 0.04727382732256462,
+            "candidate": 0.9320763865317458,
+            "wins": 449,
+            "losses": 3,
+            "p10": [
+              0.0,
+              0.3031920379161487
+            ]
+          },
+          "all": {
+            "n": 2000,
+            "baseline": 0.4786643487824766,
+            "candidate": 2.3964506557667424,
+            "wins": 1391,
+            "losses": 14,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          1.8527901843074668,
+          1.9827837839311866
+        ],
+        "reference": "ctp3-1.0.0",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "bends": {
+        "seed": 126000000,
+        "suite": "bends",
+        "metrics": {
+          "uneven_turn": {
+            "n": 1000,
+            "baseline": 1.3675878212031447,
+            "candidate": 1.8407520919326466,
+            "wins": 523,
+            "losses": 215,
+            "p10": [
+              0.0,
+              0.11692222944129611
+            ]
+          },
+          "changing_turn": {
+            "n": 1000,
+            "baseline": 0.4636377823710043,
+            "candidate": 0.6702665808282858,
+            "wins": 324,
+            "losses": 82,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "all": {
+            "n": 2000,
+            "baseline": 0.9156128017870745,
+            "candidate": 1.2555093363804664,
+            "wins": 847,
+            "losses": 297,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.30011057157885185,
+          0.3807919248038753
+        ],
+        "reference": "ctp3-1.0.0",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "conflicts": {
+        "seed": 127000000,
+        "suite": "conflicts",
+        "metrics": {
+          "fixed_site": {
+            "n": 500,
+            "baseline": 4.866913943502655,
+            "candidate": 4.998407398122245,
+            "wins": 311,
+            "losses": 0,
+            "p10": [
+              4.677019508091681,
+              5.0
+            ]
+          },
+          "site_move": {
+            "n": 500,
+            "baseline": 2.361292614855675,
+            "candidate": 2.403974478914464,
+            "wins": 21,
+            "losses": 10,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "mixed_fixes": {
+            "n": 500,
+            "baseline": 3.099210355047609,
+            "candidate": 3.1665840736783375,
+            "wins": 296,
+            "losses": 17,
+            "p10": [
+              2.8811558182357295,
+              2.966666666666667
+            ]
+          },
+          "mobile_source": {
+            "n": 500,
+            "baseline": 0.26542360859946906,
+            "candidate": 1.0593438114804885,
+            "wins": 121,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "all": {
+            "n": 2000,
+            "baseline": 2.6482101305013517,
+            "candidate": 2.9070774405488837,
+            "wins": 749,
+            "losses": 27,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.222014132320046,
+          0.2976031238342023
+        ],
+        "reference": "ctp3-1.0.0",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      }
+    },
+    "rc3": {
+      "reference": "ctp3-1.1.0-rc3",
+      "reference_config_sha256": "efdc6cb9129d5c0313a8de87d3dc6d1623506afcaf34a0bd121f0a1f697f0332",
+      "replay": {
+        "train": {
+          "field": {
+            "baseline": {
+              "points": 399,
+              "series": 82,
+              "missing": 0,
+              "mae_observed": 0.5272,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 10.0
+            },
+            "trained": {
+              "points": 399,
+              "series": 82,
+              "missing": 0,
+              "mae_observed": 0.5252,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 10.0
+            }
+          },
+          "occupancy": {
+            "baseline": {
+              "points": 15,
+              "series": 15,
+              "missing": 0,
+              "mae_observed": 1.5651,
+              "full_rate": 0.93333,
+              "score_fraction": 0.93333,
+              "score": 4.66665
+            },
+            "trained": {
+              "points": 15,
+              "series": 15,
+              "missing": 0,
+              "mae_observed": 1.5651,
+              "full_rate": 0.93333,
+              "score_fraction": 0.93333,
+              "score": 4.66665
+            }
+          },
+          "track": {
+            "baseline": {
+              "points": 12324,
+              "series": 48,
+              "missing": 784,
+              "mae_observed": 47.0649,
+              "full_rate": 0.83488,
+              "score_fraction": 0.82167,
+              "score": 4.10835,
+              "over_300m": 501
+            },
+            "trained": {
+              "points": 12324,
+              "series": 48,
+              "missing": 784,
+              "mae_observed": 47.0649,
+              "full_rate": 0.83488,
+              "score_fraction": 0.82167,
+              "score": 4.10835,
+              "over_300m": 501
+            }
+          }
+        },
+        "date": {
+          "field": {
+            "baseline": {
+              "points": 278,
+              "series": 57,
+              "missing": 0,
+              "mae_observed": 0.4635,
+              "full_rate": 0.9964,
+              "score_fraction": 0.9982,
+              "score": 9.982
+            },
+            "trained": {
+              "points": 278,
+              "series": 57,
+              "missing": 0,
+              "mae_observed": 0.4618,
+              "full_rate": 0.9964,
+              "score_fraction": 0.9982,
+              "score": 9.982
+            }
+          },
+          "occupancy": {
+            "baseline": {
+              "points": 8,
+              "series": 8,
+              "missing": 0,
+              "mae_observed": 1.3554,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 5.0
+            },
+            "trained": {
+              "points": 8,
+              "series": 8,
+              "missing": 0,
+              "mae_observed": 1.2504,
+              "full_rate": 1.0,
+              "score_fraction": 1.0,
+              "score": 5.0
+            }
+          },
+          "track": {
+            "baseline": {
+              "points": 5735,
+              "series": 21,
+              "missing": 172,
+              "mae_observed": 62.1885,
+              "full_rate": 0.83296,
+              "score_fraction": 0.84,
+              "score": 4.2,
+              "over_300m": 222
+            },
+            "trained": {
+              "points": 5735,
+              "series": 21,
+              "missing": 172,
+              "mae_observed": 61.901,
+              "full_rate": 0.834,
+              "score_fraction": 0.84048,
+              "score": 4.2024,
+              "over_300m": 219
+            }
+          }
+        },
+        "device": {
+          "track": {
+            "baseline": {
+              "points": 24733,
+              "series": 87,
+              "missing": 569,
+              "mae_observed": 67.3637,
+              "full_rate": 0.86565,
+              "score_fraction": 0.86931,
+              "score": 4.34655,
+              "over_300m": 1879
+            },
+            "trained": {
+              "points": 24733,
+              "series": 87,
+              "missing": 569,
+              "mae_observed": 67.3637,
+              "full_rate": 0.86565,
+              "score_fraction": 0.86931,
+              "score": 4.34655,
+              "over_300m": 1879
+            }
+          }
+        },
+        "device_date": {
+          "track": {
+            "baseline": {
+              "points": 7429,
+              "series": 26,
+              "missing": 53,
+              "mae_observed": 72.2143,
+              "full_rate": 0.90874,
+              "score_fraction": 0.90077,
+              "score": 4.50385,
+              "over_300m": 420
+            },
+            "trained": {
+              "points": 7429,
+              "series": 26,
+              "missing": 53,
+              "mae_observed": 72.2143,
+              "full_rate": 0.90874,
+              "score_fraction": 0.90077,
+              "score": 4.50385,
+              "over_300m": 420
+            }
+          }
+        },
+        "original": {
+          "track": {
+            "baseline": {
+              "points": 10052,
+              "series": 40,
+              "missing": 749,
+              "mae_observed": 31.3008,
+              "full_rate": 0.87256,
+              "score_fraction": 0.80975,
+              "score": 4.04875,
+              "over_300m": 362
+            },
+            "trained": {
+              "points": 10052,
+              "series": 40,
+              "missing": 749,
+              "mae_observed": 31.3008,
+              "full_rate": 0.87256,
+              "score_fraction": 0.80975,
+              "score": 4.04875,
+              "over_300m": 362
+            }
+          }
+        },
+        "other": {
+          "track": {
+            "baseline": {
+              "points": 22416,
+              "series": 79,
+              "missing": 220,
+              "mae_observed": 51.8395,
+              "full_rate": 0.91765,
+              "score_fraction": 0.9038,
+              "score": 4.519,
+              "over_300m": 1312
+            },
+            "trained": {
+              "points": 22416,
+              "series": 79,
+              "missing": 220,
+              "mae_observed": 51.8395,
+              "full_rate": 0.91765,
+              "score_fraction": 0.9038,
+              "score": 4.519,
+              "over_300m": 1312
+            }
+          }
+        },
+        "other_plan": {
+          "track": {
+            "baseline": {
+              "points": 9746,
+              "series": 34,
+              "missing": 402,
+              "mae_observed": 108.0692,
+              "full_rate": 0.77888,
+              "score_fraction": 0.81324,
+              "score": 4.0662,
+              "over_300m": 987
+            },
+            "trained": {
+              "points": 9746,
+              "series": 34,
+              "missing": 402,
+              "mae_observed": 108.0692,
+              "full_rate": 0.77888,
+              "score_fraction": 0.81324,
+              "score": 4.0662,
+              "over_300m": 987
+            }
+          }
+        },
+        "trials": {
+          "field": {
+            "baseline": {
+              "points": 677,
+              "series": 139,
+              "missing": 0,
+              "mae_observed": 0.5011,
+              "full_rate": 0.99852,
+              "score_fraction": 0.99926,
+              "score": 9.9926
+            },
+            "trained": {
+              "points": 677,
+              "series": 139,
+              "missing": 0,
+              "mae_observed": 0.4992,
+              "full_rate": 0.99852,
+              "score_fraction": 0.99926,
+              "score": 9.9926
+            }
+          },
+          "occupancy": {
+            "baseline": {
+              "points": 23,
+              "series": 23,
+              "missing": 0,
+              "mae_observed": 1.4921,
+              "full_rate": 0.95652,
+              "score_fraction": 0.95652,
+              "score": 4.7826
+            },
+            "trained": {
+              "points": 23,
+              "series": 23,
+              "missing": 0,
+              "mae_observed": 1.4556,
+              "full_rate": 0.95652,
+              "score_fraction": 0.95652,
+              "score": 4.7826
+            }
+          },
+          "track": {
+            "baseline": {
+              "points": 8007,
+              "series": 29,
+              "missing": 207,
+              "mae_observed": 76.6529,
+              "full_rate": 0.78619,
+              "score_fraction": 0.85138,
+              "score": 4.2569,
+              "over_300m": 361
+            },
+            "trained": {
+              "points": 8007,
+              "series": 29,
+              "missing": 207,
+              "mae_observed": 76.4478,
+              "full_rate": 0.78694,
+              "score_fraction": 0.85172,
+              "score": 4.2586,
+              "over_300m": 358
+            }
+          }
+        }
+      },
+      "rehearsal": {
+        "summary": {
+          "n": 8,
+          "pooled": {
+            "field": {
+              "baseline": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.4962,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              },
+              "trained": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.501,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              }
+            },
+            "occupancy": {
+              "baseline": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 3.6455,
+                "full_rate": 0.69565,
+                "score_fraction": 0.77391,
+                "score": 3.86955
+              },
+              "trained": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 3.6455,
+                "full_rate": 0.69565,
+                "score_fraction": 0.77391,
+                "score": 3.86955
+              }
+            },
+            "track": {
+              "baseline": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 78.0128,
+                "full_rate": 0.79802,
+                "score_fraction": 0.87741,
+                "score": 4.38705,
+                "over_300m": 361
+              },
+              "trained": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 77.8035,
+                "full_rate": 0.7988,
+                "score_fraction": 0.87778,
+                "score": 4.3889,
+                "over_300m": 358
+              }
+            }
+          }
+        },
+        "minutes": {
+          "n": 8,
+          "pooled": {
+            "field": {
+              "baseline": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.4962,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              },
+              "trained": {
+                "points": 196,
+                "series": 40,
+                "missing": 0,
+                "mae_observed": 0.501,
+                "full_rate": 1.0,
+                "score_fraction": 1.0,
+                "score": 10.0
+              }
+            },
+            "occupancy": {
+              "baseline": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 1.4921,
+                "full_rate": 0.95652,
+                "score_fraction": 0.95652,
+                "score": 4.7826
+              },
+              "trained": {
+                "points": 23,
+                "series": 23,
+                "missing": 0,
+                "mae_observed": 1.4556,
+                "full_rate": 0.95652,
+                "score_fraction": 0.95652,
+                "score": 4.7826
+              }
+            },
+            "track": {
+              "baseline": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 78.0128,
+                "full_rate": 0.79802,
+                "score_fraction": 0.87741,
+                "score": 4.38705,
+                "over_300m": 361
+              },
+              "trained": {
+                "points": 7689,
+                "series": 27,
+                "missing": 48,
+                "mae_observed": 77.8035,
+                "full_rate": 0.7988,
+                "score_fraction": 0.87778,
+                "score": 4.3889,
+                "over_300m": 358
+              }
+            }
+          }
+        }
+      },
+      "corrected_tracks": 1,
+      "outages": {
+        "120": {
+          "n": 134,
+          "baseline": 3.835977916595772,
+          "candidate": 3.835977916595772,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            0.0,
+            0.0
+          ]
+        },
+        "180": {
+          "n": 134,
+          "baseline": 3.6557667588533147,
+          "candidate": 3.6557667588533147,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            0.0,
+            0.0
+          ]
+        },
+        "240": {
+          "n": 134,
+          "baseline": 3.619414917779158,
+          "candidate": 3.619414917779158,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            0.0,
+            0.0
+          ]
+        },
+        "60": {
+          "n": 134,
+          "baseline": 4.065811446151079,
+          "candidate": 4.065811446151079,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            1.0808400724997584,
+            1.0808400724997584
+          ]
+        }
+      },
+      "rolling": {
+        "360": {
+          "n": 133,
+          "baseline": 4.0334981318112195,
+          "candidate": 4.036539082607344,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            0.7249221020413504,
+            0.7249221020413504
+          ]
+        },
+        "420": {
+          "n": 134,
+          "baseline": 4.0010161441578616,
+          "candidate": 4.0010161441578616,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            0.7805284987952633,
+            0.7805284987952633
+          ]
+        },
+        "480": {
+          "n": 134,
+          "baseline": 4.144163075620334,
+          "candidate": 4.150214862611521,
+          "wins": 4,
+          "losses": 0,
+          "p10": [
+            1.1410483688843673,
+            1.1410483688843673
+          ]
+        },
+        "540": {
+          "n": 135,
+          "baseline": 4.252980506506348,
+          "candidate": 4.252980506506348,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            1.8045864776710396,
+            1.8045864776710396
+          ]
+        },
+        "600": {
+          "n": 134,
+          "baseline": 4.354030921315324,
+          "candidate": 4.3546049060158545,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            2.910850761265539,
+            2.910850761265539
+          ]
+        }
+      },
+      "stress": {
+        "original": {
+          "n": 134,
+          "baseline": 4.354030921315324,
+          "candidate": 4.3546049060158545,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            2.910850761265539,
+            2.910850761265539
+          ]
+        },
+        "early": {
+          "n": 134,
+          "baseline": 4.144163075620334,
+          "candidate": 4.150214862611521,
+          "wins": 4,
+          "losses": 0,
+          "p10": [
+            1.1410483688843673,
+            1.1410483688843673
+          ]
+        },
+        "random_loss": {
+          "n": 134,
+          "baseline": 4.3469052349926445,
+          "candidate": 4.347060727309746,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            2.8713973500089294,
+            2.8713973500089294
+          ]
+        },
+        "stale": {
+          "n": 134,
+          "baseline": 4.065811446151079,
+          "candidate": 4.065811446151079,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            1.0808400724997584,
+            1.0808400724997584
+          ]
+        },
+        "noise": {
+          "n": 134,
+          "baseline": 4.226146190960623,
+          "candidate": 4.226189281688162,
+          "wins": 1,
+          "losses": 1,
+          "p10": [
+            1.33,
+            1.33
+          ]
+        },
+        "spikes": {
+          "n": 134,
+          "baseline": 4.2737970003851204,
+          "candidate": 4.274370338513736,
+          "wins": 1,
+          "losses": 0,
+          "p10": [
+            1.526410533765472,
+            1.526410533765472
+          ]
+        },
+        "sparse": {
+          "n": 134,
+          "baseline": 4.137901875628511,
+          "candidate": 4.137901875628511,
+          "wins": 0,
+          "losses": 0,
+          "p10": [
+            1.300776639907453,
+            1.300776639907453
+          ]
+        },
+        "terminal_jump": {
+          "n": 134,
+          "baseline": 4.317240416487025,
+          "candidate": 4.320728360650389,
+          "wins": 3,
+          "losses": 0,
+          "p10": [
+            1.8637691224652264,
+            1.8637691224652264
+          ]
+        }
+      },
+      "repeat": {
+        "reference": "efdc6cb9129d5c0313a8de87d3dc6d1623506afcaf34a0bd121f0a1f697f0332",
+        "candidate": "dab4d70e5f0ee8745aa5fd55549c36e110ae3cc82067c57a8dd15755e5cd9700",
+        "count": 20,
+        "first_seed": 125000000,
+        "metrics": {
+          "noise": {
+            "tracks": 134,
+            "baseline": 4.221601651541855,
+            "candidate": 4.221703338382449,
+            "delta_min": -3.3290041763223144e-06,
+            "delta_max": 0.000496254823382003,
+            "improved": 19,
+            "declined": 1
+          },
+          "irregular": {
+            "tracks": 134,
+            "baseline": 4.171939343442484,
+            "candidate": 4.173565856853369,
+            "delta_min": -0.0005411471049150407,
+            "delta_max": 0.011305462993619564,
+            "improved": 13,
+            "declined": 1
+          },
+          "mixed": {
+            "tracks": 134,
+            "baseline": 4.164607617605461,
+            "candidate": 4.16471057453934,
+            "delta_min": -0.012927147261672545,
+            "delta_max": 0.0070923600403407505,
+            "improved": 18,
+            "declined": 2
+          },
+          "early_mixed": {
+            "tracks": 134,
+            "baseline": 4.007582327822791,
+            "candidate": 4.011605849276753,
+            "delta_min": 0.0024306148143651285,
+            "delta_max": 0.006041278695714247,
+            "improved": 20,
+            "declined": 0
+          },
+          "outage": {
+            "tracks": 134,
+            "baseline": 3.7680180772759804,
+            "candidate": 3.7680180772759804,
+            "delta_min": 0.0,
+            "delta_max": 0.0,
+            "improved": 0,
+            "declined": 0
+          },
+          "outage_noise": {
+            "tracks": 134,
+            "baseline": 3.656998760451112,
+            "candidate": 3.656998760451112,
+            "delta_min": 0.0,
+            "delta_max": 0.0,
+            "improved": 0,
+            "declined": 0
+          }
+        }
+      },
+      "simulation": {
+        "seed": 121000000,
+        "suite": "simulation",
+        "metrics": {
+          "rest": {
+            "n": 500,
+            "baseline": 4.985812207885974,
+            "candidate": 4.987376133098782,
+            "wins": 6,
+            "losses": 0,
+            "p10": [
+              5.0,
+              5.0
+            ]
+          },
+          "linear": {
+            "n": 500,
+            "baseline": 4.4105600257202955,
+            "candidate": 4.410348264503523,
+            "wins": 0,
+            "losses": 2,
+            "p10": [
+              1.2909986670740232,
+              1.2909986670740232
+            ]
+          },
+          "stop": {
+            "n": 500,
+            "baseline": 3.0931956826468143,
+            "candidate": 3.0931956826468143,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.1871923524072173,
+              0.1871923524072173
+            ]
+          },
+          "return": {
+            "n": 500,
+            "baseline": 3.264400865263765,
+            "candidate": 3.264400865263765,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.43040078802998,
+              0.43040078802998
+            ]
+          },
+          "lap": {
+            "n": 500,
+            "baseline": 4.443005450831728,
+            "candidate": 4.6045130506843135,
+            "wins": 36,
+            "losses": 0,
+            "p10": [
+              1.7426457495442593,
+              4.044041524319189
+            ]
+          },
+          "wander": {
+            "n": 500,
+            "baseline": 0.988186175301143,
+            "candidate": 1.0019456464343344,
+            "wins": 27,
+            "losses": 38,
+            "p10": [
+              0.00408018483935896,
+              0.003501465019890449
+            ]
+          },
+          "depart": {
+            "n": 500,
+            "baseline": 2.6982935773971968,
+            "candidate": 2.699490003074619,
+            "wins": 5,
+            "losses": 0,
+            "p10": [
+              0.24391200835547017,
+              0.2562577223016381
+            ]
+          },
+          "pause": {
+            "n": 500,
+            "baseline": 2.383777830413105,
+            "candidate": 2.3836819455899487,
+            "wins": 0,
+            "losses": 1,
+            "p10": [
+              0.0531212224665542,
+              0.0531212224665542
+            ]
+          },
+          "arrive": {
+            "n": 500,
+            "baseline": 4.092878863474593,
+            "candidate": 4.092878863474593,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.1357635467400645,
+              0.1357635467400645
+            ]
+          },
+          "switch": {
+            "n": 500,
+            "baseline": 3.0103879711924666,
+            "candidate": 3.0113053807406946,
+            "wins": 2,
+            "losses": 1,
+            "p10": [
+              0.07500106219076436,
+              0.07499919670624101
+            ]
+          },
+          "interrupted": {
+            "n": 500,
+            "baseline": 1.6012846431549224,
+            "candidate": 1.6016927547506212,
+            "wins": 1,
+            "losses": 1,
+            "p10": [
+              0.07837856596793474,
+              0.07656737775654558
+            ]
+          },
+          "switch_move": {
+            "n": 500,
+            "baseline": 2.2138566746718755,
+            "candidate": 2.2129878744935993,
+            "wins": 1,
+            "losses": 7,
+            "p10": [
+              0.0005643125723928457,
+              0.0
+            ]
+          },
+          "station": {
+            "n": 500,
+            "baseline": 4.980658240387202,
+            "candidate": 4.982984061166577,
+            "wins": 3,
+            "losses": 0,
+            "p10": [
+              5.0,
+              5.0
+            ]
+          },
+          "turn": {
+            "n": 500,
+            "baseline": 2.7802013051911993,
+            "candidate": 2.7800823249440816,
+            "wins": 0,
+            "losses": 1,
+            "p10": [
+              0.05468225035096962,
+              0.054050342277042085
+            ]
+          },
+          "ellipse": {
+            "n": 500,
+            "baseline": 4.568045585762429,
+            "candidate": 4.577840467744046,
+            "wins": 6,
+            "losses": 1,
+            "p10": [
+              3.4674377015777327,
+              3.782795065558915
+            ]
+          },
+          "all": {
+            "n": 7500,
+            "baseline": 3.300969673286314,
+            "candidate": 3.3136482212406873,
+            "wins": 87,
+            "losses": 52,
+            "p10": [
+              0.11766050464992568,
+              0.11807391046804946
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.007968810191666093,
+          0.017773348993240793
+        ],
+        "reference": "ctp3-1.1.0-rc3",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "transfer": {
+        "seed": 122000000,
+        "suite": "transfer",
+        "metrics": {
+          "curved": {
+            "n": 1000,
+            "baseline": 0.7594992548497979,
+            "candidate": 0.7587653206072179,
+            "wins": 74,
+            "losses": 78,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "intermittent": {
+            "n": 1000,
+            "baseline": 0.7922254397739612,
+            "candidate": 0.7936826761594725,
+            "wins": 1,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "varying_speed": {
+            "n": 1000,
+            "baseline": 1.3755919767949454,
+            "candidate": 1.3755919767949454,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.008167292959526779,
+              0.008167292959526779
+            ]
+          },
+          "shuttle": {
+            "n": 1000,
+            "baseline": 3.000400659384476,
+            "candidate": 3.000400659384476,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.4886693358404957,
+              0.4886693358404957
+            ]
+          },
+          "all": {
+            "n": 4000,
+            "baseline": 1.4819293327007952,
+            "candidate": 1.482110158236528,
+            "wins": 75,
+            "losses": 78,
+            "p10": [
+              0.0037241256316879064,
+              0.004280075438888223
+            ]
+          }
+        },
+        "delta_ci95": [
+          -0.004298842629218658,
+          0.004812106173448918
+        ],
+        "reference": "ctp3-1.1.0-rc3",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "gaps": {
+        "seed": 123000000,
+        "suite": "gaps",
+        "metrics": {
+          "outage_60": {
+            "n": 1000,
+            "baseline": 1.0806272042550804,
+            "candidate": 1.0902380280017219,
+            "wins": 18,
+            "losses": 7,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "outage_120": {
+            "n": 1000,
+            "baseline": 0.8374344836899051,
+            "candidate": 0.8374344836899051,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "outage_180": {
+            "n": 1000,
+            "baseline": 0.8332218068551249,
+            "candidate": 0.8332218068551249,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "outage_240": {
+            "n": 1000,
+            "baseline": 0.7391983891740458,
+            "candidate": 0.7391983891740458,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "all": {
+            "n": 4000,
+            "baseline": 0.8726204709935391,
+            "candidate": 0.8750231769301995,
+            "wins": 18,
+            "losses": 7,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.0004301139201566088,
+          0.004865924016460377
+        ],
+        "reference": "ctp3-1.1.0-rc3",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "challenge": {
+        "seed": 124000000,
+        "suite": "challenge",
+        "metrics": {
+          "slalom": {
+            "n": 500,
+            "baseline": 0.6921973223263697,
+            "candidate": 0.6959830650849538,
+            "wins": 9,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "hairpin": {
+            "n": 500,
+            "baseline": 3.6574042512441656,
+            "candidate": 3.6574042512441656,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.48842781543903124,
+              0.48842781543903124
+            ]
+          },
+          "spiral": {
+            "n": 500,
+            "baseline": 4.236169895669102,
+            "candidate": 4.300338920206104,
+            "wins": 40,
+            "losses": 0,
+            "p10": [
+              0.03156700361025874,
+              0.6996959320309925
+            ]
+          },
+          "late_change": {
+            "n": 500,
+            "baseline": 0.9320763865317458,
+            "candidate": 0.9320763865317458,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.3031920379161487,
+              0.3031920379161487
+            ]
+          },
+          "all": {
+            "n": 2000,
+            "baseline": 2.3794619639428456,
+            "candidate": 2.3964506557667424,
+            "wins": 49,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.011205805479028443,
+          0.023020649071526445
+        ],
+        "reference": "ctp3-1.1.0-rc3",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "bends": {
+        "seed": 126000000,
+        "suite": "bends",
+        "metrics": {
+          "uneven_turn": {
+            "n": 1000,
+            "baseline": 1.3506141884739564,
+            "candidate": 1.8407520919326466,
+            "wins": 476,
+            "losses": 164,
+            "p10": [
+              0.0,
+              0.11692222944129611
+            ]
+          },
+          "changing_turn": {
+            "n": 1000,
+            "baseline": 0.5219119879910045,
+            "candidate": 0.6702665808282858,
+            "wins": 230,
+            "losses": 69,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "all": {
+            "n": 2000,
+            "baseline": 0.9362630882324804,
+            "candidate": 1.2555093363804664,
+            "wins": 706,
+            "losses": 233,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.2829251630056977,
+          0.35675235056043797
+        ],
+        "reference": "ctp3-1.1.0-rc3",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      },
+      "conflicts": {
+        "seed": 127000000,
+        "suite": "conflicts",
+        "metrics": {
+          "fixed_site": {
+            "n": 500,
+            "baseline": 4.866913943502655,
+            "candidate": 4.998407398122245,
+            "wins": 311,
+            "losses": 0,
+            "p10": [
+              4.677019508091681,
+              5.0
+            ]
+          },
+          "site_move": {
+            "n": 500,
+            "baseline": 2.405486201525483,
+            "candidate": 2.403974478914464,
+            "wins": 0,
+            "losses": 10,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "mixed_fixes": {
+            "n": 500,
+            "baseline": 3.0981918573135445,
+            "candidate": 3.1665840736783375,
+            "wins": 296,
+            "losses": 16,
+            "p10": [
+              2.8800927184104164,
+              2.966666666666667
+            ]
+          },
+          "mobile_source": {
+            "n": 500,
+            "baseline": 1.0593438114804885,
+            "candidate": 1.0593438114804885,
+            "wins": 0,
+            "losses": 0,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          },
+          "all": {
+            "n": 2000,
+            "baseline": 2.8574839534555427,
+            "candidate": 2.9070774405488837,
+            "wins": 607,
+            "losses": 26,
+            "p10": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "delta_ci95": [
+          0.046359331541553736,
+          0.05287894632063164
+        ],
+        "reference": "ctp3-1.1.0-rc3",
+        "candidate": "ctp3-1.1.0-rc3.1",
+        "sha256": "34c8628b6435ffd267215f2afdeb2063dfa5cdd0467e80de1b0fba200f374776"
+      }
+    }
+  },
+  "development": {
+    "rejected_origin_rule_other_plan": {
+      "track": {
+        "baseline": {
+          "points": 9746,
+          "series": 34,
+          "missing": 402,
+          "mae_observed": 108.0692,
+          "full_rate": 0.77888,
+          "score_fraction": 0.81324,
+          "score": 4.0662,
+          "over_300m": 987
+        },
+        "trained": {
+          "points": 9746,
+          "series": 34,
+          "missing": 402,
+          "mae_observed": 108.3573,
+          "full_rate": 0.77888,
+          "score_fraction": 0.81294,
+          "score": 4.0647,
+          "over_300m": 993
+        }
+      }
+    },
+    "first_model_station": {
+      "n": 500,
+      "baseline": 4.967381167905826,
+      "candidate": 4.965161300989606,
+      "wins": 0,
+      "losses": 1,
+      "p10": [
+        5.0,
+        5.0
+      ]
+    },
+    "first_model_transfer_vs_rc3": {
+      "n": 4000,
+      "baseline": 1.4460639721089699,
+      "candidate": 1.4442995325006764,
+      "wins": 80,
+      "losses": 87,
+      "p10": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

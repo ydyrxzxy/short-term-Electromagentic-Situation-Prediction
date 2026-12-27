@@ -9,6 +9,7 @@ import numpy as np
 from train_v11 import REFERENCE, FIRST_SEED
 from train_rc2 import FIRST_SEED as RC2_SEED
 from prepare_rc3 import FIRST_SEED as RC3_SEED
+from prepare_rc31 import FIRST_SEED as RC31_SEED, CONFLICT_SEED, VARIED_SEED
 from train_selectors import (TrackEngine, data_groups, history, load_config, read_json,
                              sha256_file, write_json)
 from train_motion import simulate
@@ -21,6 +22,35 @@ from verify_v1 import stats
 TRANSFER = ("curved", "intermittent", "varying_speed", "shuttle")
 CHALLENGE = ("slalom", "hairpin", "spiral", "late_change")
 BENDS = ("uneven_turn", "changing_turn")
+CONFLICTS = ("fixed_site","site_move","mixed_fixes","mobile_source")
+
+
+def conflict_trial(seed,family):
+    """New switch sequences, including real departures and clean future labels."""
+    rng = np.random.default_rng(seed)
+    t = np.arange(900.)
+    angle = rng.uniform(-np.pi,np.pi)
+    direction = np.array([np.cos(angle),np.sin(angle)])
+    offset = rng.uniform(300,1300)*direction
+    alt = np.array([-offset[1],offset[0]])*rng.uniform(.5,1.25)
+    truth = np.zeros((900,2))
+    if family=="site_move":
+        truth[t>=rng.integers(400,600)] = alt
+    if family=="mobile_source":
+        truth = np.maximum(t-rng.integers(250,540),0)[:,None]*rng.uniform(2,10)*direction
+    # Unrelated sites recur with random burst lengths and uneven gaps.
+    obs = truth.copy()
+    i = int(rng.integers(0,100))
+    end = 900 if family=="mixed_fixes" else 600
+    while i<end:
+        length = rng.integers(1,7)
+        obs[i:min(end,i+length)] = offset if rng.random()<.8 else alt
+        i += length+rng.integers(1,12)
+    if rng.random()<.5:
+        obs[600-rng.integers(2,8):600] = offset
+    obs[:600] += rng.normal(0,rng.uniform(.2,12.),(600,2))
+    idx = np.r_[np.flatnonzero(rng.random(600)>.12),np.arange(600,900)]
+    return np.column_stack([t[idx],obs[idx]])
 
 
 def challenge(seed,family):
@@ -95,8 +125,12 @@ def load_pair(candidate, reference=REFERENCE):
         raise ValueError("unverified or missing trajectory weights")
     if pair[0].get("selectors.sha256") != pair[1].get("selectors.sha256"):
         raise ValueError("mismatched V1.0 weights")
-    if any(c.get("refinement.warning") or c.get("near_term.warning") or c.get("recovery.warning") for c in pair):
+    if any(c.get(f"{stage}.warning") for c in pair
+           for stage in ("refinement","near_term","recovery","correction")):
         raise ValueError("unavailable correction model")
+    if pair[1].get("correction.loaded") and pair[0].get("recovery.loaded") and (
+            pair[0].get("recovery.sha256") != pair[1].get("recovery.sha256")):
+        raise ValueError("RC3.1 requires the same RC3 weights")
     if pair[1].get("recovery.loaded") and pair[0].get("near_term.loaded") and (
             pair[0].get("near_term.sha256") != pair[1].get("near_term.sha256")):
         raise ValueError("RC3 must use the same RC2 weights as the reference")
@@ -114,7 +148,9 @@ def setup(candidate, reference):
 
 def example(job):
     seed, family = job
-    if family in CHALLENGE+BENDS:
+    if family in CONFLICTS:
+        seq = conflict_trial(seed,family)
+    elif family in CHALLENGE+BENDS:
         seq = challenge(seed,family)
     elif family.startswith("outage_"):
         gap = int(family.split("_")[1])
@@ -198,10 +234,12 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split, r
         families = CHALLENGE
     if suite == "bends":
         families = BENDS
+    if suite == "conflicts":
+        families = CONFLICTS
     count = per_family*len(families)
     # Include the V1 training stream and the separate noise generators in RC1 and RC2.
     reserved = (2000000, FIRST_SEED, FIRST_SEED+1000000, RC2_SEED, RC2_SEED+1000000,
-                RC3_SEED, RC3_SEED+1000000)
+                RC3_SEED, RC3_SEED+1000000, RC31_SEED, RC31_SEED+1000000, CONFLICT_SEED, VARIED_SEED)
     if per_family < 1 or seed < 0 or any(
             seed < first+100000 and seed+count > first for first in reserved):
         raise ValueError("invalid simulation count or overlap with training seeds")
@@ -221,7 +259,8 @@ def evaluate(candidate, data, output, suite, seed, per_family, workers, split, r
     ci = np.percentile(np.mean(means,axis=0),[2.5,97.5]).tolist()
     write_json(output,dict(seed=seed, suite=suite, metrics=summary, delta_ci95=ci,
                            reference=pair[0].get("engine_version"),candidate=pair[1].get("engine_version"),
-                           sha256=pair[1].get("recovery.sha256") or pair[1].get("near_term.sha256")
+                           sha256=pair[1].get("correction.sha256") or pair[1].get("recovery.sha256")
+                           or pair[1].get("near_term.sha256")
                            or pair[1].get("refinement.sha256")))
     print(summary["all"],"paired CI",ci)
 
@@ -234,7 +273,7 @@ if __name__ == "__main__":
     ap.add_argument("--output",type=Path,required=True)
     ap.add_argument("--split",type=Path)
     ap.add_argument("--suite",choices=("replay","rolling","stress","rehearsal","simulation","transfer",
-                                       "outages","gaps","challenge","bends"),required=True)
+                                       "outages","gaps","challenge","bends","conflicts"),required=True)
     ap.add_argument("--seed",type=int,default=15000000)
     ap.add_argument("--per-family",type=int,default=200)
     ap.add_argument("--workers",type=int,default=6)
