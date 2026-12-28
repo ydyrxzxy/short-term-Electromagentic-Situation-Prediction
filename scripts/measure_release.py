@@ -12,7 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 
 
-CHALLENGERS = ("v11","rc2","rc3","rc31","rc32","rc33")
+CHALLENGERS = ("v11","rc2","rc3","rc31","rc32","rc33","rc34")
 
 
 def measure(root, history, repeat, output, profile=None):
@@ -38,9 +38,10 @@ def measure(root, history, repeat, output, profile=None):
             manifest = json.loads((dest/"manifest.json").read_text(encoding="utf-8"))
             if summary["disabled_models"] or not manifest["model_hashes"].get("selectors"):
                 raise ValueError("selector weights not loaded")
-            stages = ("refinement","near_term","recovery","correction","transfer","resolution")
-            if profile in CHALLENGERS:
-                for stage in stages[:CHALLENGERS.index(profile)+1]:
+            stages = ("refinement","near_term","recovery","correction","transfer","resolution","utility")
+            if profile in CHALLENGERS or profile=="match":
+                count = len(stages) if profile=="match" else CHALLENGERS.index(profile)+1
+                for stage in stages[:count]:
                     if not summary.get(stage+"_loaded"):
                         raise ValueError(f"{stage} weights not loaded")
             with ZipFile(dest/"task3.zip") as archive:
@@ -65,7 +66,7 @@ def measure(root, history, repeat, output, profile=None):
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root",type=Path,default=ROOT)
-    ap.add_argument("--profile",choices=["default",*CHALLENGERS])
+    ap.add_argument("--profile",choices=["default","match",*CHALLENGERS])
     ap.add_argument("--history",type=Path,required=True)
     ap.add_argument("--repeat",type=int,default=20)
     ap.add_argument("--output",type=Path,required=True)

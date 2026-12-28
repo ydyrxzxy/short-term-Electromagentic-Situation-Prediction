@@ -60,7 +60,7 @@ def to_iso(dt: datetime) -> str:
     """Format an aware datetime as stable UTC ISO-8601."""
     if dt.tzinfo is None:
         raise ValueError("cannot format a naive datetime")
-    return dt.astimezone(UTC).isoformat(timespec="seconds")
+    return dt.astimezone(UTC).isoformat(timespec="auto")
 
 
 def epoch_s(value) -> float:

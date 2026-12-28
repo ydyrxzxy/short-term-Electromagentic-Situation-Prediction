@@ -1,5 +1,9 @@
 # 短时电磁态势预测 V1.0.0 竞赛联调版
 
+V1.0.1 比赛版新增独立入口。用 `python -X utf8 engine/matchday.py .\input` 运行，或解压 Windows x64 离线包后把本轮目录拖到 `02_比赛预测.cmd`。请先阅读 `docs/windows_match.txt` 和 `docs/25_match.md`。以下命令保留原有的联调默认配置。
+
+运行 `.\run_task3.cmd .\input rc34` 使用 V1.1 RC3.4。默认仍为 V1.0。请确认运行摘要中 `utility_loaded` 为 true，检查 `disabled_models`、`runtime_fallbacks` 和 `drift_tracks`。有真实分钟记录时可提供 `occupancy_minutes.json`，未知分钟填 `null`。仅有汇总值时沿用原有预测。训练、代理分和限制见 `docs/24_rc34.md`。
+
 运行 `.\run_task3.cmd .\input rc33` 对照 V1.1 RC3.3。检查运行摘要中 `resolution_loaded` 和 `transfer_loaded` 均为 true，查看 `identity_tracks`、`disabled_models`、`runtime_fallbacks`。尽量保留真实分钟记录及时间戳。模型可在部分历史缺失时预测，输入仅有汇总值时保持原有单值流程。训练、实测与分场景限制见 `docs/23_rc33.md`。
 
 运行 `.\run_task3.cmd .\input rc32` 对照 V1.1 RC3.2。检查 `transfer_loaded`、`departure_tracks` 和回退记录。分钟级占用度需要真实连续的十分钟历史，单值输入保持 RC3.1 的独立汇总预测。场强单位与标定、分设备复测和限制见 `docs/22_rc32.md`。

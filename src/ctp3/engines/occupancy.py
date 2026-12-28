@@ -103,6 +103,10 @@ class OccupancyEngine:
                     short[source] = refine_radio(vals,tvals,raw,short[source],cfg["resolution_model"],
                                                 False,source,warnings,runtime_fallbacks,
                                                 masked=cfg.get("masked_model"))
+                if cfg.get("utility_model") and source not in runtime_fallbacks:
+                    from .utility import guarded as vote
+                    short[source] = vote(vals,tvals,raw,short[source],cfg["utility_model"],
+                                         False,source,warnings,runtime_fallbacks)
                 continue
             if model is not None:
                 x = _neural_input(points, int(getattr(model, "history_steps", history)))

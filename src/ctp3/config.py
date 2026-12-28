@@ -10,6 +10,7 @@ from typing import Any
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "configs"
 COMPETITION_PROFILES = {
     "default": "official_pipeline.json",
+    "match": "competition_v101.json",
     "robust": "robust_v1.json",
     "baseline": "baseline_081.json",
     "v11": "challenger_v11.json",
@@ -18,6 +19,7 @@ COMPETITION_PROFILES = {
     "rc31": "challenger_rc31.json",
     "rc32": "challenger_rc32.json",
     "rc33": "challenger_rc33.json",
+    "rc34": "challenger_rc34.json",
 }
 
 
@@ -125,13 +127,13 @@ DEFAULT_CONFIG: dict[str, Any] = {
 }
 
 
-def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+def _deep_merge(base: dict[str, Any], override: dict[str, Any], *, owned=False) -> dict[str, Any]:
     out = copy.deepcopy(base)
     for key, value in override.items():
         if isinstance(value, dict) and isinstance(out.get(key), dict):
-            out[key] = _deep_merge(out[key], value)
+            out[key] = _deep_merge(out[key], value, owned=owned)
         else:
-            out[key] = copy.deepcopy(value)
+            out[key] = value if owned else copy.deepcopy(value)
     return out
 
 
@@ -358,4 +360,33 @@ def load_config(path: str | Path | None = None) -> Config:
                 spec["loaded"] = True
             except (OSError, TypeError, ValueError, KeyError) as exc:
                 data["resolution"] = {"loaded": False, "warning": f"resolution unavailable: {exc}"}
-    return Config(data, source=source).validate()
+        if "utility" in data:
+            spec = data["utility"]
+            try:
+                if not data.get("resolution",{}).get("loaded"):
+                    raise ValueError("RC3.4 requires the full RC3.3 profile")
+                raw = (p.parent / spec["file"]).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != spec["sha256"]:
+                    raise ValueError("utility weight hash mismatch")
+                models = json.loads(raw)
+                import numpy as np
+                from .engines import periodic_drift, utility
+                from .engines.selection import selector_in_domain
+                motion = models["drift"]
+                selector_in_domain(np.zeros(periodic_drift.DIM), motion)
+                utility.validate_trees(motion["trees"],periodic_drift.DIM,2)
+                if not (0<=motion["margin"]<=1 and 0<=motion["quality"]<=1):
+                    raise ValueError("invalid drift thresholds")
+                for task in ("field","occupancy"):
+                    utility.validate(models[task],task=="field")
+                for task in ("field","occupancy"):
+                    data[task]["utility_model"] = models[task]
+                data["track"]["drift_model"] = motion
+                spec["loaded"] = True
+            except (OSError, TypeError, ValueError, KeyError, IndexError, OverflowError) as exc:
+                data["utility"] = {"loaded": False, "warning": f"utility unavailable: {exc}"}
+    # The parsed files belong to this call only. Avoid copying every tree twice
+    # at startup. Public Config(dict) still isolates caller-owned dictionaries.
+    config = Config(source=source)
+    config.data = _deep_merge(DEFAULT_CONFIG,data,owned=True)
+    return config.validate()

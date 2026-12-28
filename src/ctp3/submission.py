@@ -375,13 +375,13 @@ def _official_time(value: str, style: dict[str, Any], tz: ZoneInfo) -> Any:
     local = dt.astimezone(tz)
     if style.get("iso_naive"):
         local = dt.astimezone(ZoneInfo(str(style.get("timezone") or tz.key)))
-        return local.replace(tzinfo=None).isoformat(timespec="seconds")
+        return local.replace(tzinfo=None).isoformat(timespec="auto")
     example = style.get("iso_example")
     if example:
         original = datetime.fromisoformat(example)
         if original.tzinfo:
             local = dt.astimezone(original.tzinfo)
-    return local.isoformat(timespec="seconds")
+    return local.isoformat(timespec="auto")
 
 
 def _official_point(point: dict[str, Any], style: dict[str, Any], tz: ZoneInfo) -> dict[str, Any]:

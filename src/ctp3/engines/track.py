@@ -117,7 +117,8 @@ class TrackEngine:
                     recovery=cfg.get("recovery_model"), recovery_log=recovery_log,
                     correction=cfg.get("correction_model"), correction_log=correction_log,
                     departure=cfg.get("departure_model"), departure_log=departure_log,
-                    ambiguity=cfg.get("ambiguity_model"), ambiguity_log=ambiguity_log))
+                    ambiguity=cfg.get("ambiguity_model"), ambiguity_log=ambiguity_log,
+                    drift=cfg.get("drift_model")))
                 continue
             if ar_enabled:
                 ar_candidates = []
@@ -318,7 +319,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
                  unfiltered=None, runtime_fallbacks=None, max_accel=3., refinement=None,
                  refinement_log=None, near_model=None, near_log=None,
                  recovery=None, recovery_log=None, correction=None, correction_log=None,
-                 departure=None, departure_log=None, ambiguity=None, ambiguity_log=None):
+                 departure=None, departure_log=None, ambiguity=None, ambiguity_log=None, drift=None):
     from .short_window import motion_forecast
     if changed_at is not None:
         pts = [p for p in pts if p.t_utc >= changed_at]
@@ -382,6 +383,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
     rc3_basis = None
     rc31_basis = None
     rc32_basis = None
+    rc33_basis = None
     before_pause = None
     if adaptive and step_s == 5 and horizon_s == 300:
         from .adaptive import align_start
@@ -502,6 +504,17 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
                         boundary,path = revised[0],revised[1:]
                 except (KeyError,TypeError,IndexError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
                     record_failure(f"identity resolution unavailable ({exc}), retaining RC3.2 path")
+        if drift and changed_at is None and tid not in (runtime_fallbacks or []):
+            from . import periodic_drift
+            try:
+                previous = np.vstack([xy[-1] if boundary is None else boundary,path])
+                options = periodic_drift.proposal(times,xy,previous,basis,max_speed)
+                revised = periodic_drift.choose(options,drift)
+                if revised is not None:
+                    rc33_basis = basis
+                    boundary,path,basis = revised[0],revised[1:],"periodic_drift"
+            except (KeyError,TypeError,IndexError,ValueError,ArithmeticError,np.linalg.LinAlgError) as exc:
+                record_failure(f"periodic drift unavailable ({exc}), retaining RC3.3 path")
     confidence = "B" if basis in {"harmonic_holdout", "confirmed_velocity"} else "C"
     heights = [p.up_m for p in pts[-7:] if p.up_m is not None]
     altitude = float(np.median(heights)) if heights else None
@@ -527,6 +540,7 @@ def _short_track(tid, pts, origin, step_s, horizon_s, max_speed, hub, changed_at
         **({"rc3_basis": rc3_basis} if rc3_basis is not None else {}),
         **({"rc31_basis": rc31_basis} if rc31_basis is not None else {}),
         **({"rc32_basis": rc32_basis} if rc32_basis is not None else {}),
+        **({"rc33_basis": rc33_basis} if rc33_basis is not None else {}),
         "last_observed": point(last.t_utc, *xy[-1], last.up_m),
         **({"origin_estimate": point(origin, *boundary, last.up_m)} if boundary is not None else {}),
         "points": [point(origin + timedelta(seconds=s), *p, z) for s, p, z in zip(offsets, path, altitudes)],

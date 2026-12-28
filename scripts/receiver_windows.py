@@ -11,7 +11,8 @@ from train_selectors import sha256_file, write_json
 
 
 def extract(args):
-    archive,out,stride = args
+    archive,out,stride = args[:3]
+    partial = len(args)>3 and args[3]
     # Keys contain the real receiver, measurement type, frequency and bandwidth.
     # Exclude missing detections instead of treating them as zero occupancy.
     series = defaultdict(dict)
@@ -38,16 +39,26 @@ def extract(args):
                     row[3] += 1
     rows = []
     for (rx,band,hz,bw),minutes in sorted(series.items()):
-        if len(minutes)<15:
+        if len(minutes)<(6 if partial else 15):
             continue
         lo,hi = min(minutes),max(minutes)
+        if partial:
+            # Include late discoveries. Only the history may have gaps.
+            lo = max(0,lo-9)
+            if hi-lo<14:
+                continue
         arr = np.zeros((hi-lo+1,4))
         arr[np.array(list(minutes))-lo] = list(minutes.values())
         for task in range(band,2):
             sums,counts = arr[:,2*task:2*task+2].T
             values = sums/np.maximum(1,counts)/(1 if task else 100)
+            present = np.lib.stride_tricks.sliding_window_view(counts>0,15)
+            if partial:
+                values[counts==0] = np.nan
+                full = present[:,:10].any(1) & present[:,10:].all(1)
+            else:
+                full = present.all(1)
             windows = np.lib.stride_tricks.sliding_window_view(values,15)
-            full = np.lib.stride_tricks.sliding_window_view(counts>0,15).all(1)
             for i in np.flatnonzero(full & ((np.arange(len(full))+lo)%stride==0)):
                 rows.append((day.day,rx,task,band,hz,bw,lo+i,*windows[i]))
     if not rows:
@@ -58,14 +69,17 @@ def extract(args):
     return path.name,dict(rows=len(rows),sha256=sha256_file(path),source=sha256_file(archive))
 
 
-def build(root,out,stride):
+def build(root,out,stride,partial=False):
     archives = sorted((root/"数据源4").rglob("data_*.zip"))
     if len(archives)!=3 or len({p.stem for p in archives})!=3 or not 1<=stride<=15:
         raise ValueError("expected three daily archives and a stride of 1 to 15 minutes")
     out.mkdir(parents=True,exist_ok=False)
     with Pool(3) as pool:
-        files = dict(pool.map(extract,[(p,out,stride) for p in archives]))
-    write_json(out/"manifest.json",dict(stride=stride,files=files))
+        files = dict(pool.map(extract,[(p,out,stride,partial) for p in archives]))
+    meta = dict(stride=stride,files=files)
+    if partial:
+        meta["partial_history"] = True
+    write_json(out/"manifest.json",meta)
 
 
 if __name__=="__main__":
@@ -73,4 +87,6 @@ if __name__=="__main__":
     ap.add_argument("--root",type=Path,required=True)
     ap.add_argument("--out",type=Path,required=True)
     ap.add_argument("--stride",type=int,default=3)
+    ap.add_argument("--partial",action="store_true",
+                    help="also keep natural gaps in the 10-minute input, never in the target")
     build(**vars(ap.parse_args()))

@@ -42,6 +42,8 @@ def _load_json(path: Path) -> dict[str, Any]:
 
 
 def _num(value: Any, name: str) -> float:
+    if isinstance(value, bool):
+        raise OfficialScoreError(f"boolean instead of a number: {name}")
     try:
         out = float(value)
     except (TypeError, ValueError) as exc:

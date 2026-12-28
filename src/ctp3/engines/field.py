@@ -114,6 +114,17 @@ class FieldEngine:
                 from .short_window import field_forecast
                 short[target.cell_id] = field_forecast(s.values, horizon_steps)
                 raw = short[target.cell_id]
+                if cfg.get("validate_level"):
+                    # For complete histories require predictive evidence before
+                    # changing V1's grid forecast. Retain the existing missing-data
+                    # correction path below for incomplete receiver histories.
+                    if len(s.values)==10:
+                        from .match import validated_level
+                        short[target.cell_id] = validated_level(
+                            s.values, s.times, raw, cfg.get("utility_model"), target.cell_id,
+                            warnings, runtime_fallbacks,
+                            end=-1 if self.ds.metadata.get("official_json") else 0)
+                        continue
                 if cfg.get("radio_model"):
                     from .radio import predict_radio
                     short[target.cell_id] = predict_radio(
@@ -136,6 +147,11 @@ class FieldEngine:
                     short[target.cell_id] = refine_radio(s.values,s.times,raw,short[target.cell_id],
                         cfg["resolution_model"],True,target.cell_id,warnings,runtime_fallbacks,
                         masked=cfg.get("masked_model"),end=-1 if self.ds.metadata.get("official_json") else 0)
+                if cfg.get("utility_model") and target.cell_id not in runtime_fallbacks:
+                    from .utility import guarded as vote
+                    short[target.cell_id] = vote(s.values,s.times,raw,short[target.cell_id],
+                        cfg["utility_model"],True,target.cell_id,warnings,runtime_fallbacks,
+                        end=-1 if self.ds.metadata.get("official_json") else 0)
                 continue
             if model is not None:
                 neural = _neural_input(s, int(getattr(model, "history_steps", history)))
